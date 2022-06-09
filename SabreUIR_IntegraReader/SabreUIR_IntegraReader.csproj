@@ -1,0 +1,111 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>8.0.30703</ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{44B0F288-21E5-4AAB-94EA-BA09B4E606A7}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>SabreUIR_IntegraReader</RootNamespace>
+    <AssemblyName>SabreUIR_IntegraReader</AssemblyName>
+    <TargetFrameworkVersion>v4.0</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <SccProjectName>SAK</SccProjectName>
+    <SccLocalPath>SAK</SccLocalPath>
+    <SccAuxPath>SAK</SccAuxPath>
+    <SccProvider>SAK</SccProvider>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <PlatformTarget>x86</PlatformTarget>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <PlatformTarget>x86</PlatformTarget>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|x86'">
+    <PlatformTarget>x86</PlatformTarget>
+    <OutputPath>bin\x86\Debug\</OutputPath>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Release|x86'">
+    <PlatformTarget>x86</PlatformTarget>
+    <OutputPath>bin\x86\Release\</OutputPath>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="LogAuditoria, Version=1.0.5528.31969, Culture=neutral, processorArchitecture=x86">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\DLLReferences\Integra\LogAuditoria.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.configuration" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="UIR_ReaderVE.cs" />
+    <Compile Include="UIR_Reader.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <WCFMetadata Include="Service References\" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\AmadeusLATAM.MBO.AutomatedDocuments.AuditLog\AmadeusLATAM.MBO.AutomatedDocuments.AuditLog.csproj">
+      <Project>{dae53972-9738-429d-8618-8d1a9381084e}</Project>
+      <Name>AmadeusLATAM.MBO.AutomatedDocuments.AuditLog</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\AmadeusLATAM.MBO.AutomatedDocuments.DAL\AmadeusLATAM.MBO.AutomatedDocuments.DAL.csproj">
+      <Project>{4E7E20C1-42B2-4D67-AF31-0300860EF40A}</Project>
+      <Name>AmadeusLATAM.MBO.AutomatedDocuments.DAL</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\AmadeusLATAM.MBO.AutomatedDocuments.Entities\AmadeusLATAM.MBO.AutomatedDocuments.Entities.csproj">
+      <Project>{30225E5B-C700-4BE1-BB8F-39218C757D72}</Project>
+      <Name>AmadeusLATAM.MBO.AutomatedDocuments.Entities</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\AmadeusLATAM.MBO.AutomatedDocuments.Utilities\AmadeusLATAM.MBO.AutomatedDocuments.Utilities.csproj">
+      <Project>{77A9A630-F8DE-486E-AF9E-7074FE2BBC20}</Project>
+      <Name>AmadeusLATAM.MBO.AutomatedDocuments.Utilities</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\AmadeusLATAM.MBO.AutomatedDocuments\AmadeusLATAM.MBO.AutomatedDocuments.csproj">
+      <Project>{babdd04a-da32-465f-8a30-e3f442f3ba88}</Project>
+      <Name>AmadeusLATAM.MBO.AutomatedDocuments</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\FillSabreU\FillSabreU.vbproj">
+      <Project>{0BD85D36-C174-4313-A6D0-9929EC2D3C54}</Project>
+      <Name>FillSabreU</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\TaFeeCalc\TaFeeCalc.vbproj">
+      <Project>{24E077F0-4D31-4E39-AC32-6477AEF2C505}</Project>
+      <Name>TaFeeCalc</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Class Diagram\Diagram_SabreUIR_IntegraReader.cd" />
+  </ItemGroup>
+  <ItemGroup />
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

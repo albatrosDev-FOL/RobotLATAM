@@ -1,0 +1,62 @@
+C:\D\Repositorio2019\Robot 4.1 + Viajar\robot-documentador\AutomatedDocuments\TaFeeCalc\bin\Debug\TaFeeCalc.dll
+C:\D\Repositorio2019\Robot 4.1 + Viajar\robot-documentador\AutomatedDocuments\TaFeeCalc\bin\Debug\TaFeeCalc.pdb
+C:\D\Repositorio2019\Robot 4.1 + Viajar\robot-documentador\AutomatedDocuments\TaFeeCalc\bin\Debug\TaFeeCalc.xml
+C:\D\Repositorio2019\Robot 4.1 + Viajar\robot-documentador\AutomatedDocuments\TaFeeCalc\bin\Debug\AmadeusLATAM.MBO.AutomatedDocuments.DAL.dll
+C:\D\Repositorio2019\Robot 4.1 + Viajar\robot-documentador\AutomatedDocuments\TaFeeCalc\bin\Debug\AmadeusLATAM.MBO.AutomatedDocuments.Entities.dll
+C:\D\Repositorio2019\Robot 4.1 + Viajar\robot-documentador\AutomatedDocuments\TaFeeCalc\bin\Debug\WebServiceSupplierEB.dll
+C:\D\Repositorio2019\Robot 4.1 + Viajar\robot-documentador\AutomatedDocuments\TaFeeCalc\bin\Debug\AmadeusLATAM.MBO.AutomatedDocuments.DAL.pdb
+C:\D\Repositorio2019\Robot 4.1 + Viajar\robot-documentador\AutomatedDocuments\TaFeeCalc\bin\Debug\AmadeusLATAM.MBO.AutomatedDocuments.Entities.pdb
+C:\D\Repositorio2019\Robot 4.1 + Viajar\robot-documentador\AutomatedDocuments\TaFeeCalc\obj\Debug\TaFeeCalc.vbprojResolveAssemblyReference.cache
+C:\D\Repositorio2019\Robot 4.1 + Viajar\robot-documentador\AutomatedDocuments\TaFeeCalc\obj\Debug\TaFeeCalc.Resources.resources
+C:\D\Repositorio2019\Robot 4.1 + Viajar\robot-documentador\AutomatedDocuments\TaFeeCalc\obj\Debug\TaFeeCalc.vbproj.GenerateResource.Cache
+C:\D\Repositorio2019\Robot 4.1 + Viajar\robot-documentador\AutomatedDocuments\TaFeeCalc\obj\Debug\TaFeeCalc.vbproj.CoreCompileInputs.cache
+C:\D\Repositorio2019\Robot 4.1 + Viajar\robot-documentador\AutomatedDocuments\TaFeeCalc\obj\Debug\TaFeeCalc.dll
+C:\D\Repositorio2019\Robot 4.1 + Viajar\robot-documentador\AutomatedDocuments\TaFeeCalc\obj\Debug\TaFeeCalc.xml
+C:\D\Repositorio2019\Robot 4.1 + Viajar\robot-documentador\AutomatedDocuments\TaFeeCalc\obj\Debug\TaFeeCalc.pdb
+C:\D\Entrega\Robot 4.1\robot-documentador\AutomatedDocuments\TaFeeCalc\bin\Debug\TaFeeCalc.dll
+C:\D\Entrega\Robot 4.1\robot-documentador\AutomatedDocuments\TaFeeCalc\bin\Debug\TaFeeCalc.pdb
+C:\D\Entrega\Robot 4.1\robot-documentador\AutomatedDocuments\TaFeeCalc\bin\Debug\TaFeeCalc.xml
+C:\D\Entrega\Robot 4.1\robot-documentador\AutomatedDocuments\TaFeeCalc\bin\Debug\AmadeusLATAM.MBO.AutomatedDocuments.DAL.dll
+C:\D\Entrega\Robot 4.1\robot-documentador\AutomatedDocuments\TaFeeCalc\bin\Debug\AmadeusLATAM.MBO.AutomatedDocuments.Entities.dll
+C:\D\Entrega\Robot 4.1\robot-documentador\AutomatedDocuments\TaFeeCalc\bin\Debug\WebServiceSupplierEB.dll
+C:\D\Entrega\Robot 4.1\robot-documentador\AutomatedDocuments\TaFeeCalc\bin\Debug\AmadeusLATAM.MBO.AutomatedDocuments.DAL.pdb
+C:\D\Entrega\Robot 4.1\robot-documentador\AutomatedDocuments\TaFeeCalc\bin\Debug\AmadeusLATAM.MBO.AutomatedDocuments.Entities.pdb
+C:\D\Entrega\Robot 4.1\robot-documentador\AutomatedDocuments\TaFeeCalc\obj\Debug\TaFeeCalc.vbprojResolveAssemblyReference.cache
+C:\D\Entrega\Robot 4.1\robot-documentador\AutomatedDocuments\TaFeeCalc\obj\Debug\TaFeeCalc.Resources.resources
+C:\D\Entrega\Robot 4.1\robot-documentador\AutomatedDocuments\TaFeeCalc\obj\Debug\TaFeeCalc.vbproj.GenerateResource.Cache
+C:\D\Entrega\Robot 4.1\robot-documentador\AutomatedDocuments\TaFeeCalc\obj\Debug\TaFeeCalc.vbproj.CoreCompileInputs.cache
+C:\D\Entrega\Robot 4.1\robot-documentador\AutomatedDocuments\TaFeeCalc\obj\Debug\TaFeeCalc.dll
+C:\D\Entrega\Robot 4.1\robot-documentador\AutomatedDocuments\TaFeeCalc\obj\Debug\TaFeeCalc.xml
+C:\D\Entrega\Robot 4.1\robot-documentador\AutomatedDocuments\TaFeeCalc\obj\Debug\TaFeeCalc.pdb
+C:\Users\d\Downloads\Robot 4.1\Robot 4.1\robot-documentador\AutomatedDocuments\TaFeeCalc\bin\Debug\TaFeeCalc.dll
+C:\Users\d\Downloads\Robot 4.1\Robot 4.1\robot-documentador\AutomatedDocuments\TaFeeCalc\bin\Debug\TaFeeCalc.pdb
+C:\Users\d\Downloads\Robot 4.1\Robot 4.1\robot-documentador\AutomatedDocuments\TaFeeCalc\bin\Debug\TaFeeCalc.xml
+C:\Users\d\Downloads\Robot 4.1\Robot 4.1\robot-documentador\AutomatedDocuments\TaFeeCalc\bin\Debug\AmadeusLATAM.MBO.AutomatedDocuments.DAL.dll
+C:\Users\d\Downloads\Robot 4.1\Robot 4.1\robot-documentador\AutomatedDocuments\TaFeeCalc\bin\Debug\AmadeusLATAM.MBO.AutomatedDocuments.Entities.dll
+C:\Users\d\Downloads\Robot 4.1\Robot 4.1\robot-documentador\AutomatedDocuments\TaFeeCalc\bin\Debug\WebServiceSupplierEB.dll
+C:\Users\d\Downloads\Robot 4.1\Robot 4.1\robot-documentador\AutomatedDocuments\TaFeeCalc\bin\Debug\AmadeusLATAM.MBO.AutomatedDocuments.DAL.pdb
+C:\Users\d\Downloads\Robot 4.1\Robot 4.1\robot-documentador\AutomatedDocuments\TaFeeCalc\bin\Debug\AmadeusLATAM.MBO.AutomatedDocuments.Entities.pdb
+C:\Users\d\Downloads\Robot 4.1\Robot 4.1\robot-documentador\AutomatedDocuments\TaFeeCalc\obj\Debug\TaFeeCalc.vbproj.AssemblyReference.cache
+C:\Users\d\Downloads\Robot 4.1\Robot 4.1\robot-documentador\AutomatedDocuments\TaFeeCalc\obj\Debug\TaFeeCalc.Resources.resources
+C:\Users\d\Downloads\Robot 4.1\Robot 4.1\robot-documentador\AutomatedDocuments\TaFeeCalc\obj\Debug\TaFeeCalc.vbproj.GenerateResource.cache
+C:\Users\d\Downloads\Robot 4.1\Robot 4.1\robot-documentador\AutomatedDocuments\TaFeeCalc\obj\Debug\TaFeeCalc.vbproj.CoreCompileInputs.cache
+C:\Users\d\Downloads\Robot 4.1\Robot 4.1\robot-documentador\AutomatedDocuments\TaFeeCalc\obj\Debug\TaFeeCalc.vbproj.CopyComplete
+C:\Users\d\Downloads\Robot 4.1\Robot 4.1\robot-documentador\AutomatedDocuments\TaFeeCalc\obj\Debug\TaFeeCalc.dll
+C:\Users\d\Downloads\Robot 4.1\Robot 4.1\robot-documentador\AutomatedDocuments\TaFeeCalc\obj\Debug\TaFeeCalc.xml
+C:\Users\d\Downloads\Robot 4.1\Robot 4.1\robot-documentador\AutomatedDocuments\TaFeeCalc\obj\Debug\TaFeeCalc.pdb
+F:\Repositorio\Robot 4.1\Robot 4.1\robot-documentador\AutomatedDocuments\TaFeeCalc\bin\Debug\TaFeeCalc.dll
+F:\Repositorio\Robot 4.1\Robot 4.1\robot-documentador\AutomatedDocuments\TaFeeCalc\bin\Debug\TaFeeCalc.pdb
+F:\Repositorio\Robot 4.1\Robot 4.1\robot-documentador\AutomatedDocuments\TaFeeCalc\bin\Debug\TaFeeCalc.xml
+F:\Repositorio\Robot 4.1\Robot 4.1\robot-documentador\AutomatedDocuments\TaFeeCalc\bin\Debug\AmadeusLATAM.MBO.AutomatedDocuments.DAL.dll
+F:\Repositorio\Robot 4.1\Robot 4.1\robot-documentador\AutomatedDocuments\TaFeeCalc\bin\Debug\AmadeusLATAM.MBO.AutomatedDocuments.Entities.dll
+F:\Repositorio\Robot 4.1\Robot 4.1\robot-documentador\AutomatedDocuments\TaFeeCalc\bin\Debug\WebServiceSupplierEB.dll
+F:\Repositorio\Robot 4.1\Robot 4.1\robot-documentador\AutomatedDocuments\TaFeeCalc\bin\Debug\AmadeusLATAM.MBO.AutomatedDocuments.DAL.pdb
+F:\Repositorio\Robot 4.1\Robot 4.1\robot-documentador\AutomatedDocuments\TaFeeCalc\bin\Debug\AmadeusLATAM.MBO.AutomatedDocuments.Entities.pdb
+F:\Repositorio\Robot 4.1\Robot 4.1\robot-documentador\AutomatedDocuments\TaFeeCalc\obj\Debug\TaFeeCalc.vbproj.AssemblyReference.cache
+F:\Repositorio\Robot 4.1\Robot 4.1\robot-documentador\AutomatedDocuments\TaFeeCalc\obj\Debug\TaFeeCalc.Resources.resources
+F:\Repositorio\Robot 4.1\Robot 4.1\robot-documentador\AutomatedDocuments\TaFeeCalc\obj\Debug\TaFeeCalc.vbproj.GenerateResource.cache
+F:\Repositorio\Robot 4.1\Robot 4.1\robot-documentador\AutomatedDocuments\TaFeeCalc\obj\Debug\TaFeeCalc.vbproj.CoreCompileInputs.cache
+F:\Repositorio\Robot 4.1\Robot 4.1\robot-documentador\AutomatedDocuments\TaFeeCalc\obj\Debug\TaFeeCalc.vbproj.CopyComplete
+F:\Repositorio\Robot 4.1\Robot 4.1\robot-documentador\AutomatedDocuments\TaFeeCalc\obj\Debug\TaFeeCalc.dll
+F:\Repositorio\Robot 4.1\Robot 4.1\robot-documentador\AutomatedDocuments\TaFeeCalc\obj\Debug\TaFeeCalc.xml
+F:\Repositorio\Robot 4.1\Robot 4.1\robot-documentador\AutomatedDocuments\TaFeeCalc\obj\Debug\TaFeeCalc.pdb

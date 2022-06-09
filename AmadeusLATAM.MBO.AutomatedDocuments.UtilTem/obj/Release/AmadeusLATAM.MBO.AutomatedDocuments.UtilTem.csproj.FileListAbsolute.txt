@@ -1,0 +1,6 @@
+C:\D\Repositorio2019\Robot 4.1 + Viajar\robot-documentador\AutomatedDocuments\AmadeusLATAM.MBO.AutomatedDocuments.UtilTem\bin\Release\AmadeusLATAM.MBO.AutomatedDocuments.UtilTem.dll
+C:\D\Repositorio2019\Robot 4.1 + Viajar\robot-documentador\AutomatedDocuments\AmadeusLATAM.MBO.AutomatedDocuments.UtilTem\bin\Release\AmadeusLATAM.MBO.AutomatedDocuments.UtilTem.pdb
+C:\D\Repositorio2019\Robot 4.1 + Viajar\robot-documentador\AutomatedDocuments\AmadeusLATAM.MBO.AutomatedDocuments.UtilTem\obj\Release\AmadeusLATAM.MBO.AutomatedDocuments.UtilTem.csprojResolveAssemblyReference.cache
+C:\D\Repositorio2019\Robot 4.1 + Viajar\robot-documentador\AutomatedDocuments\AmadeusLATAM.MBO.AutomatedDocuments.UtilTem\obj\Release\AmadeusLATAM.MBO.AutomatedDocuments.UtilTem.csproj.CoreCompileInputs.cache
+C:\D\Repositorio2019\Robot 4.1 + Viajar\robot-documentador\AutomatedDocuments\AmadeusLATAM.MBO.AutomatedDocuments.UtilTem\obj\Release\AmadeusLATAM.MBO.AutomatedDocuments.UtilTem.dll
+C:\D\Repositorio2019\Robot 4.1 + Viajar\robot-documentador\AutomatedDocuments\AmadeusLATAM.MBO.AutomatedDocuments.UtilTem\obj\Release\AmadeusLATAM.MBO.AutomatedDocuments.UtilTem.pdb

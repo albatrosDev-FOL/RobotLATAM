@@ -1,0 +1,7 @@
+C:\D\Repositorio2019\Robot 4.1 + Viajar\robot-documentador\AutomatedDocuments\AmadeusLATAM.MBO.AutomatedDocuments.TextReader\bin\Release\TextReader.dll
+C:\D\Repositorio2019\Robot 4.1 + Viajar\robot-documentador\AutomatedDocuments\AmadeusLATAM.MBO.AutomatedDocuments.TextReader\bin\Release\TextReader.pdb
+C:\D\Repositorio2019\Robot 4.1 + Viajar\robot-documentador\AutomatedDocuments\AmadeusLATAM.MBO.AutomatedDocuments.TextReader\bin\Release\Ciloci.Flee.dll
+C:\D\Repositorio2019\Robot 4.1 + Viajar\robot-documentador\AutomatedDocuments\AmadeusLATAM.MBO.AutomatedDocuments.TextReader\obj\Release\AmadeusLATAM.MBO.AutomatedDocuments.Sabre.TextReader.csprojResolveAssemblyReference.cache
+C:\D\Repositorio2019\Robot 4.1 + Viajar\robot-documentador\AutomatedDocuments\AmadeusLATAM.MBO.AutomatedDocuments.TextReader\obj\Release\AmadeusLATAM.MBO.AutomatedDocuments.Sabre.TextReader.csproj.CoreCompileInputs.cache
+C:\D\Repositorio2019\Robot 4.1 + Viajar\robot-documentador\AutomatedDocuments\AmadeusLATAM.MBO.AutomatedDocuments.TextReader\obj\Release\TextReader.dll
+C:\D\Repositorio2019\Robot 4.1 + Viajar\robot-documentador\AutomatedDocuments\AmadeusLATAM.MBO.AutomatedDocuments.TextReader\obj\Release\TextReader.pdb

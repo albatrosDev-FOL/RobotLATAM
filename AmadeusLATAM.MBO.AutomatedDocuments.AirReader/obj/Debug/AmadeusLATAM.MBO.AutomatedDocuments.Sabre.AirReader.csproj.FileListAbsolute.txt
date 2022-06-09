@@ -1,0 +1,46 @@
+C:\D\Repositorio2019\Robot 4.1 + Viajar\robot-documentador\AutomatedDocuments\AmadeusLATAM.MBO.AutomatedDocuments.AirReader\bin\Debug\AirReader.dll
+C:\D\Repositorio2019\Robot 4.1 + Viajar\robot-documentador\AutomatedDocuments\AmadeusLATAM.MBO.AutomatedDocuments.AirReader\bin\Debug\AirReader.pdb
+C:\D\Repositorio2019\Robot 4.1 + Viajar\robot-documentador\AutomatedDocuments\AmadeusLATAM.MBO.AutomatedDocuments.AirReader\bin\Debug\AbstractFileBookingReader.dll
+C:\D\Repositorio2019\Robot 4.1 + Viajar\robot-documentador\AutomatedDocuments\AmadeusLATAM.MBO.AutomatedDocuments.AirReader\bin\Debug\TextReader.dll
+C:\D\Repositorio2019\Robot 4.1 + Viajar\robot-documentador\AutomatedDocuments\AmadeusLATAM.MBO.AutomatedDocuments.AirReader\bin\Debug\Ciloci.Flee.dll
+C:\D\Repositorio2019\Robot 4.1 + Viajar\robot-documentador\AutomatedDocuments\AmadeusLATAM.MBO.AutomatedDocuments.AirReader\bin\Debug\AbstractFileBookingReader.pdb
+C:\D\Repositorio2019\Robot 4.1 + Viajar\robot-documentador\AutomatedDocuments\AmadeusLATAM.MBO.AutomatedDocuments.AirReader\bin\Debug\TextReader.pdb
+C:\D\Repositorio2019\Robot 4.1 + Viajar\robot-documentador\AutomatedDocuments\AmadeusLATAM.MBO.AutomatedDocuments.AirReader\obj\Debug\AmadeusLATAM.MBO.AutomatedDocuments.Sabre.AirReader.csprojResolveAssemblyReference.cache
+C:\D\Repositorio2019\Robot 4.1 + Viajar\robot-documentador\AutomatedDocuments\AmadeusLATAM.MBO.AutomatedDocuments.AirReader\obj\Debug\AmadeusLATAM.MBO.AutomatedDocuments.Sabre.AirReader.csproj.CoreCompileInputs.cache
+C:\D\Repositorio2019\Robot 4.1 + Viajar\robot-documentador\AutomatedDocuments\AmadeusLATAM.MBO.AutomatedDocuments.AirReader\obj\Debug\AirReader.dll
+C:\D\Repositorio2019\Robot 4.1 + Viajar\robot-documentador\AutomatedDocuments\AmadeusLATAM.MBO.AutomatedDocuments.AirReader\obj\Debug\AirReader.pdb
+C:\D\Entrega\Robot 4.1\robot-documentador\AutomatedDocuments\AmadeusLATAM.MBO.AutomatedDocuments.AirReader\bin\Debug\AirReader.dll
+C:\D\Entrega\Robot 4.1\robot-documentador\AutomatedDocuments\AmadeusLATAM.MBO.AutomatedDocuments.AirReader\bin\Debug\AirReader.pdb
+C:\D\Entrega\Robot 4.1\robot-documentador\AutomatedDocuments\AmadeusLATAM.MBO.AutomatedDocuments.AirReader\bin\Debug\AbstractFileBookingReader.dll
+C:\D\Entrega\Robot 4.1\robot-documentador\AutomatedDocuments\AmadeusLATAM.MBO.AutomatedDocuments.AirReader\bin\Debug\TextReader.dll
+C:\D\Entrega\Robot 4.1\robot-documentador\AutomatedDocuments\AmadeusLATAM.MBO.AutomatedDocuments.AirReader\bin\Debug\Ciloci.Flee.dll
+C:\D\Entrega\Robot 4.1\robot-documentador\AutomatedDocuments\AmadeusLATAM.MBO.AutomatedDocuments.AirReader\bin\Debug\AbstractFileBookingReader.pdb
+C:\D\Entrega\Robot 4.1\robot-documentador\AutomatedDocuments\AmadeusLATAM.MBO.AutomatedDocuments.AirReader\bin\Debug\TextReader.pdb
+C:\D\Entrega\Robot 4.1\robot-documentador\AutomatedDocuments\AmadeusLATAM.MBO.AutomatedDocuments.AirReader\obj\Debug\AmadeusLATAM.MBO.AutomatedDocuments.Sabre.AirReader.csprojResolveAssemblyReference.cache
+C:\D\Entrega\Robot 4.1\robot-documentador\AutomatedDocuments\AmadeusLATAM.MBO.AutomatedDocuments.AirReader\obj\Debug\AmadeusLATAM.MBO.AutomatedDocuments.Sabre.AirReader.csproj.CoreCompileInputs.cache
+C:\D\Entrega\Robot 4.1\robot-documentador\AutomatedDocuments\AmadeusLATAM.MBO.AutomatedDocuments.AirReader\obj\Debug\AirReader.dll
+C:\D\Entrega\Robot 4.1\robot-documentador\AutomatedDocuments\AmadeusLATAM.MBO.AutomatedDocuments.AirReader\obj\Debug\AirReader.pdb
+C:\Users\d\Downloads\Robot 4.1\Robot 4.1\robot-documentador\AutomatedDocuments\AmadeusLATAM.MBO.AutomatedDocuments.AirReader\bin\Debug\AirReader.dll
+C:\Users\d\Downloads\Robot 4.1\Robot 4.1\robot-documentador\AutomatedDocuments\AmadeusLATAM.MBO.AutomatedDocuments.AirReader\bin\Debug\AirReader.pdb
+C:\Users\d\Downloads\Robot 4.1\Robot 4.1\robot-documentador\AutomatedDocuments\AmadeusLATAM.MBO.AutomatedDocuments.AirReader\bin\Debug\AbstractFileBookingReader.dll
+C:\Users\d\Downloads\Robot 4.1\Robot 4.1\robot-documentador\AutomatedDocuments\AmadeusLATAM.MBO.AutomatedDocuments.AirReader\bin\Debug\TextReader.dll
+C:\Users\d\Downloads\Robot 4.1\Robot 4.1\robot-documentador\AutomatedDocuments\AmadeusLATAM.MBO.AutomatedDocuments.AirReader\bin\Debug\Ciloci.Flee.dll
+C:\Users\d\Downloads\Robot 4.1\Robot 4.1\robot-documentador\AutomatedDocuments\AmadeusLATAM.MBO.AutomatedDocuments.AirReader\bin\Debug\AbstractFileBookingReader.pdb
+C:\Users\d\Downloads\Robot 4.1\Robot 4.1\robot-documentador\AutomatedDocuments\AmadeusLATAM.MBO.AutomatedDocuments.AirReader\bin\Debug\TextReader.pdb
+C:\Users\d\Downloads\Robot 4.1\Robot 4.1\robot-documentador\AutomatedDocuments\AmadeusLATAM.MBO.AutomatedDocuments.AirReader\obj\Debug\AmadeusLATAM.MBO.AutomatedDocuments.Sabre.AirReader.csproj.AssemblyReference.cache
+C:\Users\d\Downloads\Robot 4.1\Robot 4.1\robot-documentador\AutomatedDocuments\AmadeusLATAM.MBO.AutomatedDocuments.AirReader\obj\Debug\AmadeusLATAM.MBO.AutomatedDocuments.Sabre.AirReader.csproj.CoreCompileInputs.cache
+C:\Users\d\Downloads\Robot 4.1\Robot 4.1\robot-documentador\AutomatedDocuments\AmadeusLATAM.MBO.AutomatedDocuments.AirReader\obj\Debug\AmadeusLATAM.MBO.AutomatedDocuments.Sabre.AirReader.csproj.CopyComplete
+C:\Users\d\Downloads\Robot 4.1\Robot 4.1\robot-documentador\AutomatedDocuments\AmadeusLATAM.MBO.AutomatedDocuments.AirReader\obj\Debug\AirReader.dll
+C:\Users\d\Downloads\Robot 4.1\Robot 4.1\robot-documentador\AutomatedDocuments\AmadeusLATAM.MBO.AutomatedDocuments.AirReader\obj\Debug\AirReader.pdb
+F:\Repositorio\Robot 4.1\Robot 4.1\robot-documentador\AutomatedDocuments\AmadeusLATAM.MBO.AutomatedDocuments.AirReader\bin\Debug\AirReader.dll
+F:\Repositorio\Robot 4.1\Robot 4.1\robot-documentador\AutomatedDocuments\AmadeusLATAM.MBO.AutomatedDocuments.AirReader\bin\Debug\AirReader.pdb
+F:\Repositorio\Robot 4.1\Robot 4.1\robot-documentador\AutomatedDocuments\AmadeusLATAM.MBO.AutomatedDocuments.AirReader\bin\Debug\AbstractFileBookingReader.dll
+F:\Repositorio\Robot 4.1\Robot 4.1\robot-documentador\AutomatedDocuments\AmadeusLATAM.MBO.AutomatedDocuments.AirReader\bin\Debug\TextReader.dll
+F:\Repositorio\Robot 4.1\Robot 4.1\robot-documentador\AutomatedDocuments\AmadeusLATAM.MBO.AutomatedDocuments.AirReader\bin\Debug\Ciloci.Flee.dll
+F:\Repositorio\Robot 4.1\Robot 4.1\robot-documentador\AutomatedDocuments\AmadeusLATAM.MBO.AutomatedDocuments.AirReader\bin\Debug\AbstractFileBookingReader.pdb
+F:\Repositorio\Robot 4.1\Robot 4.1\robot-documentador\AutomatedDocuments\AmadeusLATAM.MBO.AutomatedDocuments.AirReader\bin\Debug\TextReader.pdb
+F:\Repositorio\Robot 4.1\Robot 4.1\robot-documentador\AutomatedDocuments\AmadeusLATAM.MBO.AutomatedDocuments.AirReader\obj\Debug\AmadeusLATAM.MBO.AutomatedDocuments.Sabre.AirReader.csproj.AssemblyReference.cache
+F:\Repositorio\Robot 4.1\Robot 4.1\robot-documentador\AutomatedDocuments\AmadeusLATAM.MBO.AutomatedDocuments.AirReader\obj\Debug\AmadeusLATAM.MBO.AutomatedDocuments.Sabre.AirReader.csproj.CoreCompileInputs.cache
+F:\Repositorio\Robot 4.1\Robot 4.1\robot-documentador\AutomatedDocuments\AmadeusLATAM.MBO.AutomatedDocuments.AirReader\obj\Debug\AmadeusLATAM.MBO.AutomatedDocuments.Sabre.AirReader.csproj.CopyComplete
+F:\Repositorio\Robot 4.1\Robot 4.1\robot-documentador\AutomatedDocuments\AmadeusLATAM.MBO.AutomatedDocuments.AirReader\obj\Debug\AirReader.dll
+F:\Repositorio\Robot 4.1\Robot 4.1\robot-documentador\AutomatedDocuments\AmadeusLATAM.MBO.AutomatedDocuments.AirReader\obj\Debug\AirReader.pdb

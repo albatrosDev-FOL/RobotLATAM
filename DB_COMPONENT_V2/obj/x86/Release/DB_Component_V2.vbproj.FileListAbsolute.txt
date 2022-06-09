@@ -1,0 +1,6 @@
+C:\D\Repositorio2019\Robot 4.1 + Viajar\robot-documentador\AutomatedDocuments\DB_COMPONENT_V2\bin\x86\Release\DB_Component_V2.dll
+C:\D\Repositorio2019\Robot 4.1 + Viajar\robot-documentador\AutomatedDocuments\DB_COMPONENT_V2\bin\x86\Release\Integra_Base.dll
+C:\D\Repositorio2019\Robot 4.1 + Viajar\robot-documentador\AutomatedDocuments\DB_COMPONENT_V2\bin\x86\Release\QRCoder.dll
+C:\D\Repositorio2019\Robot 4.1 + Viajar\robot-documentador\AutomatedDocuments\DB_COMPONENT_V2\obj\x86\Release\DB_Component_V2.vbprojResolveAssemblyReference.cache
+C:\D\Repositorio2019\Robot 4.1 + Viajar\robot-documentador\AutomatedDocuments\DB_COMPONENT_V2\obj\x86\Release\DB_Component_V2.vbproj.CoreCompileInputs.cache
+C:\D\Repositorio2019\Robot 4.1 + Viajar\robot-documentador\AutomatedDocuments\DB_COMPONENT_V2\obj\x86\Release\DB_Component_V2.dll

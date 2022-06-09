@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:tns="http://colcomercio.com.co/services/accounting/generarcufe" name="FECufe" targetNamespace="http://colcomercio.com.co/services/accounting/generarcufe" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:documentation>
+    <wsdl:appinfo source="WMQI_APPINFO">
+      <MRWSDLAppInfo imported="true">
+        <generatedXSD location="FECufeFirmaXML_V2_InlineSchema1.xsd" />
+        <binding hasEncoding="false" imported="true" name="WS_FEGENERARBinding" originalBindingStyle="document" />
+      </MRWSDLAppInfo>
+    </wsdl:appinfo>
+  </wsdl:documentation>
+  <wsdl:types>
+    <xsd:schema xmlns:ibmSchExtn="http://www.ibm.com/schema/extensions" targetNamespace="http://colcomercio.com.co/services/accounting/generarcufe">
+      <xsd:include schemaLocation="http://10.181.0.10:7800/Accounting/Services/FEGenerarCufe?xsd=xsd0" />
+    </xsd:schema>
+  </wsdl:types>
+  <wsdl:message name="WS_FEGENERARRequestMsg">
+    <wsdl:part name="WS_FEGENERARParámetros" element="tns:WS_FEGENERAR" />
+  </wsdl:message>
+  <wsdl:message name="WS_FEGENERARResponseMsg">
+    <wsdl:part name="WS_FEGENERARResult" element="tns:WS_FEGENERARResponse" />
+  </wsdl:message>
+  <wsdl:portType name="FECufePortType">
+    <wsdl:operation name="WS_FEGENERAR">
+      <wsdl:input name="WS_FEGENERARRequest" message="tns:WS_FEGENERARRequestMsg" />
+      <wsdl:output name="WS_FEGENERARResponse" message="tns:WS_FEGENERARResponseMsg" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="WS_FEGENERARBinding" type="tns:FECufePortType">
+    <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="WS_FEGENERAR">
+      <soap:operation soapAction="WS_FEGENERAR.V1" />
+      <wsdl:input name="WS_FEGENERARRequest">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="WS_FEGENERARResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="WS_FEGENERARService">
+    <wsdl:port name="NewPort" binding="tns:WS_FEGENERARBinding">
+      <soap:address location="http://10.181.0.10:7800/Accounting/Services/FEGenerarCufe" />
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

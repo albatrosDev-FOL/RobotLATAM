@@ -1,0 +1,1 @@
+﻿<%@ ServiceHost Language="C#" Debug="true" Service="AmadeusLATAM.CDS.TurismoMASO.WebServices.TurismoMasoService" CodeBehind="TurismoMasoService.svc.cs" %>

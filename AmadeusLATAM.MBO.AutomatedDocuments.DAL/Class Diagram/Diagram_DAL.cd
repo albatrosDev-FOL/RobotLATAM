@@ -1,0 +1,25 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ClassDiagram MajorVersion="1" MinorVersion="1">
+  <Class Name="AmadeusLATAM.MBO.AutomatedDocuments.DAL.DataAccessBase">
+    <Position X="0.5" Y="0.5" Width="2.5" />
+    <TypeIdentifier>
+      <HashCode>AIAQAAABIAIAABAAIAAEAFAAAUAIAAAABAAAAIAAIAA=</HashCode>
+      <FileName>Connections\DataAccessBase.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="AmadeusLATAM.MBO.AutomatedDocuments.DAL.Managements.LogManagement">
+    <Position X="0.5" Y="5" Width="2.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAABEAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Managements\LogManager.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="AmadeusLATAM.MBO.AutomatedDocuments.DAL.Managements.RecordManagement">
+    <Position X="3.25" Y="0.5" Width="2.5" />
+    <TypeIdentifier>
+      <HashCode>AgEJUlAqKgGAACEAIAIDShCwCQiwAAIcAAAKACB0AiA=</HashCode>
+      <FileName>Managements\RecordManagement.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Font Name="Segoe UI" Size="9" />
+</ClassDiagram>

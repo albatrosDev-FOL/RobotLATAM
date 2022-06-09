@@ -1,0 +1,15 @@
+﻿<?xml version='1.0' encoding='utf-8'?>
+<SettingsFile xmlns="http://schemas.microsoft.com/VisualStudio/2004/01/settings" CurrentProfile="(Default)" GeneratedClassNamespace="FileBookingReader" GeneratedClassName="Settings">
+  <Profiles />
+  <Settings>
+    <Setting Name="TemplateDir" Type="System.String" Scope="Application">
+      <Value Profile="(Default)">\Templates</Value>
+    </Setting>
+    <Setting Name="AirTemplate" Type="System.String" Scope="Application">
+      <Value Profile="(Default)">Air206.xml</Value>
+    </Setting>
+    <Setting Name="SabreTemplate" Type="System.String" Scope="Application">
+      <Value Profile="(Default)">Sabre17.xml</Value>
+    </Setting>
+  </Settings>
+</SettingsFile>

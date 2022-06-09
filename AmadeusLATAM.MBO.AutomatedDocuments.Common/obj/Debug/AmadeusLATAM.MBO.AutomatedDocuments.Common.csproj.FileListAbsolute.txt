@@ -1,0 +1,24 @@
+C:\D\Repositorio2019\Robot 4.1 + Viajar\robot-documentador\AutomatedDocuments\AmadeusLATAM.MBO.AutomatedDocuments.Common\bin\Debug\AmadeusLATAM.MBO.AutomatedDocuments.Common.dll
+C:\D\Repositorio2019\Robot 4.1 + Viajar\robot-documentador\AutomatedDocuments\AmadeusLATAM.MBO.AutomatedDocuments.Common\bin\Debug\AmadeusLATAM.MBO.AutomatedDocuments.Common.pdb
+C:\D\Repositorio2019\Robot 4.1 + Viajar\robot-documentador\AutomatedDocuments\AmadeusLATAM.MBO.AutomatedDocuments.Common\obj\Debug\AmadeusLATAM.MBO.AutomatedDocuments.Common.csprojResolveAssemblyReference.cache
+C:\D\Repositorio2019\Robot 4.1 + Viajar\robot-documentador\AutomatedDocuments\AmadeusLATAM.MBO.AutomatedDocuments.Common\obj\Debug\AmadeusLATAM.MBO.AutomatedDocuments.Common.csproj.CoreCompileInputs.cache
+C:\D\Repositorio2019\Robot 4.1 + Viajar\robot-documentador\AutomatedDocuments\AmadeusLATAM.MBO.AutomatedDocuments.Common\obj\Debug\AmadeusLATAM.MBO.AutomatedDocuments.Common.dll
+C:\D\Repositorio2019\Robot 4.1 + Viajar\robot-documentador\AutomatedDocuments\AmadeusLATAM.MBO.AutomatedDocuments.Common\obj\Debug\AmadeusLATAM.MBO.AutomatedDocuments.Common.pdb
+C:\D\Entrega\Robot 4.1\robot-documentador\AutomatedDocuments\AmadeusLATAM.MBO.AutomatedDocuments.Common\bin\Debug\AmadeusLATAM.MBO.AutomatedDocuments.Common.dll
+C:\D\Entrega\Robot 4.1\robot-documentador\AutomatedDocuments\AmadeusLATAM.MBO.AutomatedDocuments.Common\bin\Debug\AmadeusLATAM.MBO.AutomatedDocuments.Common.pdb
+C:\D\Entrega\Robot 4.1\robot-documentador\AutomatedDocuments\AmadeusLATAM.MBO.AutomatedDocuments.Common\obj\Debug\AmadeusLATAM.MBO.AutomatedDocuments.Common.csprojResolveAssemblyReference.cache
+C:\D\Entrega\Robot 4.1\robot-documentador\AutomatedDocuments\AmadeusLATAM.MBO.AutomatedDocuments.Common\obj\Debug\AmadeusLATAM.MBO.AutomatedDocuments.Common.csproj.CoreCompileInputs.cache
+C:\D\Entrega\Robot 4.1\robot-documentador\AutomatedDocuments\AmadeusLATAM.MBO.AutomatedDocuments.Common\obj\Debug\AmadeusLATAM.MBO.AutomatedDocuments.Common.dll
+C:\D\Entrega\Robot 4.1\robot-documentador\AutomatedDocuments\AmadeusLATAM.MBO.AutomatedDocuments.Common\obj\Debug\AmadeusLATAM.MBO.AutomatedDocuments.Common.pdb
+C:\Users\d\Downloads\Robot 4.1\Robot 4.1\robot-documentador\AutomatedDocuments\AmadeusLATAM.MBO.AutomatedDocuments.Common\bin\Debug\AmadeusLATAM.MBO.AutomatedDocuments.Common.dll
+C:\Users\d\Downloads\Robot 4.1\Robot 4.1\robot-documentador\AutomatedDocuments\AmadeusLATAM.MBO.AutomatedDocuments.Common\bin\Debug\AmadeusLATAM.MBO.AutomatedDocuments.Common.pdb
+C:\Users\d\Downloads\Robot 4.1\Robot 4.1\robot-documentador\AutomatedDocuments\AmadeusLATAM.MBO.AutomatedDocuments.Common\obj\Debug\AmadeusLATAM.MBO.AutomatedDocuments.Common.csproj.AssemblyReference.cache
+C:\Users\d\Downloads\Robot 4.1\Robot 4.1\robot-documentador\AutomatedDocuments\AmadeusLATAM.MBO.AutomatedDocuments.Common\obj\Debug\AmadeusLATAM.MBO.AutomatedDocuments.Common.csproj.CoreCompileInputs.cache
+C:\Users\d\Downloads\Robot 4.1\Robot 4.1\robot-documentador\AutomatedDocuments\AmadeusLATAM.MBO.AutomatedDocuments.Common\obj\Debug\AmadeusLATAM.MBO.AutomatedDocuments.Common.dll
+C:\Users\d\Downloads\Robot 4.1\Robot 4.1\robot-documentador\AutomatedDocuments\AmadeusLATAM.MBO.AutomatedDocuments.Common\obj\Debug\AmadeusLATAM.MBO.AutomatedDocuments.Common.pdb
+F:\Repositorio\Robot 4.1\Robot 4.1\robot-documentador\AutomatedDocuments\AmadeusLATAM.MBO.AutomatedDocuments.Common\bin\Debug\AmadeusLATAM.MBO.AutomatedDocuments.Common.dll
+F:\Repositorio\Robot 4.1\Robot 4.1\robot-documentador\AutomatedDocuments\AmadeusLATAM.MBO.AutomatedDocuments.Common\bin\Debug\AmadeusLATAM.MBO.AutomatedDocuments.Common.pdb
+F:\Repositorio\Robot 4.1\Robot 4.1\robot-documentador\AutomatedDocuments\AmadeusLATAM.MBO.AutomatedDocuments.Common\obj\Debug\AmadeusLATAM.MBO.AutomatedDocuments.Common.csproj.AssemblyReference.cache
+F:\Repositorio\Robot 4.1\Robot 4.1\robot-documentador\AutomatedDocuments\AmadeusLATAM.MBO.AutomatedDocuments.Common\obj\Debug\AmadeusLATAM.MBO.AutomatedDocuments.Common.csproj.CoreCompileInputs.cache
+F:\Repositorio\Robot 4.1\Robot 4.1\robot-documentador\AutomatedDocuments\AmadeusLATAM.MBO.AutomatedDocuments.Common\obj\Debug\AmadeusLATAM.MBO.AutomatedDocuments.Common.dll
+F:\Repositorio\Robot 4.1\Robot 4.1\robot-documentador\AutomatedDocuments\AmadeusLATAM.MBO.AutomatedDocuments.Common\obj\Debug\AmadeusLATAM.MBO.AutomatedDocuments.Common.pdb
