@@ -1,0 +1,5 @@
+C:\D\Repositorio2019\Robot 4.1 + Viajar\robot-documentador\AutomatedDocuments\AmadeusLATAM.MBO.AutomatedDocuments.AuditLog\bin\Release\AmadeusLATAM.MBO.AutomatedDocuments.AuditLog.dll
+C:\D\Repositorio2019\Robot 4.1 + Viajar\robot-documentador\AutomatedDocuments\AmadeusLATAM.MBO.AutomatedDocuments.AuditLog\bin\Release\AmadeusLATAM.MBO.AutomatedDocuments.AuditLog.pdb
+C:\D\Repositorio2019\Robot 4.1 + Viajar\robot-documentador\AutomatedDocuments\AmadeusLATAM.MBO.AutomatedDocuments.AuditLog\obj\Release\AmadeusLATAM.MBO.AutomatedDocuments.AuditLog.csproj.CoreCompileInputs.cache
+C:\D\Repositorio2019\Robot 4.1 + Viajar\robot-documentador\AutomatedDocuments\AmadeusLATAM.MBO.AutomatedDocuments.AuditLog\obj\Release\AmadeusLATAM.MBO.AutomatedDocuments.AuditLog.dll
+C:\D\Repositorio2019\Robot 4.1 + Viajar\robot-documentador\AutomatedDocuments\AmadeusLATAM.MBO.AutomatedDocuments.AuditLog\obj\Release\AmadeusLATAM.MBO.AutomatedDocuments.AuditLog.pdb

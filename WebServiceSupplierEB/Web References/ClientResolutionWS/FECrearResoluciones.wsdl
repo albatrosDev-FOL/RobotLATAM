@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:tns="http://colcomercio.com.co/services/accounting/crearesoluciones" name="FECrearResoluciones" targetNamespace="http://colcomercio.com.co/services/accounting/crearesoluciones" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:documentation>
+    <wsdl:appinfo source="WMQI_APPINFO">
+      <MRWSDLAppInfo imported="true">
+        <generatedXSD location="FECrearResoluciones_V2_InlineSchema1.xsd" />
+        <binding hasEncoding="false" imported="true" name="WS_FECARGARBinding" originalBindingStyle="document" />
+      </MRWSDLAppInfo>
+    </wsdl:appinfo>
+  </wsdl:documentation>
+  <wsdl:types>
+    <xsd:schema xmlns:ibmSchExtn="http://www.ibm.com/schema/extensions" targetNamespace="http://colcomercio.com.co/services/accounting/crearesoluciones">
+      <xsd:include schemaLocation="http://10.181.0.10:7800/Accounting/Services/FECrearResoluciones?xsd=xsd0" />
+    </xsd:schema>
+  </wsdl:types>
+  <wsdl:message name="WS_FECARGARRequestMsg">
+    <wsdl:part name="WS_FECARGARParámetros" element="tns:WS_FECARGAR" />
+  </wsdl:message>
+  <wsdl:message name="WS_FECARGARResponseMsg">
+    <wsdl:part name="WS_FECARGARResult" element="tns:WS_FECARGARResponse" />
+  </wsdl:message>
+  <wsdl:portType name="FECrearResolucionesPortType">
+    <wsdl:operation name="WS_FECARGAR">
+      <wsdl:input name="WS_FECARGARRequest" message="tns:WS_FECARGARRequestMsg" />
+      <wsdl:output name="WS_FECARGARResponse" message="tns:WS_FECARGARResponseMsg" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="WS_FECARGARBinding" type="tns:FECrearResolucionesPortType">
+    <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="WS_FECARGAR">
+      <soap:operation soapAction="WS_FECARGAR.V1" />
+      <wsdl:input name="WS_FECARGARRequest">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="WS_FECARGARResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="WS_FECARGARService">
+    <wsdl:port name="WS_FECARGARPort" binding="tns:WS_FECARGARBinding">
+      <soap:address location="http://10.181.0.10:7800/Accounting/Services/FECrearResoluciones" />
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

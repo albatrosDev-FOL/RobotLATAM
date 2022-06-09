@@ -1,0 +1,52 @@
+C:\D\Repositorio2019\Robot 4.1 + Viajar\robot-documentador\AutomatedDocuments\IntegraElectronicBilling\obj\Debug\IntegraElectronicBilling.csprojResolveAssemblyReference.cache
+C:\D\Repositorio2019\Robot 4.1 + Viajar\robot-documentador\AutomatedDocuments\IntegraElectronicBilling\obj\Debug\IntegraElectronicBilling.csproj.CoreCompileInputs.cache
+C:\D\Repositorio2019\Robot 4.1 + Viajar\robot-documentador\AutomatedDocuments\IntegraElectronicBilling\bin\Debug\IntegraElectronicBilling.dll
+C:\D\Repositorio2019\Robot 4.1 + Viajar\robot-documentador\AutomatedDocuments\IntegraElectronicBilling\bin\Debug\IntegraElectronicBilling.pdb
+C:\D\Repositorio2019\Robot 4.1 + Viajar\robot-documentador\AutomatedDocuments\IntegraElectronicBilling\bin\Debug\DB_Component_V2.dll
+C:\D\Repositorio2019\Robot 4.1 + Viajar\robot-documentador\AutomatedDocuments\IntegraElectronicBilling\bin\Debug\IntegraServices.dll
+C:\D\Repositorio2019\Robot 4.1 + Viajar\robot-documentador\AutomatedDocuments\IntegraElectronicBilling\bin\Debug\IntegraTypes.dll
+C:\D\Repositorio2019\Robot 4.1 + Viajar\robot-documentador\AutomatedDocuments\IntegraElectronicBilling\bin\Debug\IntegraUtil.dll
+C:\D\Repositorio2019\Robot 4.1 + Viajar\robot-documentador\AutomatedDocuments\IntegraElectronicBilling\bin\Debug\LogAuditoria.dll
+C:\D\Repositorio2019\Robot 4.1 + Viajar\robot-documentador\AutomatedDocuments\IntegraElectronicBilling\bin\Debug\Newtonsoft.Json.dll
+C:\D\Repositorio2019\Robot 4.1 + Viajar\robot-documentador\AutomatedDocuments\IntegraElectronicBilling\bin\Debug\WebServiceSupplierEB.dll
+C:\D\Repositorio2019\Robot 4.1 + Viajar\robot-documentador\AutomatedDocuments\IntegraElectronicBilling\bin\Debug\Integra_Base.dll
+C:\D\Repositorio2019\Robot 4.1 + Viajar\robot-documentador\AutomatedDocuments\IntegraElectronicBilling\bin\Debug\QRCoder.dll
+C:\D\Repositorio2019\Robot 4.1 + Viajar\robot-documentador\AutomatedDocuments\IntegraElectronicBilling\bin\Debug\UnityEngine.dll
+C:\D\Repositorio2019\Robot 4.1 + Viajar\robot-documentador\AutomatedDocuments\IntegraElectronicBilling\bin\Debug\Newtonsoft.Json.xml
+C:\D\Repositorio2019\Robot 4.1 + Viajar\robot-documentador\AutomatedDocuments\IntegraElectronicBilling\obj\Debug\IntegraElectronicBilling.dll
+C:\D\Repositorio2019\Robot 4.1 + Viajar\robot-documentador\AutomatedDocuments\IntegraElectronicBilling\obj\Debug\IntegraElectronicBilling.pdb
+C:\D\Entrega\Robot 4.1\robot-documentador\AutomatedDocuments\IntegraElectronicBilling\bin\Debug\IntegraElectronicBilling.dll
+C:\D\Entrega\Robot 4.1\robot-documentador\AutomatedDocuments\IntegraElectronicBilling\bin\Debug\IntegraElectronicBilling.pdb
+C:\D\Entrega\Robot 4.1\robot-documentador\AutomatedDocuments\IntegraElectronicBilling\bin\Debug\DB_Component_V2.dll
+C:\D\Entrega\Robot 4.1\robot-documentador\AutomatedDocuments\IntegraElectronicBilling\bin\Debug\IntegraServices.dll
+C:\D\Entrega\Robot 4.1\robot-documentador\AutomatedDocuments\IntegraElectronicBilling\bin\Debug\IntegraTypes.dll
+C:\D\Entrega\Robot 4.1\robot-documentador\AutomatedDocuments\IntegraElectronicBilling\bin\Debug\IntegraUtil.dll
+C:\D\Entrega\Robot 4.1\robot-documentador\AutomatedDocuments\IntegraElectronicBilling\bin\Debug\LogAuditoria.dll
+C:\D\Entrega\Robot 4.1\robot-documentador\AutomatedDocuments\IntegraElectronicBilling\bin\Debug\Newtonsoft.Json.dll
+C:\D\Entrega\Robot 4.1\robot-documentador\AutomatedDocuments\IntegraElectronicBilling\bin\Debug\WebServiceSupplierEB.dll
+C:\D\Entrega\Robot 4.1\robot-documentador\AutomatedDocuments\IntegraElectronicBilling\bin\Debug\Integra_Base.dll
+C:\D\Entrega\Robot 4.1\robot-documentador\AutomatedDocuments\IntegraElectronicBilling\bin\Debug\QRCoder.dll
+C:\D\Entrega\Robot 4.1\robot-documentador\AutomatedDocuments\IntegraElectronicBilling\bin\Debug\UnityEngine.dll
+C:\D\Entrega\Robot 4.1\robot-documentador\AutomatedDocuments\IntegraElectronicBilling\bin\Debug\Newtonsoft.Json.xml
+C:\D\Entrega\Robot 4.1\robot-documentador\AutomatedDocuments\IntegraElectronicBilling\obj\Debug\IntegraElectronicBilling.csprojResolveAssemblyReference.cache
+C:\D\Entrega\Robot 4.1\robot-documentador\AutomatedDocuments\IntegraElectronicBilling\obj\Debug\IntegraElectronicBilling.csproj.CoreCompileInputs.cache
+C:\D\Entrega\Robot 4.1\robot-documentador\AutomatedDocuments\IntegraElectronicBilling\obj\Debug\IntegraElectronicBilling.dll
+C:\D\Entrega\Robot 4.1\robot-documentador\AutomatedDocuments\IntegraElectronicBilling\obj\Debug\IntegraElectronicBilling.pdb
+F:\Repositorio\Robot 4.1\Robot 4.1\robot-documentador\AutomatedDocuments\IntegraElectronicBilling\bin\Debug\IntegraElectronicBilling.dll
+F:\Repositorio\Robot 4.1\Robot 4.1\robot-documentador\AutomatedDocuments\IntegraElectronicBilling\bin\Debug\IntegraElectronicBilling.pdb
+F:\Repositorio\Robot 4.1\Robot 4.1\robot-documentador\AutomatedDocuments\IntegraElectronicBilling\bin\Debug\DB_Component_V2.dll
+F:\Repositorio\Robot 4.1\Robot 4.1\robot-documentador\AutomatedDocuments\IntegraElectronicBilling\bin\Debug\IntegraServices.dll
+F:\Repositorio\Robot 4.1\Robot 4.1\robot-documentador\AutomatedDocuments\IntegraElectronicBilling\bin\Debug\IntegraTypes.dll
+F:\Repositorio\Robot 4.1\Robot 4.1\robot-documentador\AutomatedDocuments\IntegraElectronicBilling\bin\Debug\IntegraUtil.dll
+F:\Repositorio\Robot 4.1\Robot 4.1\robot-documentador\AutomatedDocuments\IntegraElectronicBilling\bin\Debug\LogAuditoria.dll
+F:\Repositorio\Robot 4.1\Robot 4.1\robot-documentador\AutomatedDocuments\IntegraElectronicBilling\bin\Debug\Newtonsoft.Json.dll
+F:\Repositorio\Robot 4.1\Robot 4.1\robot-documentador\AutomatedDocuments\IntegraElectronicBilling\bin\Debug\WebServiceSupplierEB.dll
+F:\Repositorio\Robot 4.1\Robot 4.1\robot-documentador\AutomatedDocuments\IntegraElectronicBilling\bin\Debug\Integra_Base.dll
+F:\Repositorio\Robot 4.1\Robot 4.1\robot-documentador\AutomatedDocuments\IntegraElectronicBilling\bin\Debug\QRCoder.dll
+F:\Repositorio\Robot 4.1\Robot 4.1\robot-documentador\AutomatedDocuments\IntegraElectronicBilling\bin\Debug\UnityEngine.dll
+F:\Repositorio\Robot 4.1\Robot 4.1\robot-documentador\AutomatedDocuments\IntegraElectronicBilling\bin\Debug\Newtonsoft.Json.xml
+F:\Repositorio\Robot 4.1\Robot 4.1\robot-documentador\AutomatedDocuments\IntegraElectronicBilling\obj\Debug\IntegraElectronicBilling.csproj.AssemblyReference.cache
+F:\Repositorio\Robot 4.1\Robot 4.1\robot-documentador\AutomatedDocuments\IntegraElectronicBilling\obj\Debug\IntegraElectronicBilling.csproj.CoreCompileInputs.cache
+F:\Repositorio\Robot 4.1\Robot 4.1\robot-documentador\AutomatedDocuments\IntegraElectronicBilling\obj\Debug\IntegraElectronicBilling.csproj.CopyComplete
+F:\Repositorio\Robot 4.1\Robot 4.1\robot-documentador\AutomatedDocuments\IntegraElectronicBilling\obj\Debug\IntegraElectronicBilling.dll
+F:\Repositorio\Robot 4.1\Robot 4.1\robot-documentador\AutomatedDocuments\IntegraElectronicBilling\obj\Debug\IntegraElectronicBilling.pdb

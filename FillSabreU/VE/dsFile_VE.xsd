@@ -1,0 +1,159 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<xs:schema id="dsFile_VE" targetNamespace="http://tempuri.org/dsFile_VE.xsd" elementFormDefault="qualified"
+	attributeFormDefault="qualified" xmlns="http://tempuri.org/dsFile_VE.xsd" xmlns:mstns="http://tempuri.org/dsFile_VE.xsd"
+	xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+	<xs:element name="dsFile_VE" msdata:IsDataSet="true">
+		<xs:complexType>
+			<xs:choice maxOccurs="unbounded">
+				<xs:element name="File">
+					<xs:complexType>
+						<xs:sequence>
+							<xs:element name="Id" type="xs:int" />
+							<xs:element name="CreationDate" type="xs:dateTime" minOccurs="0" />
+							<xs:element name="PNR" type="xs:string" minOccurs="0" />
+							<xs:element name="AgencyBranchId" type="xs:int" minOccurs="0" />
+							<xs:element name="UserCode" type="xs:string" minOccurs="0" />
+							<xs:element name="CustomerId" type="xs:int" minOccurs="0" />
+							<xs:element name="FileStateId" type="xs:int" minOccurs="0" />
+							<xs:element name="CoinIATACode" type="xs:string" minOccurs="0" />
+							<xs:element name="IATACode" type="xs:string" minOccurs="0" />
+						</xs:sequence>
+					</xs:complexType>
+				</xs:element>
+				<xs:element name="FileDetails">
+					<xs:complexType>
+						<xs:sequence>
+							<xs:element name="Id" msdata:ReadOnly="true" msdata:AutoIncrement="true" type="xs:int" />
+							<xs:element name="ProductId" type="xs:int" />
+							<xs:element name="FareWithTaxes" type="xs:decimal" />
+							<xs:element name="Fare" type="xs:decimal" />
+							<xs:element name="AmadeusValidationValue" type="xs:string" minOccurs="0" />
+							<xs:element name="FileId" type="xs:int" />
+							<xs:element name="TMR" type="xs:int" minOccurs="0" />
+							<xs:element name="PaxFirstName" type="xs:string" minOccurs="0" />
+							<xs:element name="PaxLastName" type="xs:string" minOccurs="0" />
+							<xs:element name="PaxType" type="xs:string" minOccurs="0" />
+							<xs:element name="CEmyId" type="xs:int" minOccurs="0" />
+							<xs:element name="CReasonCodeId" type="xs:int" minOccurs="0" />
+							<xs:element name="CCostCenterId" type="xs:int" minOccurs="0" />
+							<xs:element name="ProductStateId" type="xs:int" />
+							<xs:element name="DestinationID" type="xs:int" minOccurs="0" />
+							<xs:element name="SupplierId" type="xs:int" />
+							<xs:element name="ReferenceValue" type="xs:decimal" minOccurs="0" />
+							<xs:element name="ReferenceDate" type="xs:dateTime" minOccurs="0" />
+							<xs:element name="Element" type="xs:int" minOccurs="0" />
+							<xs:element name="PAYMENTMODIFIED" type="xs:boolean" minOccurs="0" />
+							<xs:element name="ForeignFare" type="xs:decimal" minOccurs="0" />
+							<xs:element name="TourCode" type="xs:string" minOccurs="0" />
+							<xs:element name="FullFare" type="xs:decimal" minOccurs="0" />
+							<xs:element name="LowFare" type="xs:decimal" minOccurs="0" />
+							<xs:element name="SCCostCenterId" type="xs:int" minOccurs="0" />
+						</xs:sequence>
+					</xs:complexType>
+				</xs:element>
+				<xs:element name="FileTaxes">
+					<xs:complexType>
+						<xs:sequence>
+							<xs:element name="Id" msdata:ReadOnly="true" msdata:AutoIncrement="true" type="xs:int" />
+							<xs:element name="TaxId" type="xs:int" minOccurs="0" />
+							<xs:element name="Value" type="xs:decimal" minOccurs="0" />
+							<xs:element name="FileDetailsId" type="xs:int" minOccurs="0" />
+							<xs:element name="Element" type="xs:int" minOccurs="0" />
+						</xs:sequence>
+					</xs:complexType>
+				</xs:element>
+				<xs:element name="Itinerary">
+					<xs:complexType>
+						<xs:sequence>
+							<xs:element name="Id" type="xs:int" />
+							<xs:element name="AirClassId" type="xs:int" minOccurs="0" />
+							<xs:element name="DepartureDate" type="xs:dateTime" />
+							<xs:element name="ArrivalDate" type="xs:dateTime" />
+							<xs:element name="FlightNumber" type="xs:string" />
+							<xs:element name="FiledetailId" type="xs:int" />
+							<xs:element name="DepartureAirportIATACode" type="xs:string" />
+							<xs:element name="ArrivalAirportIATACode" type="xs:string" />
+							<xs:element name="Refund" type="xs:boolean" minOccurs="0" />
+							<xs:element name="Element" type="xs:int" minOccurs="0" />
+						</xs:sequence>
+					</xs:complexType>
+				</xs:element>
+				<xs:element name="Payments">
+					<xs:complexType>
+						<xs:sequence>
+							<xs:element name="Id" msdata:ReadOnly="true" msdata:AutoIncrement="true" type="xs:int" />
+							<xs:element name="FileDetailId" type="xs:int" minOccurs="0" />
+							<xs:element name="PaymentMethodId" type="xs:int" minOccurs="0" />
+							<xs:element name="Value" type="xs:decimal" minOccurs="0" />
+							<xs:element name="PaymentCardId" type="xs:int" minOccurs="0" />
+							<xs:element name="VoucherNumber" type="xs:string" minOccurs="0" />
+							<xs:element name="Element" type="xs:int" minOccurs="0" />
+							<xs:element name="authorization" type="xs:string" minOccurs="0" />
+						</xs:sequence>
+					</xs:complexType>
+				</xs:element>
+				<xs:element name="Ticket">
+					<xs:complexType>
+						<xs:sequence>
+							<xs:element name="Id" type="xs:int" />
+							<xs:element name="FileDetailId" type="xs:int" />
+							<xs:element name="SupplierId" type="xs:int" />
+							<xs:element name="SerieNumber" type="xs:string" minOccurs="0" />
+							<xs:element name="TicketNumber" type="xs:string" minOccurs="0" />
+							<xs:element name="IsConjunted" type="xs:boolean" minOccurs="0" />
+							<xs:element name="IsChecked" type="xs:boolean" minOccurs="0" />
+							<xs:element name="IsElectronic" type="xs:boolean" minOccurs="0" />
+							<xs:element name="Element" type="xs:int" minOccurs="0" />
+							<xs:element name="StockSpecialId" type="xs:int" minOccurs="0" />
+							<xs:element name="IATACode" type="xs:int" minOccurs="0" />
+						</xs:sequence>
+					</xs:complexType>
+				</xs:element>
+				<xs:element name="Revi">
+					<xs:complexType>
+						<xs:sequence>
+							<xs:element name="FileDetailId" type="xs:int" />
+							<xs:element name="TicketNumber" type="xs:string" minOccurs="0" />
+							<xs:element name="TicketValue" type="xs:decimal" minOccurs="0" />
+							<xs:element name="Element" type="xs:int" minOccurs="0" />
+							<xs:element name="CouponNumber" type="xs:int" minOccurs="0" />
+						</xs:sequence>
+					</xs:complexType>
+				</xs:element>
+				<xs:element name="Observations">
+					<xs:complexType>
+						<xs:sequence>
+							<xs:element name="ObservationID" type="xs:string" minOccurs="0" />
+							<xs:element name="Observation" type="xs:string" minOccurs="0" />
+							<xs:element name="FiledetailId" type="xs:int" minOccurs="0" />
+						</xs:sequence>
+					</xs:complexType>
+				</xs:element>
+			</xs:choice>
+		</xs:complexType>
+		<xs:unique name="dsFileKey1" msdata:PrimaryKey="true">
+			<xs:selector xpath=".//mstns:File" />
+			<xs:field xpath="mstns:Id" />
+		</xs:unique>
+		<xs:unique name="dsFileKey2" msdata:PrimaryKey="true">
+			<xs:selector xpath=".//mstns:FileDetails" />
+			<xs:field xpath="mstns:Id" />
+		</xs:unique>
+		<xs:unique name="dsFileKey3" msdata:PrimaryKey="true">
+			<xs:selector xpath=".//mstns:FileTaxes" />
+			<xs:field xpath="mstns:Id" />
+		</xs:unique>
+		<xs:unique name="dsFileKey4" msdata:PrimaryKey="true">
+			<xs:selector xpath=".//mstns:Itinerary" />
+			<xs:field xpath="mstns:Id" />
+		</xs:unique>
+		<xs:unique name="dsFileKey5" msdata:PrimaryKey="true">
+			<xs:selector xpath=".//mstns:Payments" />
+			<xs:field xpath="mstns:Id" />
+		</xs:unique>
+		<xs:unique name="dsFileKey6" msdata:PrimaryKey="true">
+			<xs:selector xpath=".//mstns:Ticket" />
+			<xs:field xpath="mstns:Id" />
+		</xs:unique>
+	</xs:element>
+</xs:schema>

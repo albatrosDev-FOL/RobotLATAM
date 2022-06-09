@@ -1,0 +1,28 @@
+C:\D\Repositorio2019\Robot 4.1 + Viajar\robot-documentador\AutomatedDocuments\RobotExecDAL\bin\Debug\RobotExecDAL.dll
+C:\D\Repositorio2019\Robot 4.1 + Viajar\robot-documentador\AutomatedDocuments\RobotExecDAL\bin\Debug\RobotExecDAL.pdb
+C:\D\Repositorio2019\Robot 4.1 + Viajar\robot-documentador\AutomatedDocuments\RobotExecDAL\bin\Debug\Microsoft.Practices.EnterpriseLibrary.Common.dll
+C:\D\Repositorio2019\Robot 4.1 + Viajar\robot-documentador\AutomatedDocuments\RobotExecDAL\bin\Debug\Microsoft.Practices.EnterpriseLibrary.Data.dll
+C:\D\Repositorio2019\Robot 4.1 + Viajar\robot-documentador\AutomatedDocuments\RobotExecDAL\bin\Debug\Microsoft.Practices.ObjectBuilder.dll
+C:\D\Repositorio2019\Robot 4.1 + Viajar\robot-documentador\AutomatedDocuments\RobotExecDAL\obj\Debug\RobotExecDAL.csprojResolveAssemblyReference.cache
+C:\D\Repositorio2019\Robot 4.1 + Viajar\robot-documentador\AutomatedDocuments\RobotExecDAL\obj\Debug\RobotExecDAL.csproj.CoreCompileInputs.cache
+C:\D\Repositorio2019\Robot 4.1 + Viajar\robot-documentador\AutomatedDocuments\RobotExecDAL\obj\Debug\RobotExecDAL.dll
+C:\D\Repositorio2019\Robot 4.1 + Viajar\robot-documentador\AutomatedDocuments\RobotExecDAL\obj\Debug\RobotExecDAL.pdb
+C:\D\Entrega\Robot 4.1\robot-documentador\AutomatedDocuments\RobotExecDAL\bin\Debug\RobotExecDAL.dll
+C:\D\Entrega\Robot 4.1\robot-documentador\AutomatedDocuments\RobotExecDAL\bin\Debug\RobotExecDAL.pdb
+C:\D\Entrega\Robot 4.1\robot-documentador\AutomatedDocuments\RobotExecDAL\bin\Debug\Microsoft.Practices.EnterpriseLibrary.Common.dll
+C:\D\Entrega\Robot 4.1\robot-documentador\AutomatedDocuments\RobotExecDAL\bin\Debug\Microsoft.Practices.EnterpriseLibrary.Data.dll
+C:\D\Entrega\Robot 4.1\robot-documentador\AutomatedDocuments\RobotExecDAL\bin\Debug\Microsoft.Practices.ObjectBuilder.dll
+C:\D\Entrega\Robot 4.1\robot-documentador\AutomatedDocuments\RobotExecDAL\obj\Debug\RobotExecDAL.csprojResolveAssemblyReference.cache
+C:\D\Entrega\Robot 4.1\robot-documentador\AutomatedDocuments\RobotExecDAL\obj\Debug\RobotExecDAL.csproj.CoreCompileInputs.cache
+C:\D\Entrega\Robot 4.1\robot-documentador\AutomatedDocuments\RobotExecDAL\obj\Debug\RobotExecDAL.dll
+C:\D\Entrega\Robot 4.1\robot-documentador\AutomatedDocuments\RobotExecDAL\obj\Debug\RobotExecDAL.pdb
+F:\Repositorio\Robot 4.1\Robot 4.1\robot-documentador\AutomatedDocuments\RobotExecDAL\bin\Debug\RobotExecDAL.dll
+F:\Repositorio\Robot 4.1\Robot 4.1\robot-documentador\AutomatedDocuments\RobotExecDAL\bin\Debug\RobotExecDAL.pdb
+F:\Repositorio\Robot 4.1\Robot 4.1\robot-documentador\AutomatedDocuments\RobotExecDAL\bin\Debug\Microsoft.Practices.EnterpriseLibrary.Common.dll
+F:\Repositorio\Robot 4.1\Robot 4.1\robot-documentador\AutomatedDocuments\RobotExecDAL\bin\Debug\Microsoft.Practices.EnterpriseLibrary.Data.dll
+F:\Repositorio\Robot 4.1\Robot 4.1\robot-documentador\AutomatedDocuments\RobotExecDAL\bin\Debug\Microsoft.Practices.ObjectBuilder.dll
+F:\Repositorio\Robot 4.1\Robot 4.1\robot-documentador\AutomatedDocuments\RobotExecDAL\obj\Debug\RobotExecDAL.csproj.AssemblyReference.cache
+F:\Repositorio\Robot 4.1\Robot 4.1\robot-documentador\AutomatedDocuments\RobotExecDAL\obj\Debug\RobotExecDAL.csproj.CoreCompileInputs.cache
+F:\Repositorio\Robot 4.1\Robot 4.1\robot-documentador\AutomatedDocuments\RobotExecDAL\obj\Debug\RobotExecDAL.csproj.CopyComplete
+F:\Repositorio\Robot 4.1\Robot 4.1\robot-documentador\AutomatedDocuments\RobotExecDAL\obj\Debug\RobotExecDAL.dll
+F:\Repositorio\Robot 4.1\Robot 4.1\robot-documentador\AutomatedDocuments\RobotExecDAL\obj\Debug\RobotExecDAL.pdb

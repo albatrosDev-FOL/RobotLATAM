@@ -1,0 +1,191 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>8.0.30703</ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{77A9A630-F8DE-486E-AF9E-7074FE2BBC20}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>AmadeusLATAM.MBO.AutomatedDocuments.Utilities</RootNamespace>
+    <AssemblyName>AmadeusLATAM.MBO.AutomatedDocuments.Utilities</AssemblyName>
+    <TargetFrameworkVersion>v4.0</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <SccProjectName>SAK</SccProjectName>
+    <SccLocalPath>SAK</SccLocalPath>
+    <SccAuxPath>SAK</SccAuxPath>
+    <SccProvider>SAK</SccProvider>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <PlatformTarget>x86</PlatformTarget>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|x86'">
+    <PlatformTarget>x86</PlatformTarget>
+    <OutputPath>bin\x86\Debug\</OutputPath>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Release|x86'">
+    <PlatformTarget>x86</PlatformTarget>
+    <OutputPath>bin\x86\Release\</OutputPath>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Amadeus.LATAM.MBO.DAL, Version=1.0.0.0, Culture=neutral, processorArchitecture=x86">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\DLLReferences\RobotFacturacionElectronica\Amadeus.LATAM.MBO.DAL.dll</HintPath>
+    </Reference>
+    <Reference Include="Amadeus.LATAM.MBO.Utilites, Version=1.0.0.0, Culture=neutral, processorArchitecture=x86">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\DLLReferences\RobotFacturacionElectronica\Amadeus.LATAM.MBO.Utilites.dll</HintPath>
+    </Reference>
+    <Reference Include="AmadeusLATAM.MBO.Model, Version=1.0.0.0, Culture=neutral, processorArchitecture=x86">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\DLLReferences\RobotFacturacionElectronica\AmadeusLATAM.MBO.Model.dll</HintPath>
+    </Reference>
+    <Reference Include="CrystalDecisions.CrystalReports.Engine, Version=13.0.2000.0, Culture=neutral, PublicKeyToken=692fbea5521e1304, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\..\..\..\..\Program Files (x86)\SAP BusinessObjects\Crystal Reports for .NET Framework 4.0\Common\SAP BusinessObjects Enterprise XI 4.0\win32_x86\dotnet\CrystalDecisions.CrystalReports.Engine.dll</HintPath>
+    </Reference>
+    <Reference Include="CrystalDecisions.ReportSource, Version=13.0.2000.0, Culture=neutral, PublicKeyToken=692fbea5521e1304, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\..\..\..\..\Program Files (x86)\SAP BusinessObjects\Crystal Reports for .NET Framework 4.0\Common\SAP BusinessObjects Enterprise XI 4.0\win32_x86\dotnet\CrystalDecisions.ReportSource.dll</HintPath>
+    </Reference>
+    <Reference Include="CrystalDecisions.Shared, Version=13.0.2000.0, Culture=neutral, PublicKeyToken=692fbea5521e1304, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\..\..\..\..\Program Files (x86)\SAP BusinessObjects\Crystal Reports for .NET Framework 4.0\Common\SAP BusinessObjects Enterprise XI 4.0\win32_x86\dotnet\CrystalDecisions.Shared.dll</HintPath>
+    </Reference>
+    <Reference Include="CrystalDecisions.Windows.Forms, Version=13.0.2000.0, Culture=neutral, PublicKeyToken=692fbea5521e1304, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\..\..\..\..\Program Files (x86)\SAP BusinessObjects\Crystal Reports for .NET Framework 4.0\Common\SAP BusinessObjects Enterprise XI 4.0\win32_x86\dotnet\CrystalDecisions.Windows.Forms.dll</HintPath>
+    </Reference>
+    <Reference Include="IntegraGlobalVars, Version=2.3.0.0, Culture=neutral, processorArchitecture=x86">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>Dll_EB\IntegraGlobalVars.dll</HintPath>
+    </Reference>
+    <Reference Include="IntegraMenuUserC, Version=2.3.0.0, Culture=neutral, processorArchitecture=x86">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>Dll_EB\IntegraMenuUserC.dll</HintPath>
+    </Reference>
+    <Reference Include="IntegraUtil, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>Dll_EB\IntegraUtil.dll</HintPath>
+    </Reference>
+    <Reference Include="Integra_Base">
+      <HintPath>..\DLLReferences\Integra\Integra_Base.dll</HintPath>
+    </Reference>
+    <Reference Include="Integra_Report">
+      <HintPath>Dll_EB\Integra_Report.dll</HintPath>
+    </Reference>
+    <Reference Include="LogAuditoria">
+      <HintPath>..\DLLReferences\Integra\LogAuditoria.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.VisualBasic" />
+    <Reference Include="QRCoder, Version=1.3.2.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>Dll_EB\QRCoder.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.configuration" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Xml" />
+    <Reference Include="TaFeeCalc, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\DLLReferences\Util\TaFeeCalc.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine, Version=0.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>Dll_EB\UnityEngine.dll</HintPath>
+    </Reference>
+    <Reference Include="WebServiceSupplierEB, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\DLLReferences\WebServiceSupplierEB.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="dsTravelFile.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>dsTravelFile.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="Utilities.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\AmadeusLATAM.MBO.AutomatedDocuments.Common\AmadeusLATAM.MBO.AutomatedDocuments.Common.csproj">
+      <Project>{4DC32D37-543F-46CA-AB93-0C48E986981A}</Project>
+      <Name>AmadeusLATAM.MBO.AutomatedDocuments.Common</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\AmadeusLATAM.MBO.AutomatedDocuments.DAL\AmadeusLATAM.MBO.AutomatedDocuments.DAL.csproj">
+      <Project>{4e7e20c1-42b2-4d67-af31-0300860ef40a}</Project>
+      <Name>AmadeusLATAM.MBO.AutomatedDocuments.DAL</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\AmadeusLATAM.MBO.AutomatedDocuments.Entities\AmadeusLATAM.MBO.AutomatedDocuments.Entities.csproj">
+      <Project>{30225E5B-C700-4BE1-BB8F-39218C757D72}</Project>
+      <Name>AmadeusLATAM.MBO.AutomatedDocuments.Entities</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\AmadeusLATAM.MBO.AutomatedDocuments.Invoice\AmadeusLATAM.MBO.AutomatedDocuments.Invoice.vbproj">
+      <Project>{5b939c3f-ac2c-4bcf-b1e8-de3e8e72f993}</Project>
+      <Name>AmadeusLATAM.MBO.AutomatedDocuments.Invoice</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\AmadeusLATAM.MBO.Printing\AmadeusLATAM.MBO.Printing.csproj">
+      <Project>{0553a505-09cf-4aa5-87eb-e221917026de}</Project>
+      <Name>AmadeusLATAM.MBO.Printing</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\DB_COMPONENT_V2\DB_Component_V2.vbproj">
+      <Project>{d4c2bbfa-a036-4ae1-8312-0a16000def15}</Project>
+      <Name>DB_Component_V2</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\IntegraRCOnline\IntegraRCOnline.vbproj">
+      <Project>{C44478F6-0666-4191-ACF1-1DC5937C0647}</Project>
+      <Name>IntegraRCOnline</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Class Diagram\Diagram_Utilities.cd" />
+    <None Include="dsTravelFile.xsc">
+      <DependentUpon>dsTravelFile.xsd</DependentUpon>
+    </None>
+    <None Include="dsTravelFile.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>dsTravelFile.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="dsTravelFile.xss">
+      <DependentUpon>dsTravelFile.xsd</DependentUpon>
+    </None>
+    <None Include="dsTravelFile.xsx">
+      <DependentUpon>dsTravelFile.xsd</DependentUpon>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <WCFMetadata Include="Service References\" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

@@ -1,0 +1,62 @@
+C:\D\Repositorio2019\Robot 4.1 + Viajar\robot-documentador\AutomatedDocuments\AmadeusLATAM.MBO.AutomatedDocuments.KIU.KIUReader\bin\Debug\AmadeusLATAM.MBO.AutomatedDocuments.KIU.KIUReader.dll
+C:\D\Repositorio2019\Robot 4.1 + Viajar\robot-documentador\AutomatedDocuments\AmadeusLATAM.MBO.AutomatedDocuments.KIU.KIUReader\bin\Debug\AmadeusLATAM.MBO.AutomatedDocuments.KIU.KIUReader.pdb
+C:\D\Repositorio2019\Robot 4.1 + Viajar\robot-documentador\AutomatedDocuments\AmadeusLATAM.MBO.AutomatedDocuments.KIU.KIUReader\bin\Debug\AmadeusLATAM.MBO.AutomatedDocuments.DAL.dll
+C:\D\Repositorio2019\Robot 4.1 + Viajar\robot-documentador\AutomatedDocuments\AmadeusLATAM.MBO.AutomatedDocuments.KIU.KIUReader\bin\Debug\AmadeusLATAM.MBO.AutomatedDocuments.Entities.dll
+C:\D\Repositorio2019\Robot 4.1 + Viajar\robot-documentador\AutomatedDocuments\AmadeusLATAM.MBO.AutomatedDocuments.KIU.KIUReader\bin\Debug\WebServiceSupplierEB.dll
+C:\D\Repositorio2019\Robot 4.1 + Viajar\robot-documentador\AutomatedDocuments\AmadeusLATAM.MBO.AutomatedDocuments.KIU.KIUReader\bin\Debug\DB_Component_V2.dll
+C:\D\Repositorio2019\Robot 4.1 + Viajar\robot-documentador\AutomatedDocuments\AmadeusLATAM.MBO.AutomatedDocuments.KIU.KIUReader\bin\Debug\Integra_Base.dll
+C:\D\Repositorio2019\Robot 4.1 + Viajar\robot-documentador\AutomatedDocuments\AmadeusLATAM.MBO.AutomatedDocuments.KIU.KIUReader\bin\Debug\QRCoder.dll
+C:\D\Repositorio2019\Robot 4.1 + Viajar\robot-documentador\AutomatedDocuments\AmadeusLATAM.MBO.AutomatedDocuments.KIU.KIUReader\bin\Debug\UnityEngine.dll
+C:\D\Repositorio2019\Robot 4.1 + Viajar\robot-documentador\AutomatedDocuments\AmadeusLATAM.MBO.AutomatedDocuments.KIU.KIUReader\bin\Debug\AmadeusLATAM.MBO.AutomatedDocuments.DAL.pdb
+C:\D\Repositorio2019\Robot 4.1 + Viajar\robot-documentador\AutomatedDocuments\AmadeusLATAM.MBO.AutomatedDocuments.KIU.KIUReader\bin\Debug\AmadeusLATAM.MBO.AutomatedDocuments.Entities.pdb
+C:\D\Repositorio2019\Robot 4.1 + Viajar\robot-documentador\AutomatedDocuments\AmadeusLATAM.MBO.AutomatedDocuments.KIU.KIUReader\obj\Debug\AmadeusLATAM.MBO.AutomatedDocuments.KIU.KIUReader.csprojResolveAssemblyReference.cache
+C:\D\Repositorio2019\Robot 4.1 + Viajar\robot-documentador\AutomatedDocuments\AmadeusLATAM.MBO.AutomatedDocuments.KIU.KIUReader\obj\Debug\AmadeusLATAM.MBO.AutomatedDocuments.KIU.KIUReader.csproj.CoreCompileInputs.cache
+C:\D\Repositorio2019\Robot 4.1 + Viajar\robot-documentador\AutomatedDocuments\AmadeusLATAM.MBO.AutomatedDocuments.KIU.KIUReader\obj\Debug\AmadeusLATAM.MBO.AutomatedDocuments.KIU.KIUReader.dll
+C:\D\Repositorio2019\Robot 4.1 + Viajar\robot-documentador\AutomatedDocuments\AmadeusLATAM.MBO.AutomatedDocuments.KIU.KIUReader\obj\Debug\AmadeusLATAM.MBO.AutomatedDocuments.KIU.KIUReader.pdb
+C:\D\Entrega\Robot 4.1\robot-documentador\AutomatedDocuments\AmadeusLATAM.MBO.AutomatedDocuments.KIU.KIUReader\bin\Debug\AmadeusLATAM.MBO.AutomatedDocuments.KIU.KIUReader.dll
+C:\D\Entrega\Robot 4.1\robot-documentador\AutomatedDocuments\AmadeusLATAM.MBO.AutomatedDocuments.KIU.KIUReader\bin\Debug\AmadeusLATAM.MBO.AutomatedDocuments.KIU.KIUReader.pdb
+C:\D\Entrega\Robot 4.1\robot-documentador\AutomatedDocuments\AmadeusLATAM.MBO.AutomatedDocuments.KIU.KIUReader\bin\Debug\AmadeusLATAM.MBO.AutomatedDocuments.DAL.dll
+C:\D\Entrega\Robot 4.1\robot-documentador\AutomatedDocuments\AmadeusLATAM.MBO.AutomatedDocuments.KIU.KIUReader\bin\Debug\AmadeusLATAM.MBO.AutomatedDocuments.Entities.dll
+C:\D\Entrega\Robot 4.1\robot-documentador\AutomatedDocuments\AmadeusLATAM.MBO.AutomatedDocuments.KIU.KIUReader\bin\Debug\WebServiceSupplierEB.dll
+C:\D\Entrega\Robot 4.1\robot-documentador\AutomatedDocuments\AmadeusLATAM.MBO.AutomatedDocuments.KIU.KIUReader\bin\Debug\DB_Component_V2.dll
+C:\D\Entrega\Robot 4.1\robot-documentador\AutomatedDocuments\AmadeusLATAM.MBO.AutomatedDocuments.KIU.KIUReader\bin\Debug\Integra_Base.dll
+C:\D\Entrega\Robot 4.1\robot-documentador\AutomatedDocuments\AmadeusLATAM.MBO.AutomatedDocuments.KIU.KIUReader\bin\Debug\QRCoder.dll
+C:\D\Entrega\Robot 4.1\robot-documentador\AutomatedDocuments\AmadeusLATAM.MBO.AutomatedDocuments.KIU.KIUReader\bin\Debug\UnityEngine.dll
+C:\D\Entrega\Robot 4.1\robot-documentador\AutomatedDocuments\AmadeusLATAM.MBO.AutomatedDocuments.KIU.KIUReader\bin\Debug\AmadeusLATAM.MBO.AutomatedDocuments.DAL.pdb
+C:\D\Entrega\Robot 4.1\robot-documentador\AutomatedDocuments\AmadeusLATAM.MBO.AutomatedDocuments.KIU.KIUReader\bin\Debug\AmadeusLATAM.MBO.AutomatedDocuments.Entities.pdb
+C:\D\Entrega\Robot 4.1\robot-documentador\AutomatedDocuments\AmadeusLATAM.MBO.AutomatedDocuments.KIU.KIUReader\obj\Debug\AmadeusLATAM.MBO.AutomatedDocuments.KIU.KIUReader.csprojResolveAssemblyReference.cache
+C:\D\Entrega\Robot 4.1\robot-documentador\AutomatedDocuments\AmadeusLATAM.MBO.AutomatedDocuments.KIU.KIUReader\obj\Debug\AmadeusLATAM.MBO.AutomatedDocuments.KIU.KIUReader.csproj.CoreCompileInputs.cache
+C:\D\Entrega\Robot 4.1\robot-documentador\AutomatedDocuments\AmadeusLATAM.MBO.AutomatedDocuments.KIU.KIUReader\obj\Debug\AmadeusLATAM.MBO.AutomatedDocuments.KIU.KIUReader.dll
+C:\D\Entrega\Robot 4.1\robot-documentador\AutomatedDocuments\AmadeusLATAM.MBO.AutomatedDocuments.KIU.KIUReader\obj\Debug\AmadeusLATAM.MBO.AutomatedDocuments.KIU.KIUReader.pdb
+C:\Users\d\Downloads\Robot 4.1\Robot 4.1\robot-documentador\AutomatedDocuments\AmadeusLATAM.MBO.AutomatedDocuments.KIU.KIUReader\bin\Debug\AmadeusLATAM.MBO.AutomatedDocuments.KIU.KIUReader.dll
+C:\Users\d\Downloads\Robot 4.1\Robot 4.1\robot-documentador\AutomatedDocuments\AmadeusLATAM.MBO.AutomatedDocuments.KIU.KIUReader\bin\Debug\AmadeusLATAM.MBO.AutomatedDocuments.KIU.KIUReader.pdb
+C:\Users\d\Downloads\Robot 4.1\Robot 4.1\robot-documentador\AutomatedDocuments\AmadeusLATAM.MBO.AutomatedDocuments.KIU.KIUReader\bin\Debug\AmadeusLATAM.MBO.AutomatedDocuments.DAL.dll
+C:\Users\d\Downloads\Robot 4.1\Robot 4.1\robot-documentador\AutomatedDocuments\AmadeusLATAM.MBO.AutomatedDocuments.KIU.KIUReader\bin\Debug\AmadeusLATAM.MBO.AutomatedDocuments.Entities.dll
+C:\Users\d\Downloads\Robot 4.1\Robot 4.1\robot-documentador\AutomatedDocuments\AmadeusLATAM.MBO.AutomatedDocuments.KIU.KIUReader\bin\Debug\WebServiceSupplierEB.dll
+C:\Users\d\Downloads\Robot 4.1\Robot 4.1\robot-documentador\AutomatedDocuments\AmadeusLATAM.MBO.AutomatedDocuments.KIU.KIUReader\bin\Debug\DB_Component_V2.dll
+C:\Users\d\Downloads\Robot 4.1\Robot 4.1\robot-documentador\AutomatedDocuments\AmadeusLATAM.MBO.AutomatedDocuments.KIU.KIUReader\bin\Debug\Integra_Base.dll
+C:\Users\d\Downloads\Robot 4.1\Robot 4.1\robot-documentador\AutomatedDocuments\AmadeusLATAM.MBO.AutomatedDocuments.KIU.KIUReader\bin\Debug\QRCoder.dll
+C:\Users\d\Downloads\Robot 4.1\Robot 4.1\robot-documentador\AutomatedDocuments\AmadeusLATAM.MBO.AutomatedDocuments.KIU.KIUReader\bin\Debug\UnityEngine.dll
+C:\Users\d\Downloads\Robot 4.1\Robot 4.1\robot-documentador\AutomatedDocuments\AmadeusLATAM.MBO.AutomatedDocuments.KIU.KIUReader\bin\Debug\AmadeusLATAM.MBO.AutomatedDocuments.DAL.pdb
+C:\Users\d\Downloads\Robot 4.1\Robot 4.1\robot-documentador\AutomatedDocuments\AmadeusLATAM.MBO.AutomatedDocuments.KIU.KIUReader\bin\Debug\AmadeusLATAM.MBO.AutomatedDocuments.Entities.pdb
+C:\Users\d\Downloads\Robot 4.1\Robot 4.1\robot-documentador\AutomatedDocuments\AmadeusLATAM.MBO.AutomatedDocuments.KIU.KIUReader\obj\Debug\AmadeusLATAM.MBO.AutomatedDocuments.KIU.KIUReader.csproj.AssemblyReference.cache
+C:\Users\d\Downloads\Robot 4.1\Robot 4.1\robot-documentador\AutomatedDocuments\AmadeusLATAM.MBO.AutomatedDocuments.KIU.KIUReader\obj\Debug\AmadeusLATAM.MBO.AutomatedDocuments.KIU.KIUReader.csproj.CoreCompileInputs.cache
+C:\Users\d\Downloads\Robot 4.1\Robot 4.1\robot-documentador\AutomatedDocuments\AmadeusLATAM.MBO.AutomatedDocuments.KIU.KIUReader\obj\Debug\AmadeusLATAM.MBO.AutomatedDocuments.KIU.KIUReader.csproj.CopyComplete
+C:\Users\d\Downloads\Robot 4.1\Robot 4.1\robot-documentador\AutomatedDocuments\AmadeusLATAM.MBO.AutomatedDocuments.KIU.KIUReader\obj\Debug\AmadeusLATAM.MBO.AutomatedDocuments.KIU.KIUReader.dll
+C:\Users\d\Downloads\Robot 4.1\Robot 4.1\robot-documentador\AutomatedDocuments\AmadeusLATAM.MBO.AutomatedDocuments.KIU.KIUReader\obj\Debug\AmadeusLATAM.MBO.AutomatedDocuments.KIU.KIUReader.pdb
+F:\Repositorio\Robot 4.1\Robot 4.1\robot-documentador\AutomatedDocuments\AmadeusLATAM.MBO.AutomatedDocuments.KIU.KIUReader\bin\Debug\AmadeusLATAM.MBO.AutomatedDocuments.KIU.KIUReader.dll
+F:\Repositorio\Robot 4.1\Robot 4.1\robot-documentador\AutomatedDocuments\AmadeusLATAM.MBO.AutomatedDocuments.KIU.KIUReader\bin\Debug\AmadeusLATAM.MBO.AutomatedDocuments.KIU.KIUReader.pdb
+F:\Repositorio\Robot 4.1\Robot 4.1\robot-documentador\AutomatedDocuments\AmadeusLATAM.MBO.AutomatedDocuments.KIU.KIUReader\bin\Debug\AmadeusLATAM.MBO.AutomatedDocuments.DAL.dll
+F:\Repositorio\Robot 4.1\Robot 4.1\robot-documentador\AutomatedDocuments\AmadeusLATAM.MBO.AutomatedDocuments.KIU.KIUReader\bin\Debug\AmadeusLATAM.MBO.AutomatedDocuments.Entities.dll
+F:\Repositorio\Robot 4.1\Robot 4.1\robot-documentador\AutomatedDocuments\AmadeusLATAM.MBO.AutomatedDocuments.KIU.KIUReader\bin\Debug\WebServiceSupplierEB.dll
+F:\Repositorio\Robot 4.1\Robot 4.1\robot-documentador\AutomatedDocuments\AmadeusLATAM.MBO.AutomatedDocuments.KIU.KIUReader\bin\Debug\DB_Component_V2.dll
+F:\Repositorio\Robot 4.1\Robot 4.1\robot-documentador\AutomatedDocuments\AmadeusLATAM.MBO.AutomatedDocuments.KIU.KIUReader\bin\Debug\Integra_Base.dll
+F:\Repositorio\Robot 4.1\Robot 4.1\robot-documentador\AutomatedDocuments\AmadeusLATAM.MBO.AutomatedDocuments.KIU.KIUReader\bin\Debug\QRCoder.dll
+F:\Repositorio\Robot 4.1\Robot 4.1\robot-documentador\AutomatedDocuments\AmadeusLATAM.MBO.AutomatedDocuments.KIU.KIUReader\bin\Debug\UnityEngine.dll
+F:\Repositorio\Robot 4.1\Robot 4.1\robot-documentador\AutomatedDocuments\AmadeusLATAM.MBO.AutomatedDocuments.KIU.KIUReader\bin\Debug\AmadeusLATAM.MBO.AutomatedDocuments.DAL.pdb
+F:\Repositorio\Robot 4.1\Robot 4.1\robot-documentador\AutomatedDocuments\AmadeusLATAM.MBO.AutomatedDocuments.KIU.KIUReader\bin\Debug\AmadeusLATAM.MBO.AutomatedDocuments.Entities.pdb
+F:\Repositorio\Robot 4.1\Robot 4.1\robot-documentador\AutomatedDocuments\AmadeusLATAM.MBO.AutomatedDocuments.KIU.KIUReader\obj\Debug\AmadeusLATAM.MBO.AutomatedDocuments.KIU.KIUReader.csproj.AssemblyReference.cache
+F:\Repositorio\Robot 4.1\Robot 4.1\robot-documentador\AutomatedDocuments\AmadeusLATAM.MBO.AutomatedDocuments.KIU.KIUReader\obj\Debug\AmadeusLATAM.MBO.AutomatedDocuments.KIU.KIUReader.csproj.CoreCompileInputs.cache
+F:\Repositorio\Robot 4.1\Robot 4.1\robot-documentador\AutomatedDocuments\AmadeusLATAM.MBO.AutomatedDocuments.KIU.KIUReader\obj\Debug\AmadeusLATAM.MBO.AutomatedDocuments.KIU.KIUReader.csproj.CopyComplete
+F:\Repositorio\Robot 4.1\Robot 4.1\robot-documentador\AutomatedDocuments\AmadeusLATAM.MBO.AutomatedDocuments.KIU.KIUReader\obj\Debug\AmadeusLATAM.MBO.AutomatedDocuments.KIU.KIUReader.dll
+F:\Repositorio\Robot 4.1\Robot 4.1\robot-documentador\AutomatedDocuments\AmadeusLATAM.MBO.AutomatedDocuments.KIU.KIUReader\obj\Debug\AmadeusLATAM.MBO.AutomatedDocuments.KIU.KIUReader.pdb

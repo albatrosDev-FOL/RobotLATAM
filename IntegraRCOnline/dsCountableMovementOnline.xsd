@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema id="dsCountableMovementOnline" targetNamespace="http://tempuri.org/dsCountableMovement.xsd" xmlns:mstns="http://tempuri.org/dsCountableMovement.xsd" xmlns="http://tempuri.org/dsCountableMovement.xsd" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata" xmlns:msprop="urn:schemas-microsoft-com:xml-msprop" attributeFormDefault="qualified" elementFormDefault="qualified">
+  <xs:annotation>
+    <xs:appinfo source="urn:schemas-microsoft-com:xml-msdatasource">
+      <DataSource DefaultConnectionIndex="0" FunctionsComponentName="QueriesTableAdapter" Modifier="AutoLayout, AnsiClass, Class, Public" SchemaSerializationMode="IncludeSchema" xmlns="urn:schemas-microsoft-com:xml-msdatasource">
+        <Connections />
+        <Tables />
+        <Sources />
+      </DataSource>
+    </xs:appinfo>
+  </xs:annotation>
+  <xs:element name="dsCountableMovementOnline" msdata:IsDataSet="true" msdata:Locale="en-US" msprop:Generator_DataSetName="dsCountableMovementOnline" msprop:Generator_UserDSName="dsCountableMovementOnline">
+    <xs:complexType>
+      <xs:choice minOccurs="0" maxOccurs="unbounded">
+        <xs:element name="CountableMovement" msprop:Generator_TableClassName="CountableMovementDataTable" msprop:Generator_TableVarName="tableCountableMovement" msprop:Generator_TablePropName="CountableMovement" msprop:Generator_RowDeletingName="CountableMovementRowDeleting" msprop:Generator_RowChangingName="CountableMovementRowChanging" msprop:Generator_RowEvHandlerName="CountableMovementRowChangeEventHandler" msprop:Generator_RowDeletedName="CountableMovementRowDeleted" msprop:Generator_UserTableName="CountableMovement" msprop:Generator_RowChangedName="CountableMovementRowChanged" msprop:Generator_RowEvArgName="CountableMovementRowChangeEvent" msprop:Generator_RowClassName="CountableMovementRow">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="ID" msdata:ReadOnly="true" msdata:AutoIncrement="true" msprop:Generator_ColumnVarNameInTable="columnID" msprop:Generator_ColumnPropNameInRow="ID" msprop:Generator_ColumnPropNameInTable="IDColumn" msprop:Generator_UserColumnName="ID" type="xs:int" />
+              <xs:element name="CompanyID" msprop:Generator_ColumnVarNameInTable="columnCompanyID" msprop:Generator_ColumnPropNameInRow="CompanyID" msprop:Generator_ColumnPropNameInTable="CompanyIDColumn" msprop:Generator_UserColumnName="CompanyID" type="xs:int" minOccurs="0" />
+              <xs:element name="AgencyBranchID" msprop:Generator_ColumnVarNameInTable="columnAgencyBranchID" msprop:Generator_ColumnPropNameInRow="AgencyBranchID" msprop:Generator_ColumnPropNameInTable="AgencyBranchIDColumn" msprop:Generator_UserColumnName="AgencyBranchID" type="xs:int" minOccurs="0" />
+              <xs:element name="DocumentID" msprop:Generator_ColumnVarNameInTable="columnDocumentID" msprop:Generator_ColumnPropNameInRow="DocumentID" msprop:Generator_ColumnPropNameInTable="DocumentIDColumn" msprop:Generator_UserColumnName="DocumentID" type="xs:int" minOccurs="0" />
+              <xs:element name="DocumentNumber" msprop:Generator_ColumnVarNameInTable="columnDocumentNumber" msprop:Generator_ColumnPropNameInRow="DocumentNumber" msprop:Generator_ColumnPropNameInTable="DocumentNumberColumn" msprop:Generator_UserColumnName="DocumentNumber" type="xs:string" minOccurs="0" />
+              <xs:element name="Date" msprop:Generator_ColumnVarNameInTable="columnDate" msprop:Generator_ColumnPropNameInRow="_Date" msprop:Generator_ColumnPropNameInTable="DateColumn" msprop:Generator_UserColumnName="Date" type="xs:dateTime" minOccurs="0" />
+              <xs:element name="Month" msprop:Generator_ColumnVarNameInTable="columnMonth" msprop:Generator_ColumnPropNameInRow="Month" msprop:Generator_ColumnPropNameInTable="MonthColumn" msprop:Generator_UserColumnName="Month" type="xs:int" minOccurs="0" />
+              <xs:element name="Year" msprop:Generator_ColumnVarNameInTable="columnYear" msprop:Generator_ColumnPropNameInRow="Year" msprop:Generator_ColumnPropNameInTable="YearColumn" msprop:Generator_UserColumnName="Year" type="xs:int" minOccurs="0" />
+              <xs:element name="AccountID" msprop:Generator_ColumnVarNameInTable="columnAccountID" msprop:Generator_ColumnPropNameInRow="AccountID" msprop:Generator_ColumnPropNameInTable="AccountIDColumn" msprop:Generator_UserColumnName="AccountID" type="xs:int" minOccurs="0" />
+              <xs:element name="AccountClass" msprop:Generator_ColumnVarNameInTable="columnAccountClass" msprop:Generator_ColumnPropNameInRow="AccountClass" msprop:Generator_ColumnPropNameInTable="AccountClassColumn" msprop:Generator_UserColumnName="AccountClass" type="xs:string" minOccurs="0" />
+              <xs:element name="AccountGroup" msprop:Generator_ColumnVarNameInTable="columnAccountGroup" msprop:Generator_ColumnPropNameInRow="AccountGroup" msprop:Generator_ColumnPropNameInTable="AccountGroupColumn" msprop:Generator_UserColumnName="AccountGroup" type="xs:string" minOccurs="0" />
+              <xs:element name="AccountGreater" msprop:Generator_ColumnVarNameInTable="columnAccountGreater" msprop:Generator_ColumnPropNameInRow="AccountGreater" msprop:Generator_ColumnPropNameInTable="AccountGreaterColumn" msprop:Generator_UserColumnName="AccountGreater" type="xs:string" minOccurs="0" />
+              <xs:element name="SubAccount" msprop:Generator_ColumnVarNameInTable="columnSubAccount" msprop:Generator_ColumnPropNameInRow="SubAccount" msprop:Generator_ColumnPropNameInTable="SubAccountColumn" msprop:Generator_UserColumnName="SubAccount" type="xs:string" minOccurs="0" />
+              <xs:element name="AuxiliarAccount" msprop:Generator_ColumnVarNameInTable="columnAuxiliarAccount" msprop:Generator_ColumnPropNameInRow="AuxiliarAccount" msprop:Generator_ColumnPropNameInTable="AuxiliarAccountColumn" msprop:Generator_UserColumnName="AuxiliarAccount" type="xs:string" minOccurs="0" />
+              <xs:element name="ThirdPartyID" msprop:Generator_ColumnVarNameInTable="columnThirdPartyID" msprop:Generator_ColumnPropNameInRow="ThirdPartyID" msprop:Generator_ColumnPropNameInTable="ThirdPartyIDColumn" msprop:Generator_UserColumnName="ThirdPartyID" type="xs:int" minOccurs="0" />
+              <xs:element name="CenterCostID" msprop:Generator_ColumnVarNameInTable="columnCenterCostID" msprop:Generator_ColumnPropNameInRow="CenterCostID" msprop:Generator_ColumnPropNameInTable="CenterCostIDColumn" msprop:Generator_UserColumnName="CenterCostID" type="xs:int" minOccurs="0" />
+              <xs:element name="MovementType" msprop:Generator_ColumnVarNameInTable="columnMovementType" msprop:Generator_ColumnPropNameInRow="MovementType" msprop:Generator_ColumnPropNameInTable="MovementTypeColumn" msprop:Generator_UserColumnName="MovementType" type="xs:string" minOccurs="0" />
+              <xs:element name="Value" msprop:Generator_ColumnVarNameInTable="columnValue" msprop:Generator_ColumnPropNameInRow="Value" msprop:Generator_ColumnPropNameInTable="ValueColumn" msprop:Generator_UserColumnName="Value" type="xs:decimal" minOccurs="0" />
+              <xs:element name="Base" msprop:Generator_ColumnVarNameInTable="columnBase" msprop:Generator_ColumnPropNameInRow="Base" msprop:Generator_ColumnPropNameInTable="BaseColumn" msprop:Generator_UserColumnName="Base" type="xs:decimal" minOccurs="0" />
+              <xs:element name="Detail" msprop:Generator_ColumnVarNameInTable="columnDetail" msprop:Generator_ColumnPropNameInRow="Detail" msprop:Generator_ColumnPropNameInTable="DetailColumn" msprop:Generator_UserColumnName="Detail" type="xs:string" minOccurs="0" />
+              <xs:element name="Closed" msprop:Generator_ColumnVarNameInTable="columnClosed" msprop:Generator_ColumnPropNameInRow="Closed" msprop:Generator_ColumnPropNameInTable="ClosedColumn" msprop:Generator_UserColumnName="Closed" type="xs:boolean" minOccurs="0" />
+              <xs:element name="TransactionID" msprop:Generator_ColumnVarNameInTable="columnTransactionID" msprop:Generator_ColumnPropNameInRow="TransactionID" msprop:Generator_ColumnPropNameInTable="TransactionIDColumn" msprop:Generator_UserColumnName="TransactionID" type="xs:int" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:choice>
+    </xs:complexType>
+    <xs:unique name="dsCountableMovementKey1" msdata:PrimaryKey="true">
+      <xs:selector xpath=".//mstns:CountableMovement" />
+      <xs:field xpath="mstns:ID" />
+    </xs:unique>
+  </xs:element>
+</xs:schema>

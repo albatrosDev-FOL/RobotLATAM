@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ReferenceGroup xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" ID="445c00db-99f7-4f7f-97d6-32facbd8f6c4" xmlns="urn:schemas-microsoft-com:xml-wcfservicemap">
+  <ClientOptions>
+    <GenerateAsynchronousMethods>false</GenerateAsynchronousMethods>
+    <EnableDataBinding>true</EnableDataBinding>
+    <ExcludedTypes />
+    <ImportXmlTypes>false</ImportXmlTypes>
+    <GenerateInternalTypes>false</GenerateInternalTypes>
+    <GenerateMessageContracts>true</GenerateMessageContracts>
+    <NamespaceMappings />
+    <CollectionMappings />
+    <GenerateSerializableTypes>true</GenerateSerializableTypes>
+    <Serializer>Auto</Serializer>
+    <UseSerializerForFaults>true</UseSerializerForFaults>
+    <ReferenceAllAssemblies>true</ReferenceAllAssemblies>
+    <ReferencedAssemblies />
+    <ReferencedDataContractTypes />
+    <ServiceContractMappings />
+  </ClientOptions>
+  <MetadataSources>
+    <MetadataSource Address="http://localhost:62354/TurismoMasoService.svc" Protocol="http" SourceId="1" />
+  </MetadataSources>
+  <Metadata>
+    <MetadataFile FileName="TurismoMasoService.xsd" MetadataType="Schema" ID="24ba52fa-dfaf-4696-ad79-beaead7dfe38" SourceId="1" SourceUrl="http://localhost:62354/TurismoMasoService.svc?xsd=xsd1" />
+    <MetadataFile FileName="TurismoMasoService1.xsd" MetadataType="Schema" ID="06efe73c-7c1a-4ff6-9175-cadb74a53356" SourceId="1" SourceUrl="http://localhost:62354/TurismoMasoService.svc?xsd=xsd0" />
+    <MetadataFile FileName="TurismoMasoService.disco" MetadataType="Disco" ID="a1f9486a-5f9c-47ae-b071-ddabf506e820" SourceId="1" SourceUrl="http://localhost:62354/TurismoMasoService.svc?disco" />
+    <MetadataFile FileName="TurismoMasoService.wsdl" MetadataType="Wsdl" ID="6ba643d2-c47a-4b5c-b84c-3e2cd6492135" SourceId="1" SourceUrl="http://localhost:62354/TurismoMasoService.svc?wsdl" />
+  </Metadata>
+  <Extensions>
+    <ExtensionFile FileName="configuration91.svcinfo" Name="configuration91.svcinfo" />
+    <ExtensionFile FileName="configuration.svcinfo" Name="configuration.svcinfo" />
+  </Extensions>
+</ReferenceGroup>

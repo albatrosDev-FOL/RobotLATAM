@@ -1,0 +1,43 @@
+C:\D\Repositorio2019\Robot 4.1 + Viajar\robot-documentador\AutomatedDocuments\RobotExecLogic\bin\Debug\RobotExecLogic.dll
+C:\D\Repositorio2019\Robot 4.1 + Viajar\robot-documentador\AutomatedDocuments\RobotExecLogic\bin\Debug\RobotExecLogic.pdb
+C:\D\Repositorio2019\Robot 4.1 + Viajar\robot-documentador\AutomatedDocuments\RobotExecLogic\bin\Debug\Ionic.Zip.dll
+C:\D\Repositorio2019\Robot 4.1 + Viajar\robot-documentador\AutomatedDocuments\RobotExecLogic\bin\Debug\RobotExecDAL.dll
+C:\D\Repositorio2019\Robot 4.1 + Viajar\robot-documentador\AutomatedDocuments\RobotExecLogic\bin\Debug\Microsoft.Practices.EnterpriseLibrary.Data.dll
+C:\D\Repositorio2019\Robot 4.1 + Viajar\robot-documentador\AutomatedDocuments\RobotExecLogic\bin\Debug\Microsoft.Practices.EnterpriseLibrary.Common.dll
+C:\D\Repositorio2019\Robot 4.1 + Viajar\robot-documentador\AutomatedDocuments\RobotExecLogic\bin\Debug\Microsoft.Practices.ObjectBuilder.dll
+C:\D\Repositorio2019\Robot 4.1 + Viajar\robot-documentador\AutomatedDocuments\RobotExecLogic\bin\Debug\RobotExecDAL.pdb
+C:\D\Repositorio2019\Robot 4.1 + Viajar\robot-documentador\AutomatedDocuments\RobotExecLogic\obj\Debug\RobotExecLogic.csprojResolveAssemblyReference.cache
+C:\D\Repositorio2019\Robot 4.1 + Viajar\robot-documentador\AutomatedDocuments\RobotExecLogic\obj\Debug\RobotExecLogic.RobotUpdaterScreen.resources
+C:\D\Repositorio2019\Robot 4.1 + Viajar\robot-documentador\AutomatedDocuments\RobotExecLogic\obj\Debug\RobotExecLogic.csproj.GenerateResource.Cache
+C:\D\Repositorio2019\Robot 4.1 + Viajar\robot-documentador\AutomatedDocuments\RobotExecLogic\obj\Debug\RobotExecLogic.csproj.CoreCompileInputs.cache
+C:\D\Repositorio2019\Robot 4.1 + Viajar\robot-documentador\AutomatedDocuments\RobotExecLogic\obj\Debug\RobotExecLogic.dll
+C:\D\Repositorio2019\Robot 4.1 + Viajar\robot-documentador\AutomatedDocuments\RobotExecLogic\obj\Debug\RobotExecLogic.pdb
+C:\D\Entrega\Robot 4.1\robot-documentador\AutomatedDocuments\RobotExecLogic\bin\Debug\RobotExecLogic.dll
+C:\D\Entrega\Robot 4.1\robot-documentador\AutomatedDocuments\RobotExecLogic\bin\Debug\RobotExecLogic.pdb
+C:\D\Entrega\Robot 4.1\robot-documentador\AutomatedDocuments\RobotExecLogic\bin\Debug\Ionic.Zip.dll
+C:\D\Entrega\Robot 4.1\robot-documentador\AutomatedDocuments\RobotExecLogic\bin\Debug\RobotExecDAL.dll
+C:\D\Entrega\Robot 4.1\robot-documentador\AutomatedDocuments\RobotExecLogic\bin\Debug\Microsoft.Practices.EnterpriseLibrary.Data.dll
+C:\D\Entrega\Robot 4.1\robot-documentador\AutomatedDocuments\RobotExecLogic\bin\Debug\Microsoft.Practices.EnterpriseLibrary.Common.dll
+C:\D\Entrega\Robot 4.1\robot-documentador\AutomatedDocuments\RobotExecLogic\bin\Debug\Microsoft.Practices.ObjectBuilder.dll
+C:\D\Entrega\Robot 4.1\robot-documentador\AutomatedDocuments\RobotExecLogic\bin\Debug\RobotExecDAL.pdb
+C:\D\Entrega\Robot 4.1\robot-documentador\AutomatedDocuments\RobotExecLogic\obj\Debug\RobotExecLogic.csprojResolveAssemblyReference.cache
+C:\D\Entrega\Robot 4.1\robot-documentador\AutomatedDocuments\RobotExecLogic\obj\Debug\RobotExecLogic.RobotUpdaterScreen.resources
+C:\D\Entrega\Robot 4.1\robot-documentador\AutomatedDocuments\RobotExecLogic\obj\Debug\RobotExecLogic.csproj.GenerateResource.Cache
+C:\D\Entrega\Robot 4.1\robot-documentador\AutomatedDocuments\RobotExecLogic\obj\Debug\RobotExecLogic.csproj.CoreCompileInputs.cache
+C:\D\Entrega\Robot 4.1\robot-documentador\AutomatedDocuments\RobotExecLogic\obj\Debug\RobotExecLogic.dll
+C:\D\Entrega\Robot 4.1\robot-documentador\AutomatedDocuments\RobotExecLogic\obj\Debug\RobotExecLogic.pdb
+F:\Repositorio\Robot 4.1\Robot 4.1\robot-documentador\AutomatedDocuments\RobotExecLogic\bin\Debug\RobotExecLogic.dll
+F:\Repositorio\Robot 4.1\Robot 4.1\robot-documentador\AutomatedDocuments\RobotExecLogic\bin\Debug\RobotExecLogic.pdb
+F:\Repositorio\Robot 4.1\Robot 4.1\robot-documentador\AutomatedDocuments\RobotExecLogic\bin\Debug\Ionic.Zip.dll
+F:\Repositorio\Robot 4.1\Robot 4.1\robot-documentador\AutomatedDocuments\RobotExecLogic\bin\Debug\RobotExecDAL.dll
+F:\Repositorio\Robot 4.1\Robot 4.1\robot-documentador\AutomatedDocuments\RobotExecLogic\bin\Debug\Microsoft.Practices.EnterpriseLibrary.Data.dll
+F:\Repositorio\Robot 4.1\Robot 4.1\robot-documentador\AutomatedDocuments\RobotExecLogic\bin\Debug\Microsoft.Practices.EnterpriseLibrary.Common.dll
+F:\Repositorio\Robot 4.1\Robot 4.1\robot-documentador\AutomatedDocuments\RobotExecLogic\bin\Debug\Microsoft.Practices.ObjectBuilder.dll
+F:\Repositorio\Robot 4.1\Robot 4.1\robot-documentador\AutomatedDocuments\RobotExecLogic\bin\Debug\RobotExecDAL.pdb
+F:\Repositorio\Robot 4.1\Robot 4.1\robot-documentador\AutomatedDocuments\RobotExecLogic\obj\Debug\RobotExecLogic.csproj.AssemblyReference.cache
+F:\Repositorio\Robot 4.1\Robot 4.1\robot-documentador\AutomatedDocuments\RobotExecLogic\obj\Debug\RobotExecLogic.RobotUpdaterScreen.resources
+F:\Repositorio\Robot 4.1\Robot 4.1\robot-documentador\AutomatedDocuments\RobotExecLogic\obj\Debug\RobotExecLogic.csproj.GenerateResource.cache
+F:\Repositorio\Robot 4.1\Robot 4.1\robot-documentador\AutomatedDocuments\RobotExecLogic\obj\Debug\RobotExecLogic.csproj.CoreCompileInputs.cache
+F:\Repositorio\Robot 4.1\Robot 4.1\robot-documentador\AutomatedDocuments\RobotExecLogic\obj\Debug\RobotExecLogic.csproj.CopyComplete
+F:\Repositorio\Robot 4.1\Robot 4.1\robot-documentador\AutomatedDocuments\RobotExecLogic\obj\Debug\RobotExecLogic.dll
+F:\Repositorio\Robot 4.1\Robot 4.1\robot-documentador\AutomatedDocuments\RobotExecLogic\obj\Debug\RobotExecLogic.pdb

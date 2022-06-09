@@ -1,0 +1,106 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ClassDiagram MajorVersion="1" MinorVersion="1">
+  <Class Name="FillSabreU.clsFillSabre">
+    <Position X="0.5" Y="0.5" Width="2.75" />
+    <TypeIdentifier>
+      <HashCode>IAABQKIMiRgAQiBAtOsQkBIiEhoDs5oQJUEQQHCACRs=</HashCode>
+      <FileName>clsFillSabre.vb</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="FillSabreU.dsFile">
+    <Position X="3.75" Y="0.5" Width="3" />
+    <Compartments>
+      <Compartment Name="Nested Types" Collapsed="false" />
+    </Compartments>
+    <NestedTypes>
+      <Delegate Name="FillSabreU.dsFile.FileTaxesRowChangeEventHandler" Collapsed="true">
+        <TypeIdentifier />
+      </Delegate>
+      <Delegate Name="FillSabreU.dsFile.FileRowChangeEventHandler" Collapsed="true">
+        <TypeIdentifier />
+      </Delegate>
+      <Delegate Name="FillSabreU.dsFile.ReviRowChangeEventHandler" Collapsed="true">
+        <TypeIdentifier />
+      </Delegate>
+      <Class Name="FillSabreU.dsFile.ItineraryRowChangeEvent" Collapsed="true">
+        <TypeIdentifier />
+      </Class>
+      <Class Name="FillSabreU.dsFile.FileDetailsDataTable" Collapsed="true">
+        <TypeIdentifier />
+      </Class>
+      <Delegate Name="FillSabreU.dsFile.TicketRowChangeEventHandler" Collapsed="true">
+        <TypeIdentifier />
+      </Delegate>
+      <Class Name="FillSabreU.dsFile.FileDataTable" Collapsed="true">
+        <TypeIdentifier />
+      </Class>
+      <Class Name="FillSabreU.dsFile.FileRowChangeEvent" Collapsed="true">
+        <TypeIdentifier />
+      </Class>
+      <Class Name="FillSabreU.dsFile.ItineraryRow" Collapsed="true">
+        <TypeIdentifier />
+      </Class>
+      <Class Name="FillSabreU.dsFile.PaymentsDataTable" Collapsed="true">
+        <TypeIdentifier />
+      </Class>
+      <Delegate Name="FillSabreU.dsFile.ItineraryRowChangeEventHandler" Collapsed="true">
+        <TypeIdentifier />
+      </Delegate>
+      <Class Name="FillSabreU.dsFile.FileTaxesRowChangeEvent" Collapsed="true">
+        <TypeIdentifier />
+      </Class>
+      <Class Name="FillSabreU.dsFile.ReviDataTable" Collapsed="true">
+        <TypeIdentifier />
+      </Class>
+      <Class Name="FillSabreU.dsFile.FileDetailsRowChangeEvent" Collapsed="true">
+        <TypeIdentifier />
+      </Class>
+      <Class Name="FillSabreU.dsFile.FileTaxesRow" Collapsed="true">
+        <TypeIdentifier />
+      </Class>
+      <Class Name="FillSabreU.dsFile.FileRow" Collapsed="true">
+        <TypeIdentifier />
+      </Class>
+      <Class Name="FillSabreU.dsFile.FileTaxesDataTable" Collapsed="true">
+        <TypeIdentifier />
+      </Class>
+      <Delegate Name="FillSabreU.dsFile.PaymentsRowChangeEventHandler" Collapsed="true">
+        <TypeIdentifier />
+      </Delegate>
+      <Class Name="FillSabreU.dsFile.PaymentsRow" Collapsed="true">
+        <TypeIdentifier />
+      </Class>
+      <Class Name="FillSabreU.dsFile.ReviRow" Collapsed="true">
+        <TypeIdentifier />
+      </Class>
+      <Class Name="FillSabreU.dsFile.TicketDataTable" Collapsed="true">
+        <TypeIdentifier />
+      </Class>
+      <Delegate Name="FillSabreU.dsFile.FileDetailsRowChangeEventHandler" Collapsed="true">
+        <TypeIdentifier />
+      </Delegate>
+      <Class Name="FillSabreU.dsFile.ItineraryDataTable" Collapsed="true">
+        <TypeIdentifier />
+      </Class>
+      <Class Name="FillSabreU.dsFile.FileDetailsRow" Collapsed="true">
+        <TypeIdentifier />
+      </Class>
+      <Class Name="FillSabreU.dsFile.TicketRowChangeEvent" Collapsed="true">
+        <TypeIdentifier />
+      </Class>
+      <Class Name="FillSabreU.dsFile.TicketRow" Collapsed="true">
+        <TypeIdentifier />
+      </Class>
+      <Class Name="FillSabreU.dsFile.ReviRowChangeEvent" Collapsed="true">
+        <TypeIdentifier />
+      </Class>
+      <Class Name="FillSabreU.dsFile.PaymentsRowChangeEvent" Collapsed="true">
+        <TypeIdentifier />
+      </Class>
+    </NestedTypes>
+    <TypeIdentifier>
+      <HashCode>AAgGAAAAAwBAIAJCBwkIQIQAAIgHQBiAAAAAAAEIBBA=</HashCode>
+    </TypeIdentifier>
+  </Class>
+  <Font Name="Segoe UI" Size="9" />
+</ClassDiagram>

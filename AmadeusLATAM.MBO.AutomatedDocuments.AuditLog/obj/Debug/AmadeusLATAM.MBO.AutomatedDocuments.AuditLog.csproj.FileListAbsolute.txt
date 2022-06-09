@@ -1,0 +1,22 @@
+C:\D\Repositorio2019\Robot 4.1 + Viajar\robot-documentador\AutomatedDocuments\AmadeusLATAM.MBO.AutomatedDocuments.AuditLog\bin\Debug\AmadeusLATAM.MBO.AutomatedDocuments.AuditLog.dll
+C:\D\Repositorio2019\Robot 4.1 + Viajar\robot-documentador\AutomatedDocuments\AmadeusLATAM.MBO.AutomatedDocuments.AuditLog\bin\Debug\AmadeusLATAM.MBO.AutomatedDocuments.AuditLog.pdb
+C:\D\Repositorio2019\Robot 4.1 + Viajar\robot-documentador\AutomatedDocuments\AmadeusLATAM.MBO.AutomatedDocuments.AuditLog\obj\Debug\AmadeusLATAM.MBO.AutomatedDocuments.AuditLog.csproj.CoreCompileInputs.cache
+C:\D\Repositorio2019\Robot 4.1 + Viajar\robot-documentador\AutomatedDocuments\AmadeusLATAM.MBO.AutomatedDocuments.AuditLog\obj\Debug\AmadeusLATAM.MBO.AutomatedDocuments.AuditLog.dll
+C:\D\Repositorio2019\Robot 4.1 + Viajar\robot-documentador\AutomatedDocuments\AmadeusLATAM.MBO.AutomatedDocuments.AuditLog\obj\Debug\AmadeusLATAM.MBO.AutomatedDocuments.AuditLog.pdb
+C:\D\Entrega\Robot 4.1\robot-documentador\AutomatedDocuments\AmadeusLATAM.MBO.AutomatedDocuments.AuditLog\bin\Debug\AmadeusLATAM.MBO.AutomatedDocuments.AuditLog.dll
+C:\D\Entrega\Robot 4.1\robot-documentador\AutomatedDocuments\AmadeusLATAM.MBO.AutomatedDocuments.AuditLog\bin\Debug\AmadeusLATAM.MBO.AutomatedDocuments.AuditLog.pdb
+C:\D\Entrega\Robot 4.1\robot-documentador\AutomatedDocuments\AmadeusLATAM.MBO.AutomatedDocuments.AuditLog\obj\Debug\AmadeusLATAM.MBO.AutomatedDocuments.AuditLog.csproj.CoreCompileInputs.cache
+C:\D\Entrega\Robot 4.1\robot-documentador\AutomatedDocuments\AmadeusLATAM.MBO.AutomatedDocuments.AuditLog\obj\Debug\AmadeusLATAM.MBO.AutomatedDocuments.AuditLog.dll
+C:\D\Entrega\Robot 4.1\robot-documentador\AutomatedDocuments\AmadeusLATAM.MBO.AutomatedDocuments.AuditLog\obj\Debug\AmadeusLATAM.MBO.AutomatedDocuments.AuditLog.pdb
+C:\Users\d\Downloads\Robot 4.1\Robot 4.1\robot-documentador\AutomatedDocuments\AmadeusLATAM.MBO.AutomatedDocuments.AuditLog\bin\Debug\AmadeusLATAM.MBO.AutomatedDocuments.AuditLog.dll
+C:\Users\d\Downloads\Robot 4.1\Robot 4.1\robot-documentador\AutomatedDocuments\AmadeusLATAM.MBO.AutomatedDocuments.AuditLog\bin\Debug\AmadeusLATAM.MBO.AutomatedDocuments.AuditLog.pdb
+C:\Users\d\Downloads\Robot 4.1\Robot 4.1\robot-documentador\AutomatedDocuments\AmadeusLATAM.MBO.AutomatedDocuments.AuditLog\obj\Debug\AmadeusLATAM.MBO.AutomatedDocuments.AuditLog.csproj.AssemblyReference.cache
+C:\Users\d\Downloads\Robot 4.1\Robot 4.1\robot-documentador\AutomatedDocuments\AmadeusLATAM.MBO.AutomatedDocuments.AuditLog\obj\Debug\AmadeusLATAM.MBO.AutomatedDocuments.AuditLog.csproj.CoreCompileInputs.cache
+C:\Users\d\Downloads\Robot 4.1\Robot 4.1\robot-documentador\AutomatedDocuments\AmadeusLATAM.MBO.AutomatedDocuments.AuditLog\obj\Debug\AmadeusLATAM.MBO.AutomatedDocuments.AuditLog.dll
+C:\Users\d\Downloads\Robot 4.1\Robot 4.1\robot-documentador\AutomatedDocuments\AmadeusLATAM.MBO.AutomatedDocuments.AuditLog\obj\Debug\AmadeusLATAM.MBO.AutomatedDocuments.AuditLog.pdb
+F:\Repositorio\Robot 4.1\Robot 4.1\robot-documentador\AutomatedDocuments\AmadeusLATAM.MBO.AutomatedDocuments.AuditLog\bin\Debug\AmadeusLATAM.MBO.AutomatedDocuments.AuditLog.dll
+F:\Repositorio\Robot 4.1\Robot 4.1\robot-documentador\AutomatedDocuments\AmadeusLATAM.MBO.AutomatedDocuments.AuditLog\bin\Debug\AmadeusLATAM.MBO.AutomatedDocuments.AuditLog.pdb
+F:\Repositorio\Robot 4.1\Robot 4.1\robot-documentador\AutomatedDocuments\AmadeusLATAM.MBO.AutomatedDocuments.AuditLog\obj\Debug\AmadeusLATAM.MBO.AutomatedDocuments.AuditLog.csproj.AssemblyReference.cache
+F:\Repositorio\Robot 4.1\Robot 4.1\robot-documentador\AutomatedDocuments\AmadeusLATAM.MBO.AutomatedDocuments.AuditLog\obj\Debug\AmadeusLATAM.MBO.AutomatedDocuments.AuditLog.csproj.CoreCompileInputs.cache
+F:\Repositorio\Robot 4.1\Robot 4.1\robot-documentador\AutomatedDocuments\AmadeusLATAM.MBO.AutomatedDocuments.AuditLog\obj\Debug\AmadeusLATAM.MBO.AutomatedDocuments.AuditLog.dll
+F:\Repositorio\Robot 4.1\Robot 4.1\robot-documentador\AutomatedDocuments\AmadeusLATAM.MBO.AutomatedDocuments.AuditLog\obj\Debug\AmadeusLATAM.MBO.AutomatedDocuments.AuditLog.pdb
