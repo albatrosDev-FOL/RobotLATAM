@@ -94,8 +94,6 @@ namespace AmadeusLATAM.MBO.AutomatedDocuments.Entities
         string _FPAuth = "";
 
 
-
-
         public bool isOnlineCustInfoComplete { get; set; }
         public bool isWebAir { get; set; }
         public bool isxMLAir { get; set; }
@@ -464,6 +462,8 @@ namespace AmadeusLATAM.MBO.AutomatedDocuments.Entities
 
         string RMCONTACTO = "RM*CONTACTO/"; //CONTACTO CLIENTE
         string RMREFERENCIA = "RM*REFERENCIA/";
+        string RMDESCUENTOAIR = "RM*DESCUENTO/";
+
         #endregion
 
 
@@ -2047,6 +2047,18 @@ namespace AmadeusLATAM.MBO.AutomatedDocuments.Entities
                         //}
                     }
 
+
+                    //AGREGAR DESCUENTOS A ARCHIVOS AIR AMADEUS EN CASO DE QUE VENGA EL REMAKE RM*DESCUENTO/VALOR EN EL ARCHIVO Y EN UTILITIES LINEA 2895
+
+                    var _DESCUENTOAIR = XMLFile.Root.Descendants("Passengers").Descendants("Passenger").Descendants("Remarks").Descendants("Remark").Where(s => s.Value.Contains(RMDESCUENTOAIR));
+
+                    if (_DESCUENTOAIR.ToList().Count >= 1)
+                    {
+                        _RM_DESCUENTO = ObtenerValor(_DESCUENTOAIR.ToList()[0].Value.Split(new string[] { RMDESCUENTOAIR }, StringSplitOptions.RemoveEmptyEntries)[1].Trim());
+                    }
+
+
+
                     var _IVATA = XMLFile.Root.Descendants("Passengers").Descendants("Passenger").Descendants("Remarks").Descendants("Remark").Where(s => s.Value.Contains(RMIVATA));
                     if (_IVATA.ToList().Count >= 1)
                     {
@@ -2172,6 +2184,29 @@ namespace AmadeusLATAM.MBO.AutomatedDocuments.Entities
                 Util.SaveRemark(rm.Remarkid, FileId, rm.RemarkText);
 
             }
+        }
+
+        public decimal ObtenerValor(string valor)
+        {
+            decimal valorNumero = 0;
+            string numero = "";
+
+            for (int i = 0; i < valor.Length; i++)
+            {
+                if (IsNumeric(valor[i].ToString()))
+                {
+                    numero += valor[i].ToString();
+                }
+            }
+
+            valorNumero = Convert.ToDecimal(numero);
+
+            return valorNumero;
+        }
+
+        public bool IsNumeric(string value)
+        {
+            return value.All(char.IsNumber);
         }
 
 

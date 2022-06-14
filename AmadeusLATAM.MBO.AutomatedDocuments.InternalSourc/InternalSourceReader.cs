@@ -668,6 +668,7 @@ namespace AmadeusLATAM.MBO.AutomatedDocuments.InternalSource.InternalSourceReade
                 string firstname;
                 string lastname;
                 string phone;
+                int descuento;
 
                 email = "";
                 identificationtype = "";
@@ -677,6 +678,7 @@ namespace AmadeusLATAM.MBO.AutomatedDocuments.InternalSource.InternalSourceReade
                 lastname = "";
                 phone = "";
                 PersonType = "";
+                descuento = 0;
                 foreach (XmlElement Data2 in EmailPrev)
                 {
 
@@ -933,6 +935,23 @@ namespace AmadeusLATAM.MBO.AutomatedDocuments.InternalSource.InternalSourceReade
                     {
                         lstRemarks.Add(eRemark);
                     }
+                }
+                catch
+                {
+                }
+                try
+                {
+                    
+                        Remark eRemark = new Remark();
+                        int Branch_;
+                        Branch_ = DAL.LoadBranchByCode(Code[0].InnerText);
+                        eRemark.RemarkText = "RM*DESCUENTO/" + descuento;
+                        if (Code[0].InnerText != "")
+                        {
+                            lstRemarks.Add(eRemark);
+                        }
+                    
+                    
                 }
                 catch
                 {
