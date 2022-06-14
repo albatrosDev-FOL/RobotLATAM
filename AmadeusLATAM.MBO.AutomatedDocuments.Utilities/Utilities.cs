@@ -554,7 +554,7 @@ namespace AmadeusLATAM.MBO.AutomatedDocuments.Utilities
             }
         }
 
-    #region SABRE
+        #region SABRE
 
         //DEICY: METODO PARA CREAR LA FACTURA DE SABRE SE TRAEN LOS DATOS DESDE LA CLASE UIR_Reader DEL MÉTODO InsertFIle
         public bool FileSaveSabre(FileCheck oSaveFile, out string mensaje)
@@ -669,7 +669,7 @@ namespace AmadeusLATAM.MBO.AutomatedDocuments.Utilities
 
                 GenerarDescuento(ref oSaveFile, out mensaje);
 
-            }            
+            }
 
             #endregion
 
@@ -686,7 +686,8 @@ namespace AmadeusLATAM.MBO.AutomatedDocuments.Utilities
             return facturado;
         }
 
-        public void GenerarDescuento(ref FileCheck oSaveFile, out string mensaje) {
+        public void GenerarDescuento(ref FileCheck oSaveFile, out string mensaje)
+        {
             //METODO PARA CREAR EL REGISTRO DE DESCUENTO AUTOMATICAMENTE SI TIENE EL ARCHIVO fil NO NECESITA DE LA DLL SOLO CON EL SP [sp_FileDetailFeeDiscount]
             //crea objeto de la clase recordmanagement para llamar el metodo de descuento
             RecordManagement descuentoFIL = new RecordManagement();
@@ -732,7 +733,7 @@ namespace AmadeusLATAM.MBO.AutomatedDocuments.Utilities
 
                 throw ex;
             }
-            
+
         }
 
         #region Facturar tickete tipo factura
@@ -983,7 +984,7 @@ namespace AmadeusLATAM.MBO.AutomatedDocuments.Utilities
 
         #endregion
 
-    #endregion
+        #endregion
 
         public bool FileSave(string XML)
         {
@@ -2889,6 +2890,27 @@ namespace AmadeusLATAM.MBO.AutomatedDocuments.Utilities
                                     }
                                 }
                             }
+                        }
+
+                        //AGREGAR DESCUENTOS A ARCHIVOS AIR AMADEUS EN CASO DE QUE VENGA EL REMAKE RM*DESCUENTO/VALOR EN EL ARCHIVO
+
+                        RecordManagement descuentoAIR = new RecordManagement();
+                        decimal descuento = oSaveFile.RM_DESCUENTO;
+                        int fildeDetailId = oSaveFile.FileDetails[0].FileDetailId;
+
+                        //oSaveFile.RM_DESCUENTO
+
+                        if (oSaveFile.RM_DESCUENTO != null && oSaveFile.RM_DESCUENTO > 0)
+                        {
+                            FileDetailsCheck FD;
+                            FD = new FileDetailsCheck();
+                            FD.FileDetailId = Convert.ToInt32(RM_DAL.InsertFeeDiscountReference(oSaveFile.FileDetails[0].FileDetailId, oSaveFile.RM_DESCUENTO));
+
+                            if (FD.FileDetailId > 0)
+                            {
+                                FDL.Add(FD);
+                            }
+
                         }
 
                     }
@@ -6133,6 +6155,8 @@ namespace AmadeusLATAM.MBO.AutomatedDocuments.Utilities
         {
 
         }
+
+      
         //private string GetPrint()
         //{
         //    PrintDocument pd = new PrintDocument();

@@ -239,27 +239,7 @@ namespace Robot
                                                         "';MonDec:'" + Microsoft.Win32.Registry.CurrentUser.OpenSubKey(@"Control Panel\International", true).GetValue("sMonDecimalSep").ToString() +
                                                         "';MonMls:'" + Microsoft.Win32.Registry.CurrentUser.OpenSubKey(@"Control Panel\International", true).GetValue("sMonThousandSep").ToString() +
                                                         "';LstSepa:'" + Microsoft.Win32.Registry.CurrentUser.OpenSubKey(@"Control Panel\International", true).GetValue("sList").ToString() + "'";
-                                        //if (!isVenezuela)
-                                        //{
-                                        //    Microsoft.Win32.Registry.CurrentUser.OpenSubKey(@"Control Panel\International", true).SetValue("sDecimal", ".");
-                                        //    Microsoft.Win32.Registry.CurrentUser.OpenSubKey(@"Control Panel\International", true).SetValue("sCurrency", "$");
-                                        //    Microsoft.Win32.Registry.CurrentUser.OpenSubKey(@"Control Panel\International", true).SetValue("iCountry", "57");
-                                        //    Microsoft.Win32.Registry.CurrentUser.OpenSubKey(@"Control Panel\International", true).SetValue("sThousand", ",");
-                                        //    Microsoft.Win32.Registry.CurrentUser.OpenSubKey(@"Control Panel\International", true).SetValue("sMonDecimalSep", ".");
-                                        //    Microsoft.Win32.Registry.CurrentUser.OpenSubKey(@"Control Panel\International", true).SetValue("sMonThousandSep", ",");
-                                        //    rm.InsertModifyRegionalConfigLog(oldConfig + "/Dec:'.';Curr:'$';Cntry:'57';Mls:',';MonDec:'.';MonMls:',';LstSepa:';'");
-                                        //}
-                                        //else { 
-                                        //    Microsoft.Win32.Registry.CurrentUser.OpenSubKey(@"Control Panel\International", true).SetValue("sDecimal", ",");
-                                        //    Microsoft.Win32.Registry.CurrentUser.OpenSubKey(@"Control Panel\International", true).SetValue("sCurrency", "Bs. F.");
-                                        //    Microsoft.Win32.Registry.CurrentUser.OpenSubKey(@"Control Panel\International", true).SetValue("iCountry", "58");
-                                        //    Microsoft.Win32.Registry.CurrentUser.OpenSubKey(@"Control Panel\International", true).SetValue("sThousand", ".");
-                                        //    Microsoft.Win32.Registry.CurrentUser.OpenSubKey(@"Control Panel\International", true).SetValue("sMonDecimalSep", ",");
-                                        //    Microsoft.Win32.Registry.CurrentUser.OpenSubKey(@"Control Panel\International", true).SetValue("sMonThousandSep", ".");
-                                        //    rm.InsertModifyRegionalConfigLog(oldConfig + "/Dec:',';Curr:'Bs. F.';Cntry:'58';Mls:'.';MonDec:',';MonMls:'.';LstSepa:';'");
-                                        //}
-
-                                        //Microsoft.Win32.Registry.CurrentUser.OpenSubKey(@"Control Panel\International", true).SetValue("sList", ";");
+                  
                                         this.changeRegionalSettings(oldConfig, false);
                                     }
                                     else
@@ -383,34 +363,7 @@ namespace Robot
 
                                     }
 
-                                    //Aca Iria lo de Ve 
-                                    //GDSId = 2;
-                                    //oRoutesFiles = oUtilities.LoadXML(Application.StartupPath);
-                                    //FileProcess = oRoutesFiles.PathOkProcess[1] + "\\" + OriginalFile;
-                                    //FileFail = oRoutesFiles.PathFailProcess[1] + "\\" + OriginalFile;
-                                    //oUtilities.ERecord = ProcessSabreFiles(FileToCharge);
-                                    //sXML = _XmlResult;
-
-                                    //FileProcess = FileToCharge;//oRoutesFiles.PathOkProcess[1] + "\\" + OriginalFile;
-                                    //FileFail = oRoutesFiles.PathFailProcess[1] + "\\" + OriginalFile;
-
-
-                                    //    ReadUIRVE = new UIR_ReaderVE();
-                                    //    ReadUIRVE.oRoutesFiles = oRoutesFiles;
-                                    //    ReadUIRVE.PathApp = Application.StartupPath;
-                                    //    ReadUIRVE.DirFil = Path.Combine(dirAIRFile.FullName, "Tmp");
-                                    //    if (!Directory.Exists(oRoutesFiles.PathOkProcess[1]))
-                                    //        Directory.CreateDirectory(oRoutesFiles.PathOkProcess[1]);
-
-                                    //    ReadUIRVE.DirCopy = FileProcess;//oRoutesFiles.PathOkProcess[1];
-                                    //    FileCheck _oFile = oUtilities.ReadInitialVars(_XmlResult);
-                                    //    ReadUIRVE.oUtilities = oUtilities;
-                                    //    ReadUIRVE.LoadConfg(_oFile);
-                                    //    ReadUIRVE.LoadSabreUIR();
-                                    //    oUtilities = ReadUIRVE.oUtilities;
-                                    //    FileProcess = oRoutesFiles.PathOkProcess[1] + "\\" + OriginalFile;
-                                    //    ProcessOK = true;
-
+      
                                     break;
                                 case ".XML": //KIU [Venezuela]
                                     if (OriginalFile.Contains("KIU_BOX_Issue"))
