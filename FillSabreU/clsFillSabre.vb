@@ -1097,77 +1097,7 @@ Public Class clsFillSabre
                     intItemM6 = intItemM6 + 1
 
 
-                    'Dim arrTaxDetail As String()
-                    'Dim ds As DataSet
-                    'Dim dr As DataRow
-                    'Dim strTaxCode As String
-                    'Dim dblTotalTax3 As Double = 0
-                    'Dim Patron As Regex
-                    'Dim iMatch As Match
-                    'Dim CountItem As Integer
-                    'Dim strGenericTax As String = dsRegistry.Tables("Tax").Rows(intItemM6)("TaxCode3")
-                    'Dim intCountM6 As Integer
-                    'Dim mintItem As Integer
-                    'Dim dtrRow As DataRow
-                    ''Dim dtrM6() As DataRow = dsRegistry.Tables("Readed").Select("Content.Substring(0,2)= 'M6'")
-                    ''intCountM6 = dtrM6.GetLength(1)
 
-                    'For Each dtrRow In dsRegistry.Tables("Readed").Rows
-                    '  If dtrRow.Item("Content").Substring(0, 2) = "M6" Then
-                    '    intCountM6 = intCountM6 + 1
-                    '  End If
-                    'Next
-
-
-                    'ds = LoadTaxes()
-                    'For Each dr In ds.Tables(0).Rows
-                    '  If Patron.IsMatch(dr("AmadeusCode"), "[A-Za-z]") Then
-                    '    'If Not IsNumeric(dr("AmadeusCode")) Then
-                    '    strTaxCode = strTaxCode + IIf(strTaxCode = "", "", "|") + dr("AmadeusCode")
-                    '  End If
-                    'Next
-
-                    'For mintItem = intItemM6 To (intItemM6 + intCountM2 - intCountM6)
-                    '  arrTaxDetail = Patron.Split(strAuxiliar, "END[A-Z0-9\s\.]*" + strGenericTax)
-                    '  If (arrTaxDetail.Length > 1) Then
-                    '    Dim strLine As String = arrTaxDetail(1)
-
-                    '    dblTotalTax3 = dsRegistry.Tables("Tax").Rows(mintItem)("TaxValue3")
-
-                    '    arrTaxDetail = Patron.Split(strLine, strTaxCode)
-                    '    CountItem = 0
-                    '    For Each iMatch In Patron.Matches(strLine, strTaxCode)
-                    '      arrTaxDetail(CountItem) = arrTaxDetail(CountItem).Replace(" ", "")
-                    '      If IsNumeric(arrTaxDetail(CountItem)) Then
-                    '        If Double.Parse(arrTaxDetail(CountItem)) > 0 Then
-                    '          drNewRow = dsRegistry.Tables("Tax").NewRow
-                    '          drNewRow("Mon") = dsRegistry.Tables("Tax").Rows(mintItem)("Mon")
-                    '          drNewRow("PaxNo") = dsRegistry.Tables("Tax").Rows(mintItem)("PaxNo")
-                    '          drNewRow("PaxType") = dsRegistry.Tables("Tax").Rows(mintItem)("PaxType")
-                    '          drNewRow("TaxCode1") = ""
-                    '          drNewRow("TaxValue1") = 0
-                    '          drNewRow("TaxCode2") = ""
-                    '          drNewRow("TaxValue2") = 0
-                    '          drNewRow("TaxCode3") = iMatch.Value()
-                    '          drNewRow("TaxValue3") = arrTaxDetail(CountItem)
-                    '          drNewRow("Boleto") = dsRegistry.Tables("Tax").Rows(mintItem)("Boleto")
-                    '          dsRegistry.Tables("Tax").Rows.Add(drNewRow)
-
-                    '          dblTotalTax3 = dblTotalTax3 - Double.Parse(arrTaxDetail(CountItem))
-                    '          'CountItem = CountItem + 1
-                    '        End If
-                    '      End If
-                    '      CountItem = CountItem + 1
-                    '    Next
-                    '    'Se actualiza el tercer impuesto dado que se van a registrar los impuestos detallados
-                    '    If dblTotalTax3 <> dsRegistry.Tables("Tax").Rows(mintItem)("TaxValue3") Then
-                    '      dsRegistry.Tables("Tax").Rows(mintItem)("TaxCode3") = "ZZ"
-                    '      dsRegistry.Tables("Tax").Rows(mintItem)("TaxValue3") = dblTotalTax3
-                    '    End If
-                    '  End If
-                    'Next mintItem
-
-                    'intItemM6 = intItemM6 + 1
 
 
                 ElseIf strAuxiliar.Substring(0, 2) = "M9" Then ' remark de cliente
@@ -1436,28 +1366,7 @@ Public Class clsFillSabre
                             drRow(14) = Me.DestinationID
                             drRow(15) = intIndex + 1
 
-                            'SupplierId
-                            'objDatabase = New DataBaseCompV2.clsDbOperation
-                            'objDatabase.UDLFileWE = System.Environment.SystemDirectory & "\DatabasesConnections\" & mudlFile
-                            'objDatabase.SPName = "sp_GetSupplierAcronym"
 
-                            'objParameters = New Collection
-                            'objDatabase.ResultType = DB_Component_V2.DataBaseCompV2.clsDbOperation.enResultType.rtNonQuery
-
-                            'AddParameter("@strAcronym", DbType.String, dsRegistry.Tables("Tkt").Rows(intIndex).Item("Aeroline"), ParameterDirection.Input)
-                            'AddParameter("@intSupplierID", DbType.Int32, 0, ParameterDirection.InputOutput)
-
-                            'If objDatabase.ExecuteSP(objParameters) Then
-                            '    If objParameters.Item(2).value = 0 Then
-                            '        Throw New System.Exception("No existe Aerolinea " + dsRegistry.Tables("Tkt").Rows(intIndex).Item("Aeroline"))
-                            '    Else
-                            '        drRow(16) = objParameters.Item(2).value
-                            '        intSupplier = objParameters.Item(2).value
-                            '    End If
-                            'Else
-                            '    Throw New System.Exception(objDatabase.ErrorNumber.ToString + _
-                            '        " " + objDatabase.ErrorDescription)
-                            'End If
 
 
                             'SupplierId
@@ -1532,26 +1441,7 @@ Public Class clsFillSabre
                             drRow2(11) = -1
 
 
-                            'objDatabase = New DataBaseCompV2.clsDbOperation
 
-                            'objDatabase.UDLFileWE = System.Environment.SystemDirectory & "\DatabasesConnections\" & mudlFile
-
-                            'objDatabase.SPName = "sp_LoadAgencyBranch"
-                            'objDatabase.ResultType = DB_Component_V2.DataBaseCompV2.clsDbOperation.enResultType.rtDataset
-                            'objParameters = New Collection
-
-                            'AddParameter("@intID", DbType.Int32, Me.TravelAgencyBranchID, ParameterDirection.Input)
-
-                            'If objDatabase.ExecuteSP(objParameters) Then
-                            '    dsAgyBranch = objDatabase.Dataset
-                            '    If Not IsNothing(dsAgyBranch) Then
-                            '        If dsAgyBranch.Tables(0).Rows.Count <> 0 Then
-                            '            drRow2(12) = dsAgyBranch.Tables(0).Rows(0).Item("IataCode")
-                            '        End If
-                            '    End If
-                            'Else
-                            '    Throw New System.Exception(objDatabase.ErrorNumber.ToString + " " + objDatabase.ErrorDescription)
-                            'End If
 
 
                             'IATA code
@@ -1617,30 +1507,12 @@ Public Class clsFillSabre
                             If dsRegistry.Tables("Tkt").Rows(intIndex).Item("ForPag") = "CC" Then
                                 drRow2(2) = 1
 
-                                'PaymentCardId
-                                'objDatabase = New DataBaseCompV2.clsDbOperation
-                                'objDatabase.UDLFileWE = System.Environment.SystemDirectory & "\DatabasesConnections\" & mudlFile
 
-                                'objDatabase.SPName = "sp_GetPaymentMethod"
-                                'objParameters = New Collection
-                                'objDatabase.ResultType = DB_Component_V2.DataBaseCompV2.clsDbOperation.enResultType.rtNonQuery
-
-                                'AddParameter("@intCustomerID", DbType.Int32, Me.ThirID, ParameterDirection.Input)
-                                'AddParameter("@strCodTar", DbType.String, dsRegistry.Tables("Tkt").Rows(intIndex).Item("CodTar"), ParameterDirection.Input)
-                                'AddParameter("@strNumTar", DbType.String, dsRegistry.Tables("Tkt").Rows(intIndex).Item("NumTar"), ParameterDirection.Input)
-                                'AddParameter("@strPax", DbType.String, dsRegistry.Tables("Passenger").Rows(dsRegistry.Tables("Tkt").Rows(intIndex).Item("PaxNo") - 1).Item("Pax"), _
-                                '    ParameterDirection.Input)
-                                'AddParameter("@intPaymentID", DbType.Int32, 0, ParameterDirection.InputOutput)
 
                                 drRow2(4) = RM_DAL.LoadPaymentMethod(Me.ThirID, dsRegistry.Tables("Tkt").Rows(intIndex).Item("CodTar"), dsRegistry.Tables("Tkt").Rows(intIndex).Item("NumTar"), dsRegistry.Tables("Passenger").Rows(dsRegistry.Tables("Tkt").Rows(intIndex).Item("PaxNo") - 1).Item("Pax"))
 
 
-                                'If objDatabase.ExecuteSP(objParameters) Then
-                                '     = objParameters.Item(5).value
-                                'Else
-                                '    Throw New System.Exception(objDatabase.ErrorNumber.ToString + objDatabase.ErrorDescription)
-                                'End If
-                                'objDatabase = Nothing
+
 
                                 drRow2(7) = "Tarjeta de Credito"
                             Else
@@ -1670,29 +1542,11 @@ Public Class clsFillSabre
                             If dsRegistry.Tables("Tkt").Rows(intIndex).Item("ForPag") = "CC" Then
                                 drRow2(2) = 1
 
-                                'PaymentCardId
-                                'objDatabase = New DataBaseCompV2.clsDbOperation
-                                'objDatabase.UDLFileWE = System.Environment.SystemDirectory & "\DatabasesConnections\" & mudlFile
 
-                                'objDatabase.SPName = "sp_GetPaymentMethod"
-                                'objParameters = New Collection
-                                'objDatabase.ResultType = DB_Component_V2.DataBaseCompV2.clsDbOperation.enResultType.rtNonQuery
-
-                                'AddParameter("@intCustomerID", DbType.Int32, Me.ThirID, ParameterDirection.Input)
-                                'AddParameter("@strCodTar", DbType.String, dsRegistry.Tables("Tkt").Rows(intIndex).Item("CodTar"), ParameterDirection.Input)
-                                'AddParameter("@strNumTar", DbType.String, dsRegistry.Tables("Tkt").Rows(intIndex).Item("NumTar"), ParameterDirection.Input)
-                                'AddParameter("@strPax", DbType.String, dsRegistry.Tables("Passenger").Rows(dsRegistry.Tables("Tkt").Rows(intIndex).Item("PaxNo") - 1).Item("Pax"), _
-                                '    ParameterDirection.Input)
-                                'AddParameter("@intPaymentID", DbType.Int32, 0, ParameterDirection.InputOutput)
 
                                 drRow2(4) = RM_DAL.LoadPaymentMethod(Me.ThirID, dsRegistry.Tables("Tkt").Rows(intIndex).Item("CodTar"), dsRegistry.Tables("Tkt").Rows(intIndex).Item("NumTar"), dsRegistry.Tables("Passenger").Rows(dsRegistry.Tables("Tkt").Rows(intIndex).Item("PaxNo") - 1).Item("Pax"))
 
-                                'If objDatabase.ExecuteSP(objParameters) Then
-                                '    drRow2(4) = objParameters.Item(5).value
-                                'Else
-                                '    Throw New System.Exception(objDatabase.ErrorNumber.ToString + objDatabase.ErrorDescription)
-                                'End If
-                                ' objDatabase = Nothing
+
 
                                 drRow2(7) = "Tarjeta de Credito"
                             Else
@@ -2027,23 +1881,6 @@ Public Class clsFillSabre
             Return RM_DAL.Loadtaxes()
 
 
-            'MsgBox("dsfsdfs")
-            'Dim odb As New DB_Component_V2.DataBaseCompV2.clsDbOperation
-            'Dim ds As DataSet
-            ''objDatabase = New DB_Component_V2.DataBaseCompV2.clsDbOperation
-            'odb.UDLFileWE = System.Environment.SystemDirectory & "/databasesconnections/" & Me.udlFile
-            'odb.SPName = "sp_listTaxes"
-            'odb.ResultType = DB_Component_V2.DataBaseCompV2.clsDbOperation.enResultType.rtDataset
-            'oParams = New Collection
-
-            'AddOParameter("@intTypeID", 0, DbType.Int64)
-            'AddOParameter("@strName ", "", DbType.String)
-
-            'If odb.ExecuteSP(oParams) Then
-            '    Return odb.Dataset
-            'Else
-            '    Return Nothing
-            'End If
         Catch ex As Exception
 
         End Try
@@ -2087,17 +1924,6 @@ Public Class clsFillSabre
                         drRow = Me.dsReserva.Tables("Itinerary").NewRow
                         drRow(0) = intCount + 1
 
-                        'class
-                        'objDatabase = New DataBaseCompV2.clsDbOperation
-                        'objDatabase.UDLFileWE = System.Environment.SystemDirectory & "\DatabasesConnections\" & mudlFile
-                        'objDatabase.SPName = "sp_GetAirClass"
-
-                        'objParameters = New Collection
-                        'objDatabase.ResultType = DB_Component_V2.DataBaseCompV2.clsDbOperation.enResultType.rtNonQuery
-                        'AddParameter("@strName", DbType.String, _
-                        '    dsRegistry.Tables("Itinerary").Rows(intIndex).Item("fClass"), _
-                        '    ParameterDirection.Input)
-                        'AddParameter("@intClassID", DbType.Int32, 0, ParameterDirection.InputOutput)
 
                         Dim ClassID As Object = RM_DAL.LoadAirClass(dsRegistry.Tables("Itinerary").Rows(intIndex).Item("fClass"))
 
@@ -2108,14 +1934,6 @@ Public Class clsFillSabre
                         End If
 
 
-
-
-                        'If objDatabase.ExecuteSP(objParameters) Then
-                        '    intClassID = objParameters.Item(2).value
-                        'Else
-                        '    Throw New System.Exception(objDatabase.ErrorNumber.ToString + " " + objDatabase.ErrorDescription)
-                        'End If
-                        'objDatabase = Nothing
 
                         drRow(1) = intClassID
                         drRow(2) = dsRegistry.Tables("Itinerary").Rows(intIndex).Item("FlyDate")
@@ -2136,25 +1954,6 @@ Public Class clsFillSabre
                     drRow = Me.dsReserva.Tables("Itinerary").NewRow
                     drRow(0) = intCount + 1
 
-                    'class
-                    'objDatabase = New DataBaseCompV2.clsDbOperation
-                    'objDatabase.UDLFileWE = System.Environment.SystemDirectory & "\DatabasesConnections\" & mudlFile
-                    'objDatabase.SPName = "sp_GetAirClass"
-
-                    'objParameters = New Collection
-                    'objDatabase.ResultType = DB_Component_V2.DataBaseCompV2.clsDbOperation.enResultType.rtNonQuery
-                    'AddParameter("@strName", DbType.String, _
-                    '    dsRegistry.Tables("Itinerary").Rows(intIndex).Item("fClass"), _
-                    '    ParameterDirection.Input)
-                    'AddParameter("@intClassID", DbType.Int32, 0, ParameterDirection.InputOutput)
-
-                    'If objDatabase.ExecuteSP(objParameters) Then
-                    '    intClassID = objParameters.Item(2).value
-                    'Else
-                    '    Throw New System.Exception(objDatabase.ErrorNumber.ToString + " " + objDatabase.ErrorDescription)
-                    'End If
-                    'objDatabase = Nothing
-                    'aca es 
                     intClassID = System.Convert.ToInt32(RM_DAL.LoadAirClass(dsRegistry.Tables("Itinerary").Rows(intIndex).Item("fClass")))
 
                     drRow(1) = intClassID
@@ -2178,25 +1977,6 @@ Public Class clsFillSabre
                         drRow = Me.dsReserva.Tables("Itinerary").NewRow
                         drRow(0) = intCount + 1
 
-                        'class
-                        'objDatabase = New DataBaseCompV2.clsDbOperation
-                        'objDatabase.UDLFileWE = System.Environment.SystemDirectory & "\DatabasesConnections\" & mudlFile
-                        'objDatabase.SPName = "sp_GetAirClass"
-
-                        'objParameters = New Collection
-                        'objDatabase.ResultType = DB_Component_V2.DataBaseCompV2.clsDbOperation.enResultType.rtNonQuery
-                        'AddParameter("@strName", DbType.String, _
-                        '    dsRegistry.Tables("Itinerary").Rows(intIndex).Item("fClass"), _
-                        '    ParameterDirection.Input)
-                        'AddParameter("@intClassID", DbType.Int32, 0, ParameterDirection.InputOutput)
-
-                        'If objDatabase.ExecuteSP(objParameters) Then
-                        '    intClassID = objParameters.Item(2).value
-                        'Else
-                        '    Throw New System.Exception(objDatabase.ErrorNumber.ToString + " " + objDatabase.ErrorDescription)
-                        'End If
-                        'objDatabase = Nothing
-
                         intClassID = System.Convert.ToInt32(RM_DAL.LoadAirClass(dsRegistry.Tables("Itinerary").Rows(intIndex).Item("fClass")))
 
                         drRow(1) = intClassID
@@ -2218,24 +1998,6 @@ Public Class clsFillSabre
                     drRow = Me.dsReserva.Tables("Itinerary").NewRow
                     drRow(0) = intCount + 1
 
-                    'class
-                    'objDatabase = New DataBaseCompV2.clsDbOperation
-                    'objDatabase.UDLFileWE = System.Environment.SystemDirectory & "\DatabasesConnections\" & mudlFile
-                    'objDatabase.SPName = "sp_GetAirClass"
-
-                    'objParameters = New Collection
-                    'objDatabase.ResultType = DB_Component_V2.DataBaseCompV2.clsDbOperation.enResultType.rtNonQuery
-                    'AddParameter("@strName", DbType.String, _
-                    '    dsRegistry.Tables("Itinerary").Rows(intIndex).Item("fClass"), _
-                    '    ParameterDirection.Input)
-                    'AddParameter("@intClassID", DbType.Int32, 0, ParameterDirection.InputOutput)
-
-                    'If objDatabase.ExecuteSP(objParameters) Then
-                    '    intClassID = objParameters.Item(2).value
-                    'Else
-                    '    Throw New System.Exception(objDatabase.ErrorNumber.ToString + " " + objDatabase.ErrorDescription)
-                    'End If
-                    'objDatabase = Nothing
 
                     intClassID = System.Convert.ToInt32(RM_DAL.LoadAirClass(dsRegistry.Tables("Itinerary").Rows(intIndex).Item("fClass")))
 
@@ -2342,42 +2104,6 @@ Public Class clsFillSabre
             dsMon = Nothing
 
         End If
-
-
-        'If dsRegistry.Tables("Tkt").Rows(0).Item("Mon") <> "" Then
-        '    drNewRow("CoinIATACode") = dsRegistry.Tables("Tkt").Rows(0).Item("Mon")
-        'ElseIf Trim(dsRegistry.Tables("Tax").Rows(0).Item("Mon")) <> "" Then
-        '    drNewRow("CoinIATACode") = dsRegistry.Tables("Tax").Rows(0).Item("Mon")
-        'Else ' mandamos todo a local    
-
-        '    objDatabase = New DataBaseCompV2.clsDbOperation
-        '    Dim dsMon As DataSet
-        '    objDatabase.UDLFileWE = System.Environment.SystemDirectory & "\DatabasesConnections\" & mudlFile
-        '    objDatabase.SPName = "sp_GetLocalCoin"
-        '    objDatabase.ResultType = DB_Component_V2.DataBaseCompV2.clsDbOperation.enResultType.rtDataset
-
-        '    If objDatabase.ExecuteSP() Then
-
-        '        dsMon = objDatabase.Dataset
-
-        '        If Not IsNothing(dsMon) Then
-        '            If dsMon.Tables(0).Rows.Count <> 0 Then
-
-        '                drNewRow("CoinIATACode") = dsMon.Tables(0).Rows(0).Item("IATACode")
-
-        '            End If
-        '        End If
-
-        '    Else
-
-        '        Throw New System.Exception(objDatabase.ErrorNumber.ToString + _
-        '            " " + objDatabase.ErrorDescription)
-
-        '    End If
-        '    objDatabase = Nothing
-        '    dsMon = Nothing
-
-        'End If
 
         'IATA code
         Dim dsAgyBranch As DataSet
@@ -2514,11 +2240,6 @@ Public Class clsFillSabre
                 objDatabase.ResultType = DB_Component_V2.DataBaseCompV2.clsDbOperation.enResultType.rtNonQuery
 
                 AddParameter("@intTravelAgencyBranchId", DbType.Int32, Me.TravelAgencyBranchID, ParameterDirection.Input)
-
-                'AddParameter("@strCoinIATACode", DbType.String, _
-                '    dsFile.File.Rows(dsFile.File.Rows.Count() - 1).Item("CoinIATACode"), _
-                '    ParameterDirection.Input)
-
                 AddParameter("@strCoinIATACode", DbType.String, "USD", ParameterDirection.Input)
                 AddParameter("@datFecha", DbType.Date, Today, ParameterDirection.Input)
                 AddParameter("@decVal", DbType.Decimal, 1, ParameterDirection.InputOutput)

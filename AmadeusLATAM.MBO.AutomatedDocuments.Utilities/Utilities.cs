@@ -582,53 +582,21 @@ namespace AmadeusLATAM.MBO.AutomatedDocuments.Utilities
             //CREAR REGISTRO TA PARA SABRE EN LA FACTURA SE CREA ANTES DE QUE VAYA A CREAR LA FACTURA Y ANTES VALIDE SI NO ESTA FACTURADO
             if (GenerateRef == 0 || GenerateRef == 3)
             {
+                decimal fee = oSaveFile.RM_Fee;
+                decimal ivaFee = oSaveFile.RM_IvaFee;
+
                 List<FileDetailsCheck> FDL = new List<FileDetailsCheck>();
                 TaFeeCalc.ClsTAFee TAFee = new TaFeeCalc.ClsTAFee();
                 TAFee.RM_DAL_P = RM_DAL;
                 TAFee.IsDA = true;
-                foreach (FileDetailsCheck itemFileDetail in oSaveFile.FileDetails)
+
+                if (fee == 0 && ivaFee == 0)
                 {
 
-                    if (!itemFileDetail.IsAir)// PREGUNTAR QUE SIGNIFICA AIR
+                    foreach (FileDetailsCheck itemFileDetail in oSaveFile.FileDetails)
                     {
-                        FileDetailsCheck FD;
-                        TAFee.FileDetailID = itemFileDetail.FileDetailId;
-                        TAFee.UdlFileName = "BackOffice.udl";
-                        TAFee.Process();
 
-                        //Validates TA
-                        if (TAFee.Ta && TAFee.IDTa == 0)
-                        {
-                            _Obsrv += "TA ó Fee no configurados correctamente.";
-                            //IsTAFeeOK = false;
-                            //break;
-                        }
-                        else if (TAFee.IDTa != 0)
-                        {
-                            FD = new FileDetailsCheck();
-                            FD.FileDetailId = TAFee.IDTa;
-                            FDL.Add(FD);
-                        }
-
-                        //Validates Fee
-                        if (TAFee.Fee && TAFee.IDFee == 0)
-                        {
-                            _Obsrv += "TA ó Fee no configurados correctamente.";
-                            //IsTAFeeOK = false;
-                            //break;
-                        }
-                        else if (TAFee.IDFee != 0)
-                        {
-                            FD = new FileDetailsCheck();
-                            FD.FileDetailId = TAFee.IDFee;
-                            FDL.Add(FD);
-                        }
-
-                    }
-                    else
-                    {
-                        int intSubProductType = Convert.ToInt32(RM_DAL.LoadProductType(itemFileDetail.SubProductId));
-                        if (intSubProductType == 1 || intSubProductType == 7)//Ticket
+                        if (!itemFileDetail.IsAir)// PREGUNTAR QUE SIGNIFICA AIR
                         {
                             FileDetailsCheck FD;
                             TAFee.FileDetailID = itemFileDetail.FileDetailId;
@@ -638,7 +606,7 @@ namespace AmadeusLATAM.MBO.AutomatedDocuments.Utilities
                             //Validates TA
                             if (TAFee.Ta && TAFee.IDTa == 0)
                             {
-                                _Obsrv = "TA ó Fee no configurados correctamente.";
+                                _Obsrv += "TA ó Fee no configurados correctamente.";
                                 //IsTAFeeOK = false;
                                 //break;
                             }
@@ -652,7 +620,7 @@ namespace AmadeusLATAM.MBO.AutomatedDocuments.Utilities
                             //Validates Fee
                             if (TAFee.Fee && TAFee.IDFee == 0)
                             {
-                                _Obsrv = "TA ó Fee no configurados correctamente.";
+                                _Obsrv += "TA ó Fee no configurados correctamente.";
                                 //IsTAFeeOK = false;
                                 //break;
                             }
@@ -662,10 +630,51 @@ namespace AmadeusLATAM.MBO.AutomatedDocuments.Utilities
                                 FD.FileDetailId = TAFee.IDFee;
                                 FDL.Add(FD);
                             }
-                        }
-                    }
 
+                        }
+                        else
+                        {
+                            int intSubProductType = Convert.ToInt32(RM_DAL.LoadProductType(itemFileDetail.SubProductId));
+                            if (intSubProductType == 1 || intSubProductType == 7)//Ticket
+                            {
+                                FileDetailsCheck FD;
+                                TAFee.FileDetailID = itemFileDetail.FileDetailId;
+                                TAFee.UdlFileName = "BackOffice.udl";
+                                TAFee.Process();
+
+                                //Validates TA
+                                if (TAFee.Ta && TAFee.IDTa == 0)
+                                {
+                                    _Obsrv = "TA ó Fee no configurados correctamente.";
+                                    //IsTAFeeOK = false;
+                                    //break;
+                                }
+                                else if (TAFee.IDTa != 0)
+                                {
+                                    FD = new FileDetailsCheck();
+                                    FD.FileDetailId = TAFee.IDTa;
+                                    FDL.Add(FD);
+                                }
+
+                                //Validates Fee
+                                if (TAFee.Fee && TAFee.IDFee == 0)
+                                {
+                                    _Obsrv = "TA ó Fee no configurados correctamente.";
+                                    //IsTAFeeOK = false;
+                                    //break;
+                                }
+                                else if (TAFee.IDFee != 0)
+                                {
+                                    FD = new FileDetailsCheck();
+                                    FD.FileDetailId = TAFee.IDFee;
+                                    FDL.Add(FD);
+                                }
+                            }
+                        }
+
+                    }
                 }
+
 
                 GenerarDescuento(ref oSaveFile, out mensaje);
 
@@ -684,6 +693,136 @@ namespace AmadeusLATAM.MBO.AutomatedDocuments.Utilities
             }
 
             return facturado;
+        }
+
+        public void GuardarFEEANDIVAFEE(FileCheck oSaveFile)
+        {
+            
+            bool FEE_;
+            
+            FEE_ = false;
+            List<FileDetailsCheck> FDL = new List<FileDetailsCheck>();
+
+            List<Remark> rmSabre = new List<Remark>();
+
+            if (oSaveFile.RM_Ta > 0)
+            {
+                rmSabre.Add(new Remark { Id = 1, RemarkText = "RM*TA/" + oSaveFile.RM_Ta.ToString() });
+                //GuardarFEEANDIVAFEE(oSaveFile);
+            }
+
+            if (oSaveFile.RM_IvaTa > 0)
+            {
+                rmSabre.Add(new Remark { Id = 1, RemarkText = "RM*IVATA/" + oSaveFile.RM_IvaTa.ToString() });
+                //GuardarFEEANDIVAFEE(oSaveFile);
+            }
+
+            if (oSaveFile.RM_Fee > 0)
+            {
+                rmSabre.Add(new Remark { Id = 1, RemarkText = "RM*FEE/" + oSaveFile.RM_Fee.ToString() });
+                //GuardarFEEANDIVAFEE(oSaveFile);
+            }
+
+            if (oSaveFile.RM_IvaFee > 0)
+            {
+                rmSabre.Add(new Remark { Id = 1, RemarkText = "RM*IVAFEE/" + oSaveFile.RM_IvaFee.ToString() });
+                //GuardarFEEANDIVAFEE(oSaveFile);
+            }
+
+            if (OnlineAgency_TA_FEE(2, rmSabre)) /*&& hasFEE*//*) && (rmSabre.Count <= 1))*/
+            // if (oSaveFile.isWebAir && OnlineAgency_TA_FEE(2, ERecord.Passengers[0].Remarks) && hasFEE)
+            {
+                FEE_ = true;
+                FileDetailsCheck FileDetailsFEE = new FileDetailsCheck();
+                FileDetailsFEE.AmadeusValidationValue = "FEE Especial";
+
+                DataTable CC = RM_DAL.ValidateCustomerCostCenter(oSaveFile);
+                if (CC.Rows.Count > 0)
+                    FileDetailsFEE.CCostCenterId = Convert.ToInt32(CC.Rows[0]["ID"]);
+                else
+                    FileDetailsFEE.CCostCenterId = 0;
+
+                //FileDetailsFEE.CEmyId = EmploID;
+
+                DataTable RC = RM_DAL.ValidateCustomerReasonCode(oSaveFile);
+                if (RC.Rows.Count > 0)
+                    FileDetailsFEE.CReasoncodeId = Convert.ToInt32(RC.Rows[0]["ID"]);
+                else
+                    FileDetailsFEE.CReasoncodeId = 0;
+
+                if (FileDetailsFEE.PriceRefID == null)
+                    FileDetailsFEE.PriceRefID = RM_DAL.OnlineAngencyConfig().Tables[0].Rows[0].Field<Int32>("priceref");
+
+
+                FileDetailsFEE.Fare = (oSaveFile.RM_Fee == null ? 0 : oSaveFile.RM_Fee);
+                FileDetailsFEE.FareWithTaxes = (oSaveFile.RM_Fee == null ? 0 : oSaveFile.RM_Fee) + (hasIvaFEE ? (oSaveFile.RM_IvaFee == null ? 0 : oSaveFile.RM_IvaFee) : 0);
+                FileDetailsFEE.ForeignFare = 0;
+                FileDetailsFEE.isVenezuela = false;
+                FileDetailsFEE.PaxFirstName = (oSaveFile.FileDetails[0].PaxFirstName);
+                FileDetailsFEE.PaxLastName = (oSaveFile.FileDetails[0].PaxFirstName);
+                FileDetailsFEE.PaxType = (oSaveFile.FileDetails[0].PaxType);
+                FileDetailsFEE.PaymentModified = false;
+                FileDetailsFEE.ProductId = GetProductID_TA_FEE_Online(2);
+                FileDetailsFEE.ProductStateId = 2;
+                FileDetailsFEE.ReferenceValue = oSaveFile.RM_ReferenceValue;
+                FileDetailsFEE.SupplierId = GetAgencyAsSupplierID();
+                FileDetailsFEE.TourCode = "";
+
+
+                FileDetailsFEE.FileDetailId = System.Convert.ToInt32(RM_DAL.InsertFileDetailData(FileDetailsFEE, oSaveFile));
+
+                //_INSERTAR UN FileDetailId POR Ta
+                //    iNSERTAR FileTaxes
+                if (hasIvaFEE)
+                {
+                    FileTaxes ft = new FileTaxes();
+                    ft.Base = oSaveFile.RM_Fee;
+                    ft.FileDetailId = FileDetailsFEE.FileDetailId;
+                    ft.TaxCode = GetTaxCodeTAorFEEOnline(2);
+                    ft.Value = oSaveFile.RM_IvaFee.ToString();
+
+                    RM_DAL.InsertFileTaxesData(ft);
+                }
+
+                // INSERTAR Payments
+                Payments Pay = new Payments();
+                int fp = 0;
+
+                fp = oSaveFile.LstPayments[0].PaymentTypeId;
+
+                if (fp != 1)
+                {
+                    fp = 2;
+                }                          
+                  
+
+                if (fp == 2 || fp == 3 || fp == 4)
+                {
+                    Pay.FileDetailId = FileDetailsFEE.FileDetailId;
+                    Pay.Value = FileDetailsFEE.FareWithTaxes;
+                    Pay.PaymentTypeId = fp;
+                    Pay.CardId = 0;
+                }
+                else
+                {
+                    var objTarjeta = GetTarjeta(oSaveFile.CustomerId, oSaveFile.FileId).Tables[0];
+
+                    Pay.CardId = objTarjeta.Rows[0].Field<Int32>("ID");
+                    Pay.CardNumber = objTarjeta.Rows[0].Field<string>("Number");
+                    Pay.ExpirationDate = objTarjeta.Rows[0].Field<DateTime>("ExpirationDate").ToString();
+                    Pay.Value = FileDetailsFEE.FareWithTaxes;
+                    Pay.FileDetailId = FileDetailsFEE.FileDetailId;
+                    Pay.PaymentTypeId = 1
+                        ;
+                    Pay.ApprovalNumber = string.Empty;
+                }
+
+                RM_DAL.InsertPaymentData(Pay);
+                //FileDetailsCheck FD;
+                //FD = new FileDetailsCheck();
+                //FD = FileDetailsFEE;
+                //FDL.Add(FD);
+            }
         }
 
         public void GenerarDescuento(ref FileCheck oSaveFile, out string mensaje)
@@ -743,7 +882,50 @@ namespace AmadeusLATAM.MBO.AutomatedDocuments.Utilities
 
             mensaje = null;
 
-            if (!isTktFacturado(oSaveFile))
+            //ClosingDate = RM_DAL.ValidateDateOfClosing();
+            //InvoiceClosingDate = RM_DAL.ValidateInvoiceDateOfClosing(oSaveFile.BranchId);
+            bool OnlineAgencyConfig;
+            bool MultiplesAIRConfig;
+
+
+            List<Remark> rmSabre = new List<Remark>();
+
+            if (oSaveFile.RM_Ta > 0)
+            {
+                rmSabre.Add(new Remark { Id = 1, RemarkText = "RM*TA/" + oSaveFile.RM_Ta.ToString() });
+               
+            }
+
+            if (oSaveFile.RM_IvaTa > 0)
+            {
+                rmSabre.Add(new Remark { Id = 1, RemarkText = "RM*IVATA/" + oSaveFile.RM_IvaTa.ToString() });
+               
+            }
+
+            if (oSaveFile.RM_Fee > 0)
+            {
+                rmSabre.Add(new Remark { Id = 1, RemarkText = "RM*FEE/" + oSaveFile.RM_Fee.ToString() });
+                
+            }
+
+            if (oSaveFile.RM_IvaFee > 0)
+            {
+                rmSabre.Add(new Remark { Id = 1, RemarkText = "RM*IVAFEE/" + oSaveFile.RM_IvaFee.ToString() });
+                
+            }
+
+            if (rmSabre!=null)
+            {
+                if (rmSabre.Count>0)
+                {
+                    GuardarFEEANDIVAFEE(oSaveFile);
+                }
+
+            }
+
+            OnlineAgencyConfig = OnlineAgencyConfigOK(rmSabre, oSaveFile);
+
+            if (OnlineAgencyConfig && !isTktFacturado(oSaveFile))
             {
                 string response = string.Empty;
                 AmadeusLATAM.MBO.AutomatedDocuments.Entities.Invoice oinvoice = new AmadeusLATAM.MBO.AutomatedDocuments.Entities.Invoice();
@@ -2807,53 +2989,21 @@ namespace AmadeusLATAM.MBO.AutomatedDocuments.Utilities
 
                         bool IsTAFeeOK;
 
-                        TaFeeCalc.ClsTAFee TAFee = new TaFeeCalc.ClsTAFee();
-                        TAFee.RM_DAL_P = RM_DAL;
-                        TAFee.IsDA = true;
-                        foreach (FileDetailsCheck itemFileDetail in oSaveFile.FileDetails)
+                        #region TARIFA ADMINISTRATIVA TA ARCHIVOS AIR
+                        decimal fee = oSaveFile.RM_Fee;
+                        decimal ivaFee = oSaveFile.RM_IvaFee;
+
+                        if (fee == 0 && ivaFee == 0)
                         {
-                            if (!isVenezuela)
+                            TaFeeCalc.ClsTAFee TAFee = new TaFeeCalc.ClsTAFee();
+                            TAFee.RM_DAL_P = RM_DAL;
+                            TAFee.IsDA = true;
+
+                            foreach (FileDetailsCheck itemFileDetail in oSaveFile.FileDetails)
                             {
-                                if (itemFileDetail.IsAir)
+                                if (!isVenezuela)
                                 {
-                                    FileDetailsCheck FD;
-                                    TAFee.FileDetailID = itemFileDetail.FileDetailId;
-                                    TAFee.UdlFileName = "BackOffice.udl";
-                                    TAFee.Process();
-
-                                    //Validates TA
-                                    if (TAFee.Ta && TAFee.IDTa == 0)
-                                    {
-                                        _Obsrv += "TA ó Fee no configurados correctamente.";
-                                        //IsTAFeeOK = false;
-                                        //break;
-                                    }
-                                    else if (TAFee.IDTa != 0)
-                                    {
-                                        FD = new FileDetailsCheck();
-                                        FD.FileDetailId = TAFee.IDTa;
-                                        FDL.Add(FD);
-                                    }
-
-                                    //Validates Fee
-                                    if (TAFee.Fee && TAFee.IDFee == 0)
-                                    {
-                                        _Obsrv += "TA ó Fee no configurados correctamente.";
-                                        //IsTAFeeOK = false;
-                                        //break;
-                                    }
-                                    else if (TAFee.IDFee != 0)
-                                    {
-                                        FD = new FileDetailsCheck();
-                                        FD.FileDetailId = TAFee.IDFee;
-                                        FDL.Add(FD);
-                                    }
-
-                                }
-                                else
-                                {
-                                    int intSubProductType = Convert.ToInt32(RM_DAL.LoadProductType(itemFileDetail.SubProductId));
-                                    if (intSubProductType == 1 || intSubProductType == 7)//Ticket
+                                    if (itemFileDetail.IsAir)
                                     {
                                         FileDetailsCheck FD;
                                         TAFee.FileDetailID = itemFileDetail.FileDetailId;
@@ -2863,7 +3013,7 @@ namespace AmadeusLATAM.MBO.AutomatedDocuments.Utilities
                                         //Validates TA
                                         if (TAFee.Ta && TAFee.IDTa == 0)
                                         {
-                                            _Obsrv = "TA ó Fee no configurados correctamente.";
+                                            _Obsrv += "TA ó Fee no configurados correctamente.";
                                             //IsTAFeeOK = false;
                                             //break;
                                         }
@@ -2877,7 +3027,7 @@ namespace AmadeusLATAM.MBO.AutomatedDocuments.Utilities
                                         //Validates Fee
                                         if (TAFee.Fee && TAFee.IDFee == 0)
                                         {
-                                            _Obsrv = "TA ó Fee no configurados correctamente.";
+                                            _Obsrv += "TA ó Fee no configurados correctamente.";
                                             //IsTAFeeOK = false;
                                             //break;
                                         }
@@ -2887,10 +3037,52 @@ namespace AmadeusLATAM.MBO.AutomatedDocuments.Utilities
                                             FD.FileDetailId = TAFee.IDFee;
                                             FDL.Add(FD);
                                         }
+
+                                    }
+                                    else
+                                    {
+                                        int intSubProductType = Convert.ToInt32(RM_DAL.LoadProductType(itemFileDetail.SubProductId));
+                                        if (intSubProductType == 1 || intSubProductType == 7)//Ticket
+                                        {
+                                            FileDetailsCheck FD;
+                                            TAFee.FileDetailID = itemFileDetail.FileDetailId;
+                                            TAFee.UdlFileName = "BackOffice.udl";
+                                            TAFee.Process();
+
+                                            //Validates TA
+                                            if (TAFee.Ta && TAFee.IDTa == 0)
+                                            {
+                                                _Obsrv = "TA ó Fee no configurados correctamente.";
+                                                //IsTAFeeOK = false;
+                                                //break;
+                                            }
+                                            else if (TAFee.IDTa != 0)
+                                            {
+                                                FD = new FileDetailsCheck();
+                                                FD.FileDetailId = TAFee.IDTa;
+                                                FDL.Add(FD);
+                                            }
+
+                                            //Validates Fee
+                                            if (TAFee.Fee && TAFee.IDFee == 0)
+                                            {
+                                                _Obsrv = "TA ó Fee no configurados correctamente.";
+                                                //IsTAFeeOK = false;
+                                                //break;
+                                            }
+                                            else if (TAFee.IDFee != 0)
+                                            {
+                                                FD = new FileDetailsCheck();
+                                                FD.FileDetailId = TAFee.IDFee;
+                                                FDL.Add(FD);
+                                            }
+                                        }
                                     }
                                 }
                             }
+
                         }
+                        #endregion
 
                         //AGREGAR DESCUENTOS A ARCHIVOS AIR AMADEUS EN CASO DE QUE VENGA EL REMAKE RM*DESCUENTO/VALOR EN EL ARCHIVO
 
@@ -4931,38 +5123,27 @@ namespace AmadeusLATAM.MBO.AutomatedDocuments.Utilities
                     response = false;
                 }
 
-
-
-
-                //if (TA && rms.Find(x => x.RemarkText.StartsWith("RM*TA/")) != null )
-                //{
-                //    strErrorDescriptionRM += "IVA asignado a una TA en cero(0),  ";
-                //    response = false;
-                //}
-
-
                 if (FEE && (rms.Find(x => x.RemarkText.StartsWith("RM*FEE/")) == null))
                 {
                     strErrorDescriptionRM += "No se encontró RM*FEE o está en cero(0) y es requerido.";
                     response = false;
                 }
+
                 if (ivaFEE && rms.Find(x => x.RemarkText.StartsWith("RM*IVAFEE/")) == null)
                 {
                     strErrorDescriptionRM += "No se encontró RM*IVAFEE y es requerido.";
                     response = false;
                 }
 
-                //if (FEE && rms.Find(x => x.RemarkText.StartsWith("RM*FEE/")) != null )
-                //{
-                //    strErrorDescriptionRM += "IVA asignado a un FEE en cero(0),  ";
-                //    response = false;
-                //}
-
-                if ((ERecord.NumFiles < ERecord.NumTotalFile) && (ERecord.NumTotalFile > 1))
+                if (ERecord != null)
                 {
-                    strErrorDescriptionRM += "El archivo hace parte de un record que contiene varios archivos ";
-                    response = false;
+                    if ((ERecord.NumFiles < ERecord.NumTotalFile) && (ERecord.NumTotalFile > 1))
+                    {
+                        strErrorDescriptionRM += "El archivo hace parte de un record que contiene varios archivos ";
+                        response = false;
+                    }
                 }
+
 
                 //if ((ERecord.NumFiles == ERecord.NumTotalFile) && (ERecord.NumTotalFile > 1))
                 //{
@@ -6156,7 +6337,7 @@ namespace AmadeusLATAM.MBO.AutomatedDocuments.Utilities
 
         }
 
-      
+
         //private string GetPrint()
         //{
         //    PrintDocument pd = new PrintDocument();
