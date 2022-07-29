@@ -50,6 +50,9 @@
     <Prefer32Bit>false</Prefer32Bit>
   </PropertyGroup>
   <ItemGroup>
+    <Reference Include="Newtonsoft.Json, Version=13.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <HintPath>..\packages\Newtonsoft.Json.13.0.1\lib\net45\Newtonsoft.Json.dll</HintPath>
+    </Reference>
     <Reference Include="System" />
     <Reference Include="System.configuration" />
     <Reference Include="System.Core" />
@@ -71,10 +74,21 @@
     <WCFMetadata Include="Service References\" />
   </ItemGroup>
   <ItemGroup>
+    <ProjectReference Include="..\AmadeusLATAM.MBO.AutomatedDocuments.DAL\AmadeusLATAM.MBO.AutomatedDocuments.DAL.csproj">
+      <Project>{4E7E20C1-42B2-4D67-AF31-0300860EF40A}</Project>
+      <Name>AmadeusLATAM.MBO.AutomatedDocuments.DAL</Name>
+    </ProjectReference>
     <ProjectReference Include="..\AmadeusLATAM.MBO.AutomatedDocuments.Entities\AmadeusLATAM.MBO.AutomatedDocuments.Entities.csproj">
       <Project>{30225E5B-C700-4BE1-BB8F-39218C757D72}</Project>
       <Name>AmadeusLATAM.MBO.AutomatedDocuments.Entities</Name>
     </ProjectReference>
+    <ProjectReference Include="..\AmadeusLATAM.MBO.AutomatedDocuments.Utilities\AmadeusLATAM.MBO.AutomatedDocuments.Utilities.csproj">
+      <Project>{77A9A630-F8DE-486E-AF9E-7074FE2BBC20}</Project>
+      <Name>AmadeusLATAM.MBO.AutomatedDocuments.Utilities</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="packages.config" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 

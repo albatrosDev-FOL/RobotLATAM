@@ -39,7 +39,7 @@ namespace ExplorerReader_Finances
             request.Method = "POST";
             AgregarEncabezados(headers, ref request);
             ConstruirBody(parametroBody, ref request);
-           
+
             return InvocarServicio<T>(request);
         }
 
@@ -101,9 +101,9 @@ namespace ExplorerReader_Finances
             if (!string.IsNullOrEmpty(token))
             {
                 request.PreAuthenticate = true;
-                request.Headers["Authorization"] = "Bearer "+ token;
+                request.Headers["Authorization"] = "Bearer " + token;
             }
-            
+
             request.ContentType = @"application/json";
 
             System.Net.WebException exception = null;
@@ -112,7 +112,7 @@ namespace ExplorerReader_Finances
 
             ServicePointManager.Expect100Continue = true;
             ServicePointManager.SecurityProtocol = SecurityProtocolType.Ssl3 | SecurityProtocolType.Tls12 | SecurityProtocolType.Tls11 | SecurityProtocolType.Tls13;
-         
+
             try
             {
                 response = (HttpWebResponse)request.GetResponse();
@@ -135,6 +135,7 @@ namespace ExplorerReader_Finances
             switch (response.StatusCode)
             {
                 case HttpStatusCode.OK:
+                    //DESERIALIZAR EL JSON DE LA RESPUESTA A OBJETO
                     resultado = DeserializarResponse<T>(response);
                     break;
                 case HttpStatusCode.Forbidden:
