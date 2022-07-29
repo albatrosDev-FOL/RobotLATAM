@@ -19,5 +19,6 @@ namespace AmadeusLATAM.MBO.AutomatedDocuments.Entities.Explorer
         public string currency { get; set; }
         public string airlineCode { get; set; }
         public List<string> description { get; set; }
+       
     }
 }

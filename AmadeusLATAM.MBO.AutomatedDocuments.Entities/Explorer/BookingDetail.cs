@@ -20,7 +20,7 @@ namespace AmadeusLATAM.MBO.AutomatedDocuments.Entities.Explorer
         public string resolution { get; set; }
         public Fees total { get; set; }
         public Fees fees { get; set; }
-        public string formOfPayment { get; set; }
+        public FormOfPayment formOfPayment { get; set; }
         public List<Passenger> passengers { get; set; }
         public List<Item> items { get; set; }
         public List<CostCenter> costCenters { get; set; }
@@ -29,5 +29,6 @@ namespace AmadeusLATAM.MBO.AutomatedDocuments.Entities.Explorer
         public string name { get; set; }
         public string notificationType { get; set; }
         public string styles { get; set; }
+       
     }
 }

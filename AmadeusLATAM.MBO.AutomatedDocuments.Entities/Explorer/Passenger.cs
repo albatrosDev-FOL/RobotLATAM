@@ -19,7 +19,8 @@ namespace AmadeusLATAM.MBO.AutomatedDocuments.Entities.Explorer
         public PhoneNumber phoneNumber { get; set; }
         public string gender { get; set; }
         public List<LoyaltyProgram> loyaltyPrograms { get; set; }
-        public List<string> passports { get; set; }
+        public List<Passport> passports { get; set; }
         public List<Explorer.Ticket> tickets { get; set; }
+        public PolicyCompliance policyCompliance { get; set; }
     }
 }
