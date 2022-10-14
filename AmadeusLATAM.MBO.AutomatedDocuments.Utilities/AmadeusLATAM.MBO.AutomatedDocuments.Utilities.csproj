@@ -132,6 +132,7 @@
       <DesignTime>True</DesignTime>
       <DependentUpon>dsTravelFile.xsd</DependentUpon>
     </Compile>
+    <Compile Include="Explorer\Utilities.cs" />
     <Compile Include="Utilities.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>

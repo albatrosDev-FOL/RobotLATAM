@@ -9,7 +9,7 @@ namespace AmadeusLATAM.MBO.AutomatedDocuments.Entities.Explorer
     public class Passenger
     {
         public long reference { get; set; }
-        public long document { get; set; }
+        public string document { get; set; }
         public string documentType { get; set; }
         public string type { get; set; }
         public string firstName { get; set; }

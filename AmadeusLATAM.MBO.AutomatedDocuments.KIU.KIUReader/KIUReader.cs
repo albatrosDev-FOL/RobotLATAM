@@ -8,6 +8,7 @@ using System.Xml.Linq;
 using AmadeusLATAM.MBO.AutomatedDocuments.DAL.Managements;
 using System.Data;
 using System.Text.RegularExpressions;
+using AmadeusLATAM.MBO.AutomatedDocuments.Utilities;
 
 namespace AmadeusLATAM.MBO.AutomatedDocuments.KIU.KIUReader
 {
@@ -22,6 +23,7 @@ namespace AmadeusLATAM.MBO.AutomatedDocuments.KIU.KIUReader
         bool isConjunted = false;
         FileCheck oSaveFile;
         FileDetailsCheck FileDetails;
+        Utilities.Utilities _oUtilities;
         Payments pay;
         RecordManagement RM_DAL;
         LogManagement LM_DAL;
@@ -35,12 +37,24 @@ namespace AmadeusLATAM.MBO.AutomatedDocuments.KIU.KIUReader
         string GDSSign = "";
         string staticalCode = ""; // "D" para vuelo nacional - "I" vuelo internacional
         DateTime dateofIssue = DateTime.Now;
+        public int GenerateRef = 0;
+        int CustomerType = 0;
+        bool IsCCAct = false;
+        bool IsIdEmpAct = false;
+        bool IsTRAct = false;
+        bool IsSOAct = false;
+        int CustomerThirdpartyId = 0;
+        private string strErrorDescriptionRM = "";
+        public string Obsrv;
+        public int GDSFileState;
+
         #endregion
 
         #region Properties
         RoutesFiles _oRoutesFiles;
         private Record _eRecord;
         private XDocument _XML;
+        Dictionary<string, string> Remarks;
 
         public XDocument XML
         {
@@ -59,6 +73,12 @@ namespace AmadeusLATAM.MBO.AutomatedDocuments.KIU.KIUReader
             get { return _oRoutesFiles; }
             set { _oRoutesFiles = value; }
         }
+
+        public Utilities.Utilities oUtilities
+        {
+            get { return _oUtilities; }
+            set { _oUtilities = value; }
+        }
         #endregion
 
         /// <summary>
@@ -72,6 +92,7 @@ namespace AmadeusLATAM.MBO.AutomatedDocuments.KIU.KIUReader
             oSaveFile = new FileCheck();
             RM_DAL = new RecordManagement();
             LM_DAL = new LogManagement();
+            oUtilities = new Utilities.Utilities();
             try
             {
                 RM_DAL.BeginTrans();
@@ -116,11 +137,9 @@ namespace AmadeusLATAM.MBO.AutomatedDocuments.KIU.KIUReader
                             case "Endorsement":
                                 break;
                             case "FreeRemark":
+                                ValidateRemaks(itemNode);
                                 break;
                             case "BookingReferenceID":
-                                break;
-                            case "FlightReference":
-                                GetFlightReference(itemNode);
                                 break;
                             case "EquivFare":
                                 flightRef = false;
@@ -163,19 +182,27 @@ namespace AmadeusLATAM.MBO.AutomatedDocuments.KIU.KIUReader
                                     }
                                 }
                                 break;
+                            case "FlightReference":
+                                GetFlightReference(itemNode);
+                                break;
+
                             default:
                                 break;
                         }
+
                     }
                 }
 
                 InsertLogsAndOthers(); //Tables (Aud_TransactionLog, FADocumentTrace,File__FAIssueXDocument, GDSFile)
+                
                 RM_DAL.CommitTrans();
                 return _XML.ToString();
+                //return oSaveFile;
             }
             catch (Exception ex)
             {
                 RM_DAL.RollbackTrans();
+                //oSaveFile.GDSStateID = 3;
                 throw ex;
             }
         }
@@ -193,9 +220,9 @@ namespace AmadeusLATAM.MBO.AutomatedDocuments.KIU.KIUReader
                 if (segment.Name.ToString().StartsWith("FlightSegment"))
                 {
                     FlightSegment seg = new FlightSegment();
-                    seg.PointDeparture = RM_DAL.GetAirportNameByCitycode(segment.Attribute("DepartureAirport").Value.ToString());
+                    seg.PointDeparture = RM_DAL.GetAirportNameByLocationcodeKIU(segment.Attribute("DepartureAirport").Value.ToString());
                     seg.HourDeparture = segment.Attribute("DepartureDateTime").Value.ToString().Split(' ')[1];
-                    seg.PointArrival = RM_DAL.GetAirportNameByCitycode(segment.Attribute("ArrivalAirport").Value.ToString());
+                    seg.PointArrival = RM_DAL.GetAirportNameByLocationcodeKIU(segment.Attribute("ArrivalAirport").Value.ToString());
                     seg.HourArrival = seg.HourDeparture;
                     segments.Add(seg);
                 }
@@ -208,7 +235,8 @@ namespace AmadeusLATAM.MBO.AutomatedDocuments.KIU.KIUReader
             if (!flightRef)
             {
                 //Insert File Details
-                FileDetails.FileDetailId = System.Convert.ToInt32(RM_DAL.InsertFileDetailData_VE(FileDetails, oSaveFile));
+                //FileDetails.FileDetailId = System.Convert.ToInt32(RM_DAL.InsertFileDetailData_VE(FileDetails, oSaveFile));
+                FileDetails.FileDetailId = System.Convert.ToInt32(RM_DAL.InsertFileDetailData(FileDetails, oSaveFile));
                 flightRef = true;
 
                 //valida si es un tickete revisado
@@ -336,7 +364,7 @@ namespace AmadeusLATAM.MBO.AutomatedDocuments.KIU.KIUReader
         {
             oSaveFile.CreationDate = System.Convert.ToDateTime((input as XElement).Attribute("PNR_DateOfCreationGMT").Value);
             oSaveFile.PNR = (input as XElement).Attribute("RecordLocator").Value;
-            oSaveFile.CoinIATACode = "VEF";
+            oSaveFile.CoinIATACode = "COP";//VEF
         }
 
         private void GetFileData_Source(XNode input)
@@ -434,7 +462,7 @@ namespace AmadeusLATAM.MBO.AutomatedDocuments.KIU.KIUReader
                             FileDetails.PaxFirstName = (item as XElement).Value;
                             break;
                         case "KIU_FOID":
-                            FileDetails.DocumentID = (item as XElement).Attribute("Data").Value.ToString().Substring(3);
+                            FileDetails.DocumentID = (item as XElement).Attribute("Data").Value.ToString().Substring(2);
                             break;
                     }
                 }
@@ -489,6 +517,7 @@ namespace AmadeusLATAM.MBO.AutomatedDocuments.KIU.KIUReader
             FileDetails.FareWithTaxes = pay.Value;
             FileDetails.Fare = pay.Value - TotalTaxesAmount;
             FileDetails.ForeignFare = FileDetails.Fare / FileDetails.TMR;
+
         }
 
         private void GetPayments(XNode input)
@@ -510,8 +539,8 @@ namespace AmadeusLATAM.MBO.AutomatedDocuments.KIU.KIUReader
             {
                 pay.CardId = Convert.ToInt32(RM_DAL.LoadPaymentCardId(
                                                 RM_DAL.LoadCustomerIdFromFileId(oSaveFile.FileId),
-                    //(input.NextNode as XElement).Attribute("CardCode").Value.ToString(),
-                    //(input.NextNode as XElement).Attribute("CardNumber").Value.ToString(),
+                                              //(input.NextNode as XElement).Attribute("CardCode").Value.ToString(),
+                                              //(input.NextNode as XElement).Attribute("CardNumber").Value.ToString(),
                                               (input as XElement).Element("CreditCardInfo").Attribute("CardCode").Value.ToString(),
                                               (input as XElement).Element("CreditCardInfo").Attribute("CardNumber").Value.ToString(),
                                                 FileDetails.PaxFirstName + " " + FileDetails.PaxLastName)
@@ -591,10 +620,10 @@ namespace AmadeusLATAM.MBO.AutomatedDocuments.KIU.KIUReader
             GDSFile gdsfile = new GDSFile();
             gdsfile.Filename = _eRecord.FileName;
             gdsfile.PNR = oSaveFile.PNR;
-            gdsfile.GDSID = 6;
+            gdsfile.GDSID = 5;
             gdsfile.XmlData = XML.ToString();
             gdsfile.UploadDate = DateTime.Now;
-            gdsfile.StateID = 2;
+            gdsfile.StateID = oSaveFile.GDSStateID;
             gdsfile.IsIMR = false;
             gdsfile.ErrorDescription = "";
             gdsfile.FileID = oSaveFile.FileId;
@@ -604,6 +633,243 @@ namespace AmadeusLATAM.MBO.AutomatedDocuments.KIU.KIUReader
 
         }
 
+        private void ValidateRemaks(XNode input)
+        {
+            Remarks = new Dictionary<string, string>();
+            // if (oSaveFile.DocIssues.Count != 0 || oSaveFile.DocIssuesOptional.Count != 0 || oSaveFile.DocIssuesSpecial.Count != 0)
+
+            oSaveFile.DocIssues = new Dictionary<int, string>();
+            oSaveFile.DocIssuesOptional = new Dictionary<int, string>();
+            oSaveFile.DocIssuesSpecial = new Dictionary<int, string>();
+
+            if (((XElement)input).Attribute("Info").Value != string.Empty)
+            {
+                var info = ((XElement)input).Attribute("Info").Value.ToString().Split('*', ',');
+
+                for (int i = 0; i < info.Length; i++)
+                {
+                    if (info[i].Contains("NUM"))
+                    {
+                        oSaveFile.RM_DocNum = info[i].Split('/')[1];
+                    }
+                    else if (info[i].Contains("TIPODOC"))
+                    {
+
+                        oSaveFile.RM_DocType = info[i].Split('/')[1];
+
+                    }
+
+
+                }
+            }
+
+            if (oSaveFile.RM_DocType != null && oSaveFile.RM_DocNum != "0")
+            {
+                oSaveFile.customerExists = Util.CustomerExists(oSaveFile.RM_DocNum, oSaveFile.RM_DocType);
+                if (!oSaveFile.customerExists)
+                {
+                    strErrorDescriptionRM += "El cliente no esta creado. ";
+
+                    oSaveFile.CustomerId = 0;
+                    oSaveFile.GDSStateID = 2;
+                }
+                else
+                {
+                    ValidateDocType();
+                    UpdateFile();
+                    oSaveFile.GDSStateID = 1;
+                }
+
+            }
+            else {
+                oSaveFile.CustomerId = 0;
+                strErrorDescriptionRM += "Falta identificación del cliente. ";
+            }
+
+
+
+
+            //    if (!Remarks.ContainsKey("NUM"))
+            //    oSaveFile.DocIssues.Add(1, "");
+            //else
+            //    oSaveFile.RM_DocNum = Remarks["NUM"];
+
+            //if (!Remarks.ContainsKey("TIPODOC"))
+            //    oSaveFile.DocIssues.Add(2, "");
+            //else
+            //{
+            //    oSaveFile.RM_DocType = Remarks["TIPODOC"];
+            //    ValidateDocType();
+            //}
+
+
+            //if (Remarks.ContainsKey("DESCUENTO"))
+            //{
+            //    oSaveFile.RM_DESCUENTO = System.Convert.ToDecimal(Remarks["DESCUENTO"]);
+            //}
+
+            //if (Remarks.ContainsKey("FEE"))
+            //{
+            //    oSaveFile.RM_Fee = System.Convert.ToDecimal(Remarks["FEE"]);
+            //}
+
+            //if (Remarks.ContainsKey("IVAFEE"))
+            //{
+            //    oSaveFile.RM_IvaFee = System.Convert.ToDecimal(Remarks["IVAFEE"]);
+            //}
+
+            //if (!Remarks.ContainsKey("TV"))
+            //    oSaveFile.DocIssuesOptional.Add(14, "Falta remark Codigo del Tipo de viaje");
+            //else
+            //    oSaveFile.SalesTypeId = System.Convert.ToInt32(Remarks["TV"]);
+
+            //if (!Remarks.ContainsKey("DT"))
+            //    oSaveFile.DocIssuesOptional.Add(15, "Falta remark Codigo del Destino");
+            //else
+            //    oSaveFile.DestinationId = System.Convert.ToInt32(Remarks["DT"]);
+
+            //if (!Remarks.ContainsKey("VENDEDOR"))
+            //    oSaveFile.DocIssuesOptional.Add(21, "");
+            //else
+            //    oSaveFile.EmpSalesmanId = Remarks["VENDEDOR"];
+
+
+            //if (Remarks.ContainsKey("TIQUETEADOR"))
+            //    oSaveFile.AgentId = Remarks["TIQUETEADOR"];
+
+            //if (!Remarks.ContainsKey("SUCURSAL"))
+            //    oSaveFile.DocIssuesOptional.Add(23, "");
+            //else
+            //    oSaveFile.RM_Branch = Remarks["SUCURSAL"];
+
+            //if (!Remarks.ContainsKey("OB"))
+            //    oSaveFile.DocIssuesOptional.Add(18, "");
+            //else
+            //    oSaveFile.Observation = Remarks["OB"];
+
+            //if (!Remarks.ContainsKey("RV"))
+            //    oSaveFile.DocIssuesSpecial.Add(7, "Falta remark Razón de Viaje");
+            //else
+            //    oSaveFile.TR = Remarks["RV"];
+
+            //if (!Remarks.ContainsKey("ID"))
+            //    oSaveFile.DocIssuesSpecial.Add(5, "Falta remark ID de empleados");
+            //else
+            //    oSaveFile.IdEmployees = Remarks["ID"];
+
+            //if (!Remarks.ContainsKey("CC"))
+            //    oSaveFile.DocIssuesSpecial.Add(4, "Falta remark Centro de Costo");
+            //else
+            //    oSaveFile.CostCenter = Remarks["CC"];
+            //if (!Remarks.ContainsKey("OS"))
+            //    oSaveFile.DocIssuesSpecial.Add(6, "Falta remark Orden de Servicio");
+            //else
+            //    oSaveFile.ServiceOrder = Remarks["OS"];
+
+        }
+
+        private void UpdateFile()
+        {
+
+
+            ValidateCustomerID();
+            RM_DAL.UpdateFileCustomerIdKIU(oSaveFile);
+        }
+
+        private void ValidateCustomerID()
+        {
+            //CustomerData
+            DataSet CustomerData;
+            CustomerData = RM_DAL.ValidateCustomerData(oSaveFile.RM_DocNum, oSaveFile.DocTypeID);
+            if (CustomerData.Tables[0].Rows.Count > 0)
+            {
+                oSaveFile.CustomerId = int.Parse(CustomerData.Tables[0].Rows[0]["CustomerId"].ToString());
+                oUtilities.GenerateRef = int.Parse(CustomerData.Tables[0].Rows[0]["DocumentToGenerate"].ToString());
+                CustomerType = int.Parse(CustomerData.Tables[0].Rows[0]["CustomerTypeId"].ToString());
+
+                oUtilities.IsCCAct = IsCCAct = System.Convert.ToBoolean(CustomerData.Tables[0].Rows[0]["HCostCenter"].ToString());
+                oUtilities.IsIdEmpAct = IsIdEmpAct = System.Convert.ToBoolean(CustomerData.Tables[0].Rows[0]["HEmployees"].ToString());
+                oUtilities.IsTRAct = IsTRAct = System.Convert.ToBoolean(CustomerData.Tables[0].Rows[0]["HReasonCode"].ToString());
+                oUtilities.IsSOAct = IsSOAct = System.Convert.ToBoolean(CustomerData.Tables[0].Rows[0]["HOrderonwatch"].ToString());
+
+                CustomerThirdpartyId = int.Parse(CustomerData.Tables[0].Rows[0]["ThirdPartyId"].ToString());
+                if (oSaveFile.EmpSalesmanId == "0")
+                    oSaveFile.EmpSalesmanId = CustomerData.Tables[0].Rows[0]["SalesManID"].ToString();
+
+                GenerateRef = oUtilities.GenerateRef;
+            }
+            else
+            {
+                oSaveFile.DocIssues.Add(24, "");
+                oUtilities.DocState = 2;
+            }
+
+            if (CustomerType == 2)
+                oSaveFile.DocIssuesSpecial.Clear();
+
+            //if (oSaveFile.AgentId == "")
+            //{
+            //    ValidateAgentdata(CustomerData);
+            //}
+        }
+
+
+
+        private void ValidateDocType()
+        {
+            switch (oSaveFile.RM_DocType)
+            {
+                case "CEDULA":
+                    oSaveFile.DocTypeID = 1;
+                    break;
+                case "PASAPORTE":
+                    oSaveFile.DocTypeID = 2;
+                    break;
+                case "CEDULA DE EXTRANJERIA":
+                    oSaveFile.DocTypeID = 3;
+                    break;
+                case "NIT":
+                    oSaveFile.DocTypeID = 4;
+                    break;
+                case "TARJETA DE IDENTIDAD":
+                    oSaveFile.DocTypeID = 5;
+                    break;
+                case "TUTOR O REPRESENTANTE":
+                    oSaveFile.DocTypeID = 6;
+                    break;
+                case "NUIP":
+                    oSaveFile.DocTypeID = 7;
+                    break;
+                case "REGISTRO DE NACIMIENTO":
+                    oSaveFile.DocTypeID = 8;
+                    break;
+                case "TARJETA DE EXTRANJERIA":
+                    oSaveFile.DocTypeID = 9;
+                    break;
+                case "TIPO DE DOCUMENTO EXTRANJERO":
+                    oSaveFile.DocTypeID = 10;
+                    break;
+            }
+
+        }
+
+        public bool KIUSave(FileCheck oSaveFile)
+        {
+            bool procesado = false;
+
+
+            
+
+                if (CustomerType != 3 && GenerateRef != 1)
+                {
+                    strErrorDescriptionRM += " Expediente Generado. ";
+                    procesado = true;
+                }
+            
+
+            Obsrv += strErrorDescriptionRM;
+            return procesado;
+        }
 
         #endregion
 

@@ -626,7 +626,7 @@ namespace AmadeusLATAM.MBO.AutomatedDocuments.DAL.Managements
                 return connection.ExecuteCommandWithTransaction();
             }
 			catch (Exception ex)
-			{
+			  {
 				throw ex;
 			}
 		}
@@ -943,7 +943,7 @@ namespace AmadeusLATAM.MBO.AutomatedDocuments.DAL.Managements
 				connection.AssingParameter("@PaymentCardId", Pay.CardId, System.Data.DbType.Int32, System.Data.ParameterDirection.Input);
 				connection.AssingParameter("@VoucherNumber", "0", System.Data.DbType.String, System.Data.ParameterDirection.Input);
 				connection.AssingParameter("@authorization", Pay.ApprovalNumber, System.Data.DbType.String, System.Data.ParameterDirection.Input);
-				connection.AssingParameter("@IsDebito ", 0, System.Data.DbType.Int32, System.Data.ParameterDirection.Input);
+				//connection.AssingParameter("@IsDebito ", 0, System.Data.DbType.Int32, System.Data.ParameterDirection.Input);
 				connection.ExecuteCommandWithTransaction();
 			}
 			catch (Exception ex)
@@ -2202,10 +2202,10 @@ namespace AmadeusLATAM.MBO.AutomatedDocuments.DAL.Managements
 				connection.AssingParameter("@IsChecked", IsChecked, System.Data.DbType.Boolean, System.Data.ParameterDirection.Input);
 				connection.AssingParameter("@IsElectronic", true, System.Data.DbType.Boolean, System.Data.ParameterDirection.Input);
 				connection.AssingParameter("@SpecialStock", -1, System.Data.DbType.Int32, System.Data.ParameterDirection.Input);
-				connection.AssingParameter("@PointDeparture", segments[0].PointDeparture, System.Data.DbType.String, System.Data.ParameterDirection.Input);
-				connection.AssingParameter("@PointArrival", segments[segments.Count - 1].PointArrival, System.Data.DbType.String, System.Data.ParameterDirection.Input);
-				connection.AssingParameter("@HourDeparture", segments[0].HourDeparture, System.Data.DbType.String, System.Data.ParameterDirection.Input);
-				connection.AssingParameter("@HourArrival", segments[segments.Count - 1].HourArrival, System.Data.DbType.String, System.Data.ParameterDirection.Input);
+				//connection.AssingParameter("@PointDeparture", segments[0].PointDeparture, System.Data.DbType.String, System.Data.ParameterDirection.Input);
+				//connection.AssingParameter("@PointArrival", segments[segments.Count - 1].PointArrival, System.Data.DbType.String, System.Data.ParameterDirection.Input);
+				//connection.AssingParameter("@HourDeparture", segments[0].HourDeparture, System.Data.DbType.String, System.Data.ParameterDirection.Input);
+				//connection.AssingParameter("@HourArrival", segments[segments.Count - 1].HourArrival, System.Data.DbType.String, System.Data.ParameterDirection.Input);
 				connection.ExecuteCommandWithTransaction();
 			}
 			catch (Exception ex)
@@ -2316,6 +2316,33 @@ namespace AmadeusLATAM.MBO.AutomatedDocuments.DAL.Managements
 			}
 		}
 
+		public string GetAirportNameByLocationcodeKIU(string locationCode)
+		{
+			try
+			{
+				connection.CreateCommand("GetAirportNameByLocationcodeKIU", 100000, CommandType.StoredProcedure);
+				connection.AssingParameter("@locationCode", locationCode, DbType.String, ParameterDirection.Input);
+				return connection.ExecuteQueryWithCommand().Tables[0].Rows[0]["airportName"].ToString();
+			}
+			catch (Exception ex)
+			{
+				throw ex;
+			}
+		}
+
+		public string GetSupplierByAcronymKIU(string amadeusiatacode, string acronimo)
+		{
+			try
+			{
+				connection.CreateCommand("GetSupplierByAcronymKIU", 100000, CommandType.StoredProcedure);
+				connection.AssingParameter("@acronym", acronimo, DbType.String, ParameterDirection.Input);
+				return connection.ExecuteQueryWithCommand().Tables[0].Rows[0]["ID"].ToString();
+			}
+			catch (Exception ex)
+			{
+				throw ex;
+			}
+		}
 
 		public int GetAirClassIdByName(string name)
 		{
@@ -2341,6 +2368,22 @@ namespace AmadeusLATAM.MBO.AutomatedDocuments.DAL.Managements
 				connection.AssingParameter("@Fare", model.Fare, DbType.Decimal, ParameterDirection.Input);
 				connection.AssingParameter("@ForeignFare", model.ForeignFare, DbType.Decimal, ParameterDirection.Input);
 				connection.AssingParameter("@TMR", model.TMR, DbType.Decimal, ParameterDirection.Input);
+				connection.ExecuteCommandWithTransaction();
+			}
+			catch (Exception ex)
+			{
+				throw ex;
+			}
+		}
+
+		public void UpdateFileCustomerIdKIU(FileCheck model)
+		{
+			try
+			{
+				connection.CreateCommand("UpdateFileCustomerIdKIU", 100000, CommandType.StoredProcedure);
+				connection.AssingParameter("@CustomerID", model.CustomerId, DbType.Int32, ParameterDirection.Input);
+				connection.AssingParameter("@FileId", model.FileId, DbType.Decimal, ParameterDirection.Input);
+			
 				connection.ExecuteCommandWithTransaction();
 			}
 			catch (Exception ex)

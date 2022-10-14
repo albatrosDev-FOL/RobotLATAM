@@ -11,5 +11,6 @@ namespace AmadeusLATAM.MBO.AutomatedDocuments.Entities.Explorer.DTO
         public string id { get; set; }
         public Billing billing { get; set; }
         public AgencyProfile profile { get; set; }
+        public int AgencyBranchID { get; set; }
     }
 }

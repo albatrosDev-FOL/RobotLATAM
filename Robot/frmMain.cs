@@ -16,6 +16,7 @@ using AmadeusLATAM.MBO.AutomatedDocuments.Utilities;
 using System.Configuration;
 using AmadeusLATAM.MBO.AutomatedDocuments.DAL.Managements;
 using System.Security.Permissions;
+using ExplorerReader_Finances;
 
 namespace Robot
 {
@@ -34,6 +35,7 @@ namespace Robot
             try
             {
                 InitializeComponent();
+              
             }
             catch (Exception ex)
             {
@@ -159,6 +161,7 @@ namespace Robot
                 oUtilities = new Utilities();
                 oRoutesFiles = oUtilities.LoadXML(Application.StartupPath);
                 isVenezuela = oRoutesFiles.Country.StartsWith("Venezuela") ? true : false;
+                //ProcessExplorer();
                 ProcessRecords();
                 //timer1.Start();
                 InitializeTimer();
@@ -184,6 +187,7 @@ namespace Robot
             string FileProcess;
             string FileFail = string.Empty; ;
             string FileToCharge = string.Empty;
+            string ExplorerFileToCharge = string.Empty;
             bool ProcessOK = false;
             bool IsPNR = false;
             FileCheck oSave = null;
@@ -195,6 +199,7 @@ namespace Robot
                 string sOKFile = string.Empty;
                 string sFailFile = string.Empty;
                 FileToCharge = string.Empty;
+                ExplorerFileToCharge = string.Empty;
                 FileProcess = string.Empty;
                 FileFail = string.Empty;
                 UIR_Reader ReadUIR = new UIR_Reader();
@@ -368,7 +373,7 @@ namespace Robot
                                 case ".XML": //KIU [Venezuela]
                                     if (OriginalFile.Contains("KIU_BOX_Issue"))
                                     {
-                                        GDSId = 6;
+                                        GDSId = 5;
                                         this.changeRegionalSettings("", true);
                                         KIUReader KIU = new KIUReader();
                                         FileProcess = oRoutesFiles.PathOkProcess[2] + "\\" + OriginalFile;
@@ -518,6 +523,42 @@ namespace Robot
                                     }
                                     //InitializeTimer();
                                 }
+
+                                //if (oUtilities.GDSId == 5)
+                                //{
+                                //    if (ReadUIR.OKProcess)
+                                //    {
+                                //        string mensaje = null;
+                                //        if (oUtilities.KIUSave(oSave))
+                                //        {
+                                //            if (!oUtilities.IsIMR)
+                                //            {
+                                //                oUtilities.SaveValidationLog(OriginalFile, oUtilities.PNR, GDSId, sXML, oUtilities.DocState, oUtilities.IsIMR, oUtilities.Obsrv, oUtilities.FileID, oUtilities.GDSSign);
+
+                                //            }
+                                //        }
+                                //        else
+                                //        {
+                                //            if (!oUtilities.IsIMR)
+                                //                oUtilities.SaveValidationLog(OriginalFile, oUtilities.PNR, GDSId, sXML, oUtilities.DocState, oUtilities.IsIMR, oUtilities.Obsrv, oUtilities.FileID, oUtilities.GDSSign);
+
+                                //            FileProcess = FileFail;
+                                //        }
+
+                                //        if (!string.IsNullOrEmpty(mensaje))
+                                //        {
+                                //            ShowBallon(mensaje);
+                                //        }
+
+                                //    }
+                                //    else
+                                //    {
+                                //        if (!oUtilities.IsIMR)
+                                //            oUtilities.SaveValidationLog(OriginalFile, oUtilities.PNR, GDSId, sXML, oUtilities.DocState, oUtilities.IsIMR, string.Empty, oUtilities.FileID, oUtilities.GDSSign);
+
+                                //        FileProcess = FileFail;
+                                //    }
+                                //}
 
                                 try
                                 {
@@ -749,6 +790,15 @@ namespace Robot
             }
         }
 
+        private void ProcessExplorer()
+        {
+            ExplorerReader explorerReader = new ExplorerReader();
+            ExplorerReaderXMLDetail explorerReaderXMLDetail = new ExplorerReaderXMLDetail();
+            explorerReader.ObtenerDetalleReservas();
+            explorerReaderXMLDetail.SaveFile();
+
+           
+        }
         //private void cerrar()
         //{
         //    AmadeusLATAM.MBO.AutomatedDocuments.Email.SendEmail objSendMail = new SendEmail();

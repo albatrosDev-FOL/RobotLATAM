@@ -10,6 +10,7 @@ namespace AmadeusLATAM.MBO.AutomatedDocuments.Utilities.Explorer
 {
     public class Utilities
     {
+        //obtener un XML desde un Objeto y luego ese XML convertirlo a string y mandarlo a la bd
         public static string GetXMLFromObject(object o)
         {
 
@@ -22,6 +23,20 @@ namespace AmadeusLATAM.MBO.AutomatedDocuments.Utilities.Explorer
             string xml = sb.ToString();
 
             return xml;
+
+        }
+
+        //Obtener un objeto desde un XML en este caso sería obtener el objeto (T) de bookingDetail con sus valores en cada propiedad -- genericos
+        public static T GetObjectFromXML<T>(string xmlDetail)
+        {
+
+            XmlSerializer serializer = new XmlSerializer(typeof(T));
+            StringReader stringReader = new StringReader(xmlDetail);
+          
+
+            T objeto = (T) serializer.Deserialize(stringReader);
+      
+            return objeto;
 
         }
 

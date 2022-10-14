@@ -697,9 +697,9 @@ namespace AmadeusLATAM.MBO.AutomatedDocuments.Utilities
 
         public void GuardarFEEANDIVAFEE(FileCheck oSaveFile)
         {
-            
+
             bool FEE_;
-            
+
             FEE_ = false;
             List<FileDetailsCheck> FDL = new List<FileDetailsCheck>();
 
@@ -793,8 +793,8 @@ namespace AmadeusLATAM.MBO.AutomatedDocuments.Utilities
                 if (fp != 1)
                 {
                     fp = 2;
-                }                          
-                  
+                }
+
 
                 if (fp == 2 || fp == 3 || fp == 4)
                 {
@@ -893,30 +893,30 @@ namespace AmadeusLATAM.MBO.AutomatedDocuments.Utilities
             if (oSaveFile.RM_Ta > 0)
             {
                 rmSabre.Add(new Remark { Id = 1, RemarkText = "RM*TA/" + oSaveFile.RM_Ta.ToString() });
-               
+
             }
 
             if (oSaveFile.RM_IvaTa > 0)
             {
                 rmSabre.Add(new Remark { Id = 1, RemarkText = "RM*IVATA/" + oSaveFile.RM_IvaTa.ToString() });
-               
+
             }
 
             if (oSaveFile.RM_Fee > 0)
             {
                 rmSabre.Add(new Remark { Id = 1, RemarkText = "RM*FEE/" + oSaveFile.RM_Fee.ToString() });
-                
+
             }
 
             if (oSaveFile.RM_IvaFee > 0)
             {
                 rmSabre.Add(new Remark { Id = 1, RemarkText = "RM*IVAFEE/" + oSaveFile.RM_IvaFee.ToString() });
-                
+
             }
 
-            if (rmSabre!=null)
+            if (rmSabre != null)
             {
-                if (rmSabre.Count>0)
+                if (rmSabre.Count > 0)
                 {
                     GuardarFEEANDIVAFEE(oSaveFile);
                 }
@@ -1166,6 +1166,9 @@ namespace AmadeusLATAM.MBO.AutomatedDocuments.Utilities
 
         #endregion
 
+        #region KIU
+        
+        #endregion
         #endregion
 
         public bool FileSave(string XML)

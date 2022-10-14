@@ -22,6 +22,7 @@ namespace AmadeusLATAM.MBO.AutomatedDocuments.Entities
         string _PNR;
         int _EndOfBooking;
         int _GDS;
+        int GDSStateId;
         string _FileName;
         DateTime _CreationDate;
         int _AgencyBranchId;
@@ -308,6 +309,12 @@ namespace AmadeusLATAM.MBO.AutomatedDocuments.Entities
         {
             get { return _GDS; }
             set { _GDS = value; }
+        }
+
+        public int GDSStateID
+        {
+            get { return GDSStateId; }
+            set { GDSStateId = value; }
         }
 
         public string FileName
