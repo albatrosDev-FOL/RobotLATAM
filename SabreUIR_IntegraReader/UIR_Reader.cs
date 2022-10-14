@@ -276,7 +276,7 @@ namespace SabreUIR_IntegraReader
         }
 
         private FileCheck InsertFIle()
-        {
+         {
             try
             {
                 RM_DAL = new RecordManagement();
@@ -442,6 +442,8 @@ namespace SabreUIR_IntegraReader
 
                         DataRow[] TktXPaymentsData = objSab.dsReserva.Tables["Payments"].Select(string.Format("FileDetailId = {0}", FDId));
 
+                        oSaveFile.LstPayments = new List<Payments>();
+
                         foreach (DataRow itemPay in TktXPaymentsData)
                         {
 
@@ -455,6 +457,10 @@ namespace SabreUIR_IntegraReader
                             Pay.ApprovalNumber = itemPay["Authorization"].ToString();
 
                             RM_DAL.InsertPaymentData(Pay);
+
+                            oSaveFile.LstPayments.Add(Pay);
+
+
                         }
 
                         //Itinerary Data
@@ -972,6 +978,15 @@ namespace SabreUIR_IntegraReader
                 oSaveFile.RM_DESCUENTO = System.Convert.ToDecimal(Remarks["DESCUENTO"]);
             }
 
+            if (Remarks.ContainsKey("FEE"))
+            {
+                oSaveFile.RM_Fee = System.Convert.ToDecimal(Remarks["FEE"]);
+            }
+
+            if (Remarks.ContainsKey("IVAFEE"))
+            {
+                oSaveFile.RM_IvaFee = System.Convert.ToDecimal(Remarks["IVAFEE"]);
+            }
 
             if (!Remarks.ContainsKey("TV"))
                 oSaveFile.DocIssuesOptional.Add(14, "Falta remark Codigo del Tipo de viaje");

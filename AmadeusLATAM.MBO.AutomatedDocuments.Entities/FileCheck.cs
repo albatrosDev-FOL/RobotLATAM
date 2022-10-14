@@ -22,6 +22,7 @@ namespace AmadeusLATAM.MBO.AutomatedDocuments.Entities
         string _PNR;
         int _EndOfBooking;
         int _GDS;
+        int GDSStateId;
         string _FileName;
         DateTime _CreationDate;
         int _AgencyBranchId;
@@ -92,7 +93,9 @@ namespace AmadeusLATAM.MBO.AutomatedDocuments.Entities
         string _FPTCnumber = "";
         string _FPVoucher = "";
         string _FPAuth = "";
+        List<Payments> lstPayments;
 
+        
 
         public bool isOnlineCustInfoComplete { get; set; }
         public bool isWebAir { get; set; }
@@ -103,6 +106,12 @@ namespace AmadeusLATAM.MBO.AutomatedDocuments.Entities
         public bool Exists = false;
         private List<RemarksFileSave> remarksFileSave;
         int _DocTypeID;
+
+        public List<Payments> LstPayments
+        {
+            get { return lstPayments; }
+            set { lstPayments = value; }
+        }
 
         public int DocTypeID
         {
@@ -300,6 +309,12 @@ namespace AmadeusLATAM.MBO.AutomatedDocuments.Entities
         {
             get { return _GDS; }
             set { _GDS = value; }
+        }
+
+        public int GDSStateID
+        {
+            get { return GDSStateId; }
+            set { GDSStateId = value; }
         }
 
         public string FileName
