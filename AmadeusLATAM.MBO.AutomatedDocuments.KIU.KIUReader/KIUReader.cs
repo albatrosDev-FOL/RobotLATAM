@@ -47,6 +47,7 @@ namespace AmadeusLATAM.MBO.AutomatedDocuments.KIU.KIUReader
         private string strErrorDescriptionRM = "";
         public string Obsrv;
         public int GDSFileState;
+        public int GDSFileStateFaDocument = 1;
 
         #endregion
 
@@ -202,7 +203,7 @@ namespace AmadeusLATAM.MBO.AutomatedDocuments.KIU.KIUReader
             catch (Exception ex)
             {
                 RM_DAL.RollbackTrans();
-                //oSaveFile.GDSStateID = 3;
+                oSaveFile.GDSStateID = 3;
                 throw ex;
             }
         }
@@ -590,6 +591,10 @@ namespace AmadeusLATAM.MBO.AutomatedDocuments.KIU.KIUReader
 
         private int GetPaymentMethodId(string code)
         {
+            if (code == "IN")
+            {
+                code = "CA";
+            }
             return RM_DAL.GetPaymentMethodId(code);
         }
 
@@ -604,7 +609,16 @@ namespace AmadeusLATAM.MBO.AutomatedDocuments.KIU.KIUReader
             RM_DAL.SaveAuditLog(auditLog);
 
             //Insert FADocumentTrace
-            RM_DAL.SaveFADocumentTrace(oSaveFile.FileId);
+            // ESTO ES SOLO PARA LOS EXPEDIENTES VER TABLAS FADocumentType Y AutomaticDocumentStates!!!!!!!!!!!!!
+            if (oSaveFile.GDSStateID == 1)
+            {
+                GDSFileStateFaDocument = 4;
+            }
+            else if (oSaveFile.GDSStateID == 2)
+            {
+                GDSFileStateFaDocument = 1;
+            }
+            RM_DAL.SaveFADocumentTrace(oSaveFile.FileId, GDSFileStateFaDocument);
 
             //Insert File__FAIssueXDocument
             List<int> IssueIds = new List<int>() { 1, 2, 4, 5, 6, 7, 11, 12, 13, 14, 15, 18, 21 }; //Listado de Issues definidos para Kiu
@@ -683,6 +697,7 @@ namespace AmadeusLATAM.MBO.AutomatedDocuments.KIU.KIUReader
             }
             else {
                 oSaveFile.CustomerId = 0;
+                oSaveFile.GDSStateID = 2;
                 strErrorDescriptionRM += "Falta identificación del cliente. ";
             }
 

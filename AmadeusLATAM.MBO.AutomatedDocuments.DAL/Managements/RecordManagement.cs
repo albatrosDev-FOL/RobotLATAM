@@ -2459,13 +2459,13 @@ namespace AmadeusLATAM.MBO.AutomatedDocuments.DAL.Managements
 			}
 		}
 
-		public void SaveFADocumentTrace(Int32 FileId)
+		public void SaveFADocumentTrace(Int32 FileId, Int32 TipoDocumento)
 		{
 			try
 			{
 				connection.CreateCommand("InsertFADocumentTrace", 100000, System.Data.CommandType.StoredProcedure);
 				connection.AssingParameter("@DocumentID", FileId, System.Data.DbType.Int32, System.Data.ParameterDirection.Input);
-				connection.AssingParameter("@TipoDocumentoID", 1, System.Data.DbType.Int32, System.Data.ParameterDirection.Input);
+				connection.AssingParameter("@TipoDocumentoID", TipoDocumento, System.Data.DbType.Int32, System.Data.ParameterDirection.Input);
 				connection.ExecuteCommandWithTransaction();
 			}
 			catch (Exception ex)
