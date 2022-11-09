@@ -622,8 +622,22 @@ namespace AmadeusLATAM.MBO.AutomatedDocuments.KIU.KIUReader
 
             //Insert File__FAIssueXDocument
             List<int> IssueIds = new List<int>() { 1, 2, 4, 5, 6, 7, 11, 12, 13, 14, 15, 18, 21 }; //Listado de Issues definidos para Kiu
+            
             foreach (int issueId in IssueIds)
             {
+                //if (issueId == 1 && oSaveFile.RM_DocNum == null || oSaveFile.RM_DocNum == "")
+                //{
+                //    RM_DAL.SaveInsertFile__FAIssueXDocument(oSaveFile.FileId, issueId);
+                //}
+                //else if (issueId == 2 && oSaveFile.RM_DocType == null || oSaveFile.RM_DocType == "" || oSaveFile.RM_DocType == "0")
+                //{
+                //    RM_DAL.SaveInsertFile__FAIssueXDocument(oSaveFile.FileId, issueId);
+                //}
+                //else if (issueId == 4 && oSaveFile.rm == null || oSaveFile.RM_DocType == "" || oSaveFile.RM_DocType == "0")
+                //{
+                //    RM_DAL.SaveInsertFile__FAIssueXDocument(oSaveFile.FileId, issueId);
+                //}
+
                 RM_DAL.SaveInsertFile__FAIssueXDocument(oSaveFile.FileId, issueId);
             }
 

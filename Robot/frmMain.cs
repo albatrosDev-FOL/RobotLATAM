@@ -17,6 +17,7 @@ using System.Configuration;
 using AmadeusLATAM.MBO.AutomatedDocuments.DAL.Managements;
 using System.Security.Permissions;
 using ExplorerReader_Finances;
+using System.IO.Compression;
 
 namespace Robot
 {
@@ -35,7 +36,7 @@ namespace Robot
             try
             {
                 InitializeComponent();
-              
+
             }
             catch (Exception ex)
             {
@@ -162,6 +163,7 @@ namespace Robot
                 oRoutesFiles = oUtilities.LoadXML(Application.StartupPath);
                 isVenezuela = oRoutesFiles.Country.StartsWith("Venezuela") ? true : false;
                 //ProcessExplorer();
+              
                 ProcessRecords();
                 //timer1.Start();
                 InitializeTimer();
@@ -174,6 +176,8 @@ namespace Robot
                 //MessageBox.Show(ex.Message, "Aviso", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
+
+       
 
         /// <summary>
         /// Method to process Files
@@ -210,6 +214,7 @@ namespace Robot
                 DirectoryInfo dirAIRFile = null;
                 FileInfo[] SearchFile = null;
 
+
                 foreach (string itemPathAir in oRoutesFiles.PathAir)
                 {
                     //oRoutesFiles = oUtilities.LoadXML(Application.StartupPath);
@@ -228,6 +233,20 @@ namespace Robot
 
                         foreach (FileInfo oFile in SearchFile)
                         {
+                            if (oFile.Extension.ToUpper() == ".ZIP")
+                            {
+                                string zipFilePath = oFile.FullName;
+                                string extractionPath = itemPathAir;
+                                ZipFile.ExtractToDirectory(zipFilePath, extractionPath);
+                                File.Delete(zipFilePath);
+
+                            }
+                        }
+                        SearchFile = dirAIRFile.GetFiles();
+                        foreach (FileInfo oFile in SearchFile)
+                        {
+                           
+
                             if (!RegionalConfigChecked)
                             {
                                 if (!CheckRegionalConfiguration())
@@ -244,7 +263,7 @@ namespace Robot
                                                         "';MonDec:'" + Microsoft.Win32.Registry.CurrentUser.OpenSubKey(@"Control Panel\International", true).GetValue("sMonDecimalSep").ToString() +
                                                         "';MonMls:'" + Microsoft.Win32.Registry.CurrentUser.OpenSubKey(@"Control Panel\International", true).GetValue("sMonThousandSep").ToString() +
                                                         "';LstSepa:'" + Microsoft.Win32.Registry.CurrentUser.OpenSubKey(@"Control Panel\International", true).GetValue("sList").ToString() + "'";
-                  
+
                                         this.changeRegionalSettings(oldConfig, false);
                                     }
                                     else
@@ -368,7 +387,7 @@ namespace Robot
 
                                     }
 
-      
+
                                     break;
                                 case ".XML": //KIU [Venezuela]
                                     if (OriginalFile.Contains("KIU_BOX_Issue"))
@@ -797,7 +816,7 @@ namespace Robot
             explorerReader.ObtenerDetalleReservas();
             explorerReaderXMLDetail.SaveFile();
 
-           
+
         }
         //private void cerrar()
         //{
