@@ -163,7 +163,7 @@ namespace Robot
                 oRoutesFiles = oUtilities.LoadXML(Application.StartupPath);
                 isVenezuela = oRoutesFiles.Country.StartsWith("Venezuela") ? true : false;
                 //ProcessExplorer();
-              
+
                 ProcessRecords();
                 //timer1.Start();
                 InitializeTimer();
@@ -177,7 +177,7 @@ namespace Robot
             }
         }
 
-       
+
 
         /// <summary>
         /// Method to process Files
@@ -230,10 +230,11 @@ namespace Robot
 
                         if (!TempDirectory.Exists)
                             TempDirectory.Create();
-
+                        //IMPORTANTE!!!!!!
+                        //DETECTA SI HAY UN COMPRIMIDO .ZIP Y LO DESCOMPRIME ELIMINA EL COMPRIMIDO Y DEJA SOLO EL ARCHIVO EL CUAL EMPIEZA A PROCESAR
                         foreach (FileInfo oFile in SearchFile)
                         {
-                            if (oFile.Extension.ToUpper() == ".ZIP")
+                            if (oFile.Extension.ToUpper() == ".ZIP" && oFile.Length>0)
                             {
                                 string zipFilePath = oFile.FullName;
                                 string extractionPath = itemPathAir;
@@ -241,11 +242,20 @@ namespace Robot
                                 File.Delete(zipFilePath);
 
                             }
+                            else if (oFile.Extension.ToUpper() == ".ZIP" && oFile.Length == 0)
+                            {
+                                string zipFilePath = oFile.FullName;
+                                File.Delete(zipFilePath);
+                                MessageBox.Show("Archivo Dañado. Se procede a su eliminación");
+
+                            }
+                          
                         }
+
                         SearchFile = dirAIRFile.GetFiles();
                         foreach (FileInfo oFile in SearchFile)
                         {
-                           
+
 
                             if (!RegionalConfigChecked)
                             {
