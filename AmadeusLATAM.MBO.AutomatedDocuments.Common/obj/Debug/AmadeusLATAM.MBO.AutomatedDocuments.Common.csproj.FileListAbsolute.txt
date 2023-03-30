@@ -22,3 +22,8 @@ F:\Repositorio\Robot 4.1\Robot 4.1\robot-documentador\AutomatedDocuments\Amadeus
 F:\Repositorio\Robot 4.1\Robot 4.1\robot-documentador\AutomatedDocuments\AmadeusLATAM.MBO.AutomatedDocuments.Common\obj\Debug\AmadeusLATAM.MBO.AutomatedDocuments.Common.csproj.CoreCompileInputs.cache
 F:\Repositorio\Robot 4.1\Robot 4.1\robot-documentador\AutomatedDocuments\AmadeusLATAM.MBO.AutomatedDocuments.Common\obj\Debug\AmadeusLATAM.MBO.AutomatedDocuments.Common.dll
 F:\Repositorio\Robot 4.1\Robot 4.1\robot-documentador\AutomatedDocuments\AmadeusLATAM.MBO.AutomatedDocuments.Common\obj\Debug\AmadeusLATAM.MBO.AutomatedDocuments.Common.pdb
+F:\Robot Documentador\amadeuslatam.mbo.automateddocument\AmadeusLATAM.MBO.AutomatedDocuments.Common\bin\Debug\AmadeusLATAM.MBO.AutomatedDocuments.Common.dll
+F:\Robot Documentador\amadeuslatam.mbo.automateddocument\AmadeusLATAM.MBO.AutomatedDocuments.Common\bin\Debug\AmadeusLATAM.MBO.AutomatedDocuments.Common.pdb
+F:\Robot Documentador\amadeuslatam.mbo.automateddocument\AmadeusLATAM.MBO.AutomatedDocuments.Common\obj\Debug\AmadeusLATAM.MBO.AutomatedDocuments.Common.csproj.CoreCompileInputs.cache
+F:\Robot Documentador\amadeuslatam.mbo.automateddocument\AmadeusLATAM.MBO.AutomatedDocuments.Common\obj\Debug\AmadeusLATAM.MBO.AutomatedDocuments.Common.dll
+F:\Robot Documentador\amadeuslatam.mbo.automateddocument\AmadeusLATAM.MBO.AutomatedDocuments.Common\obj\Debug\AmadeusLATAM.MBO.AutomatedDocuments.Common.pdb

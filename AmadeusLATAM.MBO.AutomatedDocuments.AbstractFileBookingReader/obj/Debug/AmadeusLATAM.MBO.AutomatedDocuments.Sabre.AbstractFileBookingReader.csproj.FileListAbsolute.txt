@@ -44,3 +44,15 @@ F:\Repositorio\Robot 4.1\Robot 4.1\robot-documentador\AutomatedDocuments\Amadeus
 F:\Repositorio\Robot 4.1\Robot 4.1\robot-documentador\AutomatedDocuments\AmadeusLATAM.MBO.AutomatedDocuments.AbstractFileBookingReader\obj\Debug\AmadeusLATAM.MBO.AutomatedDocuments.Sabre.AbstractFileBookingReader.csproj.CopyComplete
 F:\Repositorio\Robot 4.1\Robot 4.1\robot-documentador\AutomatedDocuments\AmadeusLATAM.MBO.AutomatedDocuments.AbstractFileBookingReader\obj\Debug\AbstractFileBookingReader.dll
 F:\Repositorio\Robot 4.1\Robot 4.1\robot-documentador\AutomatedDocuments\AmadeusLATAM.MBO.AutomatedDocuments.AbstractFileBookingReader\obj\Debug\AbstractFileBookingReader.pdb
+F:\Robot Documentador\amadeuslatam.mbo.automateddocument\AmadeusLATAM.MBO.AutomatedDocuments.AbstractFileBookingReader\bin\Debug\AbstractFileBookingReader.dll
+F:\Robot Documentador\amadeuslatam.mbo.automateddocument\AmadeusLATAM.MBO.AutomatedDocuments.AbstractFileBookingReader\bin\Debug\AbstractFileBookingReader.pdb
+F:\Robot Documentador\amadeuslatam.mbo.automateddocument\AmadeusLATAM.MBO.AutomatedDocuments.AbstractFileBookingReader\bin\Debug\TextReader.dll
+F:\Robot Documentador\amadeuslatam.mbo.automateddocument\AmadeusLATAM.MBO.AutomatedDocuments.AbstractFileBookingReader\bin\Debug\Ciloci.Flee.dll
+F:\Robot Documentador\amadeuslatam.mbo.automateddocument\AmadeusLATAM.MBO.AutomatedDocuments.AbstractFileBookingReader\bin\Debug\TextReader.pdb
+F:\Robot Documentador\amadeuslatam.mbo.automateddocument\AmadeusLATAM.MBO.AutomatedDocuments.AbstractFileBookingReader\obj\Debug\AmadeusLATAM.MBO.AutomatedDocuments.Sabre.AbstractFileBookingReader.csproj.AssemblyReference.cache
+F:\Robot Documentador\amadeuslatam.mbo.automateddocument\AmadeusLATAM.MBO.AutomatedDocuments.AbstractFileBookingReader\obj\Debug\AbstractFileBookingReader.ErrorMessage.resources
+F:\Robot Documentador\amadeuslatam.mbo.automateddocument\AmadeusLATAM.MBO.AutomatedDocuments.AbstractFileBookingReader\obj\Debug\AmadeusLATAM.MBO.AutomatedDocuments.Sabre.AbstractFileBookingReader.csproj.GenerateResource.cache
+F:\Robot Documentador\amadeuslatam.mbo.automateddocument\AmadeusLATAM.MBO.AutomatedDocuments.AbstractFileBookingReader\obj\Debug\AmadeusLATAM.MBO.AutomatedDocuments.Sabre.AbstractFileBookingReader.csproj.CoreCompileInputs.cache
+F:\Robot Documentador\amadeuslatam.mbo.automateddocument\AmadeusLATAM.MBO.AutomatedDocuments.AbstractFileBookingReader\obj\Debug\AmadeusLATAM.MBO.AutomatedDocuments.Sabre.AbstractFileBookingReader.csproj.CopyComplete
+F:\Robot Documentador\amadeuslatam.mbo.automateddocument\AmadeusLATAM.MBO.AutomatedDocuments.AbstractFileBookingReader\obj\Debug\AbstractFileBookingReader.dll
+F:\Robot Documentador\amadeuslatam.mbo.automateddocument\AmadeusLATAM.MBO.AutomatedDocuments.AbstractFileBookingReader\obj\Debug\AbstractFileBookingReader.pdb

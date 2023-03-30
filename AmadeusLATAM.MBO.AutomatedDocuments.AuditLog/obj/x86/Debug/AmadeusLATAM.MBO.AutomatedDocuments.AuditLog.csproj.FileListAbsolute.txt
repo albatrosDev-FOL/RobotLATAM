@@ -1,0 +1,5 @@
+F:\Robot Documentador\amadeuslatam.mbo.automateddocument\AmadeusLATAM.MBO.AutomatedDocuments.AuditLog\bin\x86\Debug\AmadeusLATAM.MBO.AutomatedDocuments.AuditLog.dll
+F:\Robot Documentador\amadeuslatam.mbo.automateddocument\AmadeusLATAM.MBO.AutomatedDocuments.AuditLog\bin\x86\Debug\AmadeusLATAM.MBO.AutomatedDocuments.AuditLog.pdb
+F:\Robot Documentador\amadeuslatam.mbo.automateddocument\AmadeusLATAM.MBO.AutomatedDocuments.AuditLog\obj\x86\Debug\AmadeusLATAM.MBO.AutomatedDocuments.AuditLog.csproj.CoreCompileInputs.cache
+F:\Robot Documentador\amadeuslatam.mbo.automateddocument\AmadeusLATAM.MBO.AutomatedDocuments.AuditLog\obj\x86\Debug\AmadeusLATAM.MBO.AutomatedDocuments.AuditLog.dll
+F:\Robot Documentador\amadeuslatam.mbo.automateddocument\AmadeusLATAM.MBO.AutomatedDocuments.AuditLog\obj\x86\Debug\AmadeusLATAM.MBO.AutomatedDocuments.AuditLog.pdb

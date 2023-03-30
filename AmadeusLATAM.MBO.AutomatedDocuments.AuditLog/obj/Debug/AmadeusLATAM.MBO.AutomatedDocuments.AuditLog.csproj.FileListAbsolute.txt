@@ -20,3 +20,9 @@ F:\Repositorio\Robot 4.1\Robot 4.1\robot-documentador\AutomatedDocuments\Amadeus
 F:\Repositorio\Robot 4.1\Robot 4.1\robot-documentador\AutomatedDocuments\AmadeusLATAM.MBO.AutomatedDocuments.AuditLog\obj\Debug\AmadeusLATAM.MBO.AutomatedDocuments.AuditLog.csproj.CoreCompileInputs.cache
 F:\Repositorio\Robot 4.1\Robot 4.1\robot-documentador\AutomatedDocuments\AmadeusLATAM.MBO.AutomatedDocuments.AuditLog\obj\Debug\AmadeusLATAM.MBO.AutomatedDocuments.AuditLog.dll
 F:\Repositorio\Robot 4.1\Robot 4.1\robot-documentador\AutomatedDocuments\AmadeusLATAM.MBO.AutomatedDocuments.AuditLog\obj\Debug\AmadeusLATAM.MBO.AutomatedDocuments.AuditLog.pdb
+F:\Robot Documentador\amadeuslatam.mbo.automateddocument\AmadeusLATAM.MBO.AutomatedDocuments.AuditLog\bin\Debug\AmadeusLATAM.MBO.AutomatedDocuments.AuditLog.dll
+F:\Robot Documentador\amadeuslatam.mbo.automateddocument\AmadeusLATAM.MBO.AutomatedDocuments.AuditLog\bin\Debug\AmadeusLATAM.MBO.AutomatedDocuments.AuditLog.pdb
+F:\Robot Documentador\amadeuslatam.mbo.automateddocument\AmadeusLATAM.MBO.AutomatedDocuments.AuditLog\obj\Debug\AmadeusLATAM.MBO.AutomatedDocuments.AuditLog.csproj.CoreCompileInputs.cache
+F:\Robot Documentador\amadeuslatam.mbo.automateddocument\AmadeusLATAM.MBO.AutomatedDocuments.AuditLog\obj\Debug\AmadeusLATAM.MBO.AutomatedDocuments.AuditLog.dll
+F:\Robot Documentador\amadeuslatam.mbo.automateddocument\AmadeusLATAM.MBO.AutomatedDocuments.AuditLog\obj\Debug\AmadeusLATAM.MBO.AutomatedDocuments.AuditLog.pdb
+F:\Robot Documentador\amadeuslatam.mbo.automateddocument\AmadeusLATAM.MBO.AutomatedDocuments.AuditLog\obj\Debug\AmadeusLATAM.MBO.AutomatedDocuments.AuditLog.csproj.AssemblyReference.cache

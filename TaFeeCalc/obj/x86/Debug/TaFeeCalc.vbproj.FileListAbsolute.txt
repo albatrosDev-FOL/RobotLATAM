@@ -1,0 +1,14 @@
+F:\Robot Documentador\amadeuslatam.mbo.automateddocument\TaFeeCalc\bin\x86\Debug\TaFeeCalc.dll
+F:\Robot Documentador\amadeuslatam.mbo.automateddocument\TaFeeCalc\bin\x86\Debug\TaFeeCalc.pdb
+F:\Robot Documentador\amadeuslatam.mbo.automateddocument\TaFeeCalc\bin\x86\Debug\AmadeusLATAM.MBO.AutomatedDocuments.DAL.dll
+F:\Robot Documentador\amadeuslatam.mbo.automateddocument\TaFeeCalc\bin\x86\Debug\AmadeusLATAM.MBO.AutomatedDocuments.Entities.dll
+F:\Robot Documentador\amadeuslatam.mbo.automateddocument\TaFeeCalc\bin\x86\Debug\WebServiceSupplierEB.dll
+F:\Robot Documentador\amadeuslatam.mbo.automateddocument\TaFeeCalc\bin\x86\Debug\AmadeusLATAM.MBO.AutomatedDocuments.DAL.pdb
+F:\Robot Documentador\amadeuslatam.mbo.automateddocument\TaFeeCalc\bin\x86\Debug\AmadeusLATAM.MBO.AutomatedDocuments.Entities.pdb
+F:\Robot Documentador\amadeuslatam.mbo.automateddocument\TaFeeCalc\obj\x86\Debug\TaFeeCalc.vbproj.AssemblyReference.cache
+F:\Robot Documentador\amadeuslatam.mbo.automateddocument\TaFeeCalc\obj\x86\Debug\TaFeeCalc.Resources.resources
+F:\Robot Documentador\amadeuslatam.mbo.automateddocument\TaFeeCalc\obj\x86\Debug\TaFeeCalc.vbproj.GenerateResource.cache
+F:\Robot Documentador\amadeuslatam.mbo.automateddocument\TaFeeCalc\obj\x86\Debug\TaFeeCalc.vbproj.CoreCompileInputs.cache
+F:\Robot Documentador\amadeuslatam.mbo.automateddocument\TaFeeCalc\obj\x86\Debug\TaFeeCalc.vbproj.CopyComplete
+F:\Robot Documentador\amadeuslatam.mbo.automateddocument\TaFeeCalc\obj\x86\Debug\TaFeeCalc.dll
+F:\Robot Documentador\amadeuslatam.mbo.automateddocument\TaFeeCalc\obj\x86\Debug\TaFeeCalc.pdb

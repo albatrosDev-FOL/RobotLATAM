@@ -1,0 +1,15 @@
+F:\Robot Documentador\amadeuslatam.mbo.automateddocument\AmadeusLATAM.MBO.AutomatedDocuments.DAL\bin\x86\Debug\AmadeusLATAM.MBO.AutomatedDocuments.DAL.dll
+F:\Robot Documentador\amadeuslatam.mbo.automateddocument\AmadeusLATAM.MBO.AutomatedDocuments.DAL\bin\x86\Debug\AmadeusLATAM.MBO.AutomatedDocuments.DAL.pdb
+F:\Robot Documentador\amadeuslatam.mbo.automateddocument\AmadeusLATAM.MBO.AutomatedDocuments.DAL\bin\x86\Debug\AmadeusLATAM.MBO.AutomatedDocuments.Entities.dll
+F:\Robot Documentador\amadeuslatam.mbo.automateddocument\AmadeusLATAM.MBO.AutomatedDocuments.DAL\bin\x86\Debug\IntegraUtil.dll
+F:\Robot Documentador\amadeuslatam.mbo.automateddocument\AmadeusLATAM.MBO.AutomatedDocuments.DAL\bin\x86\Debug\WebServiceSupplierEB.dll
+F:\Robot Documentador\amadeuslatam.mbo.automateddocument\AmadeusLATAM.MBO.AutomatedDocuments.DAL\bin\x86\Debug\DB_Component_V2.dll
+F:\Robot Documentador\amadeuslatam.mbo.automateddocument\AmadeusLATAM.MBO.AutomatedDocuments.DAL\bin\x86\Debug\Integra_Base.dll
+F:\Robot Documentador\amadeuslatam.mbo.automateddocument\AmadeusLATAM.MBO.AutomatedDocuments.DAL\bin\x86\Debug\QRCoder.dll
+F:\Robot Documentador\amadeuslatam.mbo.automateddocument\AmadeusLATAM.MBO.AutomatedDocuments.DAL\bin\x86\Debug\UnityEngine.dll
+F:\Robot Documentador\amadeuslatam.mbo.automateddocument\AmadeusLATAM.MBO.AutomatedDocuments.DAL\bin\x86\Debug\AmadeusLATAM.MBO.AutomatedDocuments.Entities.pdb
+F:\Robot Documentador\amadeuslatam.mbo.automateddocument\AmadeusLATAM.MBO.AutomatedDocuments.DAL\obj\x86\Debug\AmadeusLATAM.MBO.AutomatedDocuments.DAL.csproj.AssemblyReference.cache
+F:\Robot Documentador\amadeuslatam.mbo.automateddocument\AmadeusLATAM.MBO.AutomatedDocuments.DAL\obj\x86\Debug\AmadeusLATAM.MBO.AutomatedDocuments.DAL.csproj.CoreCompileInputs.cache
+F:\Robot Documentador\amadeuslatam.mbo.automateddocument\AmadeusLATAM.MBO.AutomatedDocuments.DAL\obj\x86\Debug\AmadeusLATAM.MBO.AutomatedDocuments.DAL.csproj.CopyComplete
+F:\Robot Documentador\amadeuslatam.mbo.automateddocument\AmadeusLATAM.MBO.AutomatedDocuments.DAL\obj\x86\Debug\AmadeusLATAM.MBO.AutomatedDocuments.DAL.dll
+F:\Robot Documentador\amadeuslatam.mbo.automateddocument\AmadeusLATAM.MBO.AutomatedDocuments.DAL\obj\x86\Debug\AmadeusLATAM.MBO.AutomatedDocuments.DAL.pdb

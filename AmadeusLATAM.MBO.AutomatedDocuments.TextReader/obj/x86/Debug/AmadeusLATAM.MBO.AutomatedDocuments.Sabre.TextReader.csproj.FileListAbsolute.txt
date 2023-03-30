@@ -1,0 +1,8 @@
+F:\Robot Documentador\amadeuslatam.mbo.automateddocument\AmadeusLATAM.MBO.AutomatedDocuments.TextReader\bin\x86\Debug\TextReader.dll
+F:\Robot Documentador\amadeuslatam.mbo.automateddocument\AmadeusLATAM.MBO.AutomatedDocuments.TextReader\bin\x86\Debug\TextReader.pdb
+F:\Robot Documentador\amadeuslatam.mbo.automateddocument\AmadeusLATAM.MBO.AutomatedDocuments.TextReader\bin\x86\Debug\Ciloci.Flee.dll
+F:\Robot Documentador\amadeuslatam.mbo.automateddocument\AmadeusLATAM.MBO.AutomatedDocuments.TextReader\obj\x86\Debug\AmadeusLATAM.MBO.AutomatedDocuments.Sabre.TextReader.csproj.AssemblyReference.cache
+F:\Robot Documentador\amadeuslatam.mbo.automateddocument\AmadeusLATAM.MBO.AutomatedDocuments.TextReader\obj\x86\Debug\AmadeusLATAM.MBO.AutomatedDocuments.Sabre.TextReader.csproj.CoreCompileInputs.cache
+F:\Robot Documentador\amadeuslatam.mbo.automateddocument\AmadeusLATAM.MBO.AutomatedDocuments.TextReader\obj\x86\Debug\AmadeusLATAM.MBO.AutomatedDocuments.Sabre.TextReader.csproj.CopyComplete
+F:\Robot Documentador\amadeuslatam.mbo.automateddocument\AmadeusLATAM.MBO.AutomatedDocuments.TextReader\obj\x86\Debug\TextReader.dll
+F:\Robot Documentador\amadeuslatam.mbo.automateddocument\AmadeusLATAM.MBO.AutomatedDocuments.TextReader\obj\x86\Debug\TextReader.pdb
