@@ -16,7 +16,7 @@ using AmadeusLATAM.MBO.AutomatedDocuments.Utilities;
 using System.Configuration;
 using AmadeusLATAM.MBO.AutomatedDocuments.DAL.Managements;
 using System.Security.Permissions;
-using ExplorerReader_Finances;
+//using ExplorerReader_Finances;
 using System.IO.Compression;
 
 namespace Robot
@@ -819,15 +819,15 @@ namespace Robot
             }
         }
 
-        private void ProcessExplorer()
-        {
-            ExplorerReader explorerReader = new ExplorerReader();
-            ExplorerReaderXMLDetail explorerReaderXMLDetail = new ExplorerReaderXMLDetail();
-            explorerReader.ObtenerDetalleReservas();
-            explorerReaderXMLDetail.SaveFile();
+        //private void ProcessExplorer()
+        //{
+        //    ExplorerReader explorerReader = new ExplorerReader();
+        //    ExplorerReaderXMLDetail explorerReaderXMLDetail = new ExplorerReaderXMLDetail();
+        //    explorerReader.ObtenerDetalleReservas();
+        //    explorerReaderXMLDetail.SaveFile();
 
 
-        }
+        //}
         //private void cerrar()
         //{
         //    AmadeusLATAM.MBO.AutomatedDocuments.Email.SendEmail objSendMail = new SendEmail();
