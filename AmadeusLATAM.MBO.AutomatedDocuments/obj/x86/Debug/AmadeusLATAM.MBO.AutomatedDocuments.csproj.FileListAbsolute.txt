@@ -1,9 +1,0 @@
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\AmadeusLATAM.MBO.AutomatedDocuments\bin\Debug\AmadeusLATAM.MBO.AutomatedDocuments.exe.config
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\AmadeusLATAM.MBO.AutomatedDocuments\bin\Debug\AmadeusLATAM.MBO.AutomatedDocuments.exe
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\AmadeusLATAM.MBO.AutomatedDocuments\bin\Debug\AmadeusLATAM.MBO.AutomatedDocuments.pdb
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\AmadeusLATAM.MBO.AutomatedDocuments\obj\x86\Debug\AmadeusLATAM.MBO.AutomatedDocuments.csproj.AssemblyReference.cache
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\AmadeusLATAM.MBO.AutomatedDocuments\obj\x86\Debug\AmadeusLATAM.MBO.AutomatedDocuments.Properties.Resources.resources
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\AmadeusLATAM.MBO.AutomatedDocuments\obj\x86\Debug\AmadeusLATAM.MBO.AutomatedDocuments.csproj.GenerateResource.cache
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\AmadeusLATAM.MBO.AutomatedDocuments\obj\x86\Debug\AmadeusLATAM.MBO.AutomatedDocuments.csproj.CoreCompileInputs.cache
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\AmadeusLATAM.MBO.AutomatedDocuments\obj\x86\Debug\AmadeusLATAM.MBO.AutomatedDocuments.exe
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\AmadeusLATAM.MBO.AutomatedDocuments\obj\x86\Debug\AmadeusLATAM.MBO.AutomatedDocuments.pdb

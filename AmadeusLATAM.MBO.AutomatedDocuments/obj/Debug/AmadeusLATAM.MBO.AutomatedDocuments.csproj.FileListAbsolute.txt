@@ -34,12 +34,3 @@ F:\Repositorio\Robot 4.1\Robot 4.1\robot-documentador\AutomatedDocuments\Amadeus
 F:\Repositorio\Robot 4.1\Robot 4.1\robot-documentador\AutomatedDocuments\AmadeusLATAM.MBO.AutomatedDocuments\obj\Debug\AmadeusLATAM.MBO.AutomatedDocuments.csproj.CoreCompileInputs.cache
 F:\Repositorio\Robot 4.1\Robot 4.1\robot-documentador\AutomatedDocuments\AmadeusLATAM.MBO.AutomatedDocuments\obj\Debug\AmadeusLATAM.MBO.AutomatedDocuments.exe
 F:\Repositorio\Robot 4.1\Robot 4.1\robot-documentador\AutomatedDocuments\AmadeusLATAM.MBO.AutomatedDocuments\obj\Debug\AmadeusLATAM.MBO.AutomatedDocuments.pdb
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\AmadeusLATAM.MBO.AutomatedDocuments\bin\Debug\AmadeusLATAM.MBO.AutomatedDocuments.exe.config
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\AmadeusLATAM.MBO.AutomatedDocuments\bin\Debug\AmadeusLATAM.MBO.AutomatedDocuments.exe
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\AmadeusLATAM.MBO.AutomatedDocuments\bin\Debug\AmadeusLATAM.MBO.AutomatedDocuments.pdb
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\AmadeusLATAM.MBO.AutomatedDocuments\obj\Debug\AmadeusLATAM.MBO.AutomatedDocuments.Properties.Resources.resources
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\AmadeusLATAM.MBO.AutomatedDocuments\obj\Debug\AmadeusLATAM.MBO.AutomatedDocuments.csproj.GenerateResource.cache
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\AmadeusLATAM.MBO.AutomatedDocuments\obj\Debug\AmadeusLATAM.MBO.AutomatedDocuments.csproj.CoreCompileInputs.cache
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\AmadeusLATAM.MBO.AutomatedDocuments\obj\Debug\AmadeusLATAM.MBO.AutomatedDocuments.exe
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\AmadeusLATAM.MBO.AutomatedDocuments\obj\Debug\AmadeusLATAM.MBO.AutomatedDocuments.pdb
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\AmadeusLATAM.MBO.AutomatedDocuments\obj\Debug\AmadeusLATAM.MBO.AutomatedDocuments.csproj.AssemblyReference.cache

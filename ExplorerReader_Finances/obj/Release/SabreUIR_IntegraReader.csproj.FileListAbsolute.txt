@@ -1,2 +1,0 @@
-C:\D\Repositorio2019\Robot 4.1 + Viajar\robot-documentador\AutomatedDocuments\SabreUIR_IntegraReader\obj\Release\SabreUIR_IntegraReader.csprojResolveAssemblyReference.cache
-C:\D\Repositorio2019\Robot 4.1 + Viajar\robot-documentador\AutomatedDocuments\SabreUIR_IntegraReader\obj\Release\SabreUIR_IntegraReader.csproj.CoreCompileInputs.cache

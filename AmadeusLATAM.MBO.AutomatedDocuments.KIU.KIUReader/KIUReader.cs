@@ -376,8 +376,7 @@ namespace AmadeusLATAM.MBO.AutomatedDocuments.KIU.KIUReader
             oSaveFile.EmpSalesmanId = "0";
             oSaveFile.DocStatus = 1;
             oSaveFile.DestinationId = 0;
-            //oSaveFile.IATACode = (input as XElement).Attribute("KIU_IssueCode") == null ? oRoutesFiles.BranchId : Convert.ToInt32((input as XElement).Attribute("KIU_IssueCode").Value);
-            oSaveFile.IATACode = (input as XElement).Attribute("KIU_IssueCode") == null ? oRoutesFiles.BranchId : ObtenerIATACode((input as XElement).Attribute("KIU_IssueCode").Value);
+            oSaveFile.IATACode = (input as XElement).Attribute("KIU_IssueCode") == null ? oRoutesFiles.BranchId : Convert.ToInt32((input as XElement).Attribute("KIU_IssueCode").Value);
 
             //Insert File Data
             if (!fileSaved)
@@ -387,24 +386,6 @@ namespace AmadeusLATAM.MBO.AutomatedDocuments.KIU.KIUReader
             }
         }
 
-        private int ObtenerIATACode(string kiuIssueCode)
-        {
-            string numeros = "";
-            for (int i = 0; i < kiuIssueCode.Length; i++)
-            {
-                if (IsNumeric(kiuIssueCode[i].ToString()))
-                {
-                    numeros += kiuIssueCode[i].ToString();
-                }
-            }
-
-            return Convert.ToInt32(numeros);
-        }
-
-        public bool IsNumeric(string value)
-        {
-            return value.All(char.IsNumber);
-        }
         private void ValidateAditionalCollect(XNode itemNode)
         {
             isChecked = true;

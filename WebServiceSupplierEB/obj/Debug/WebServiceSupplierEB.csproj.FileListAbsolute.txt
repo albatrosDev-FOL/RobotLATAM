@@ -41,18 +41,3 @@ F:\Repositorio\Robot 4.1\Robot 4.1\robot-documentador\AutomatedDocuments\WebServ
 F:\Repositorio\Robot 4.1\Robot 4.1\robot-documentador\AutomatedDocuments\WebServiceSupplierEB\obj\Debug\WebServiceSupplierEB.csproj.CopyComplete
 F:\Repositorio\Robot 4.1\Robot 4.1\robot-documentador\AutomatedDocuments\WebServiceSupplierEB\obj\Debug\WebServiceSupplierEB.dll
 F:\Repositorio\Robot 4.1\Robot 4.1\robot-documentador\AutomatedDocuments\WebServiceSupplierEB\obj\Debug\WebServiceSupplierEB.pdb
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\WebServiceSupplierEB\bin\Debug\WebServiceSupplierEB.dll.config
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\WebServiceSupplierEB\bin\Debug\WebServiceSupplierEB.dll
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\WebServiceSupplierEB\bin\Debug\WebServiceSupplierEB.pdb
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\WebServiceSupplierEB\bin\Debug\LogAuditoria.dll
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\WebServiceSupplierEB\bin\Debug\DB_Component_V2.dll
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\WebServiceSupplierEB\bin\Debug\IntegraMenuUserC.dll
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\WebServiceSupplierEB\bin\Debug\Integra_Base.dll
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\WebServiceSupplierEB\bin\Debug\IntegraGlobalVars.dll
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\WebServiceSupplierEB\bin\Debug\QRCoder.dll
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\WebServiceSupplierEB\bin\Debug\UnityEngine.dll
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\WebServiceSupplierEB\obj\Debug\WebServiceSupplierEB.csproj.AssemblyReference.cache
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\WebServiceSupplierEB\obj\Debug\WebServiceSupplierEB.csproj.CoreCompileInputs.cache
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\WebServiceSupplierEB\obj\Debug\WebServiceSupplierEB.csproj.CopyComplete
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\WebServiceSupplierEB\obj\Debug\WebServiceSupplierEB.dll
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\WebServiceSupplierEB\obj\Debug\WebServiceSupplierEB.pdb

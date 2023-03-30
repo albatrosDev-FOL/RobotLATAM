@@ -50,21 +50,3 @@ F:\Repositorio\Robot 4.1\Robot 4.1\robot-documentador\AutomatedDocuments\Integra
 F:\Repositorio\Robot 4.1\Robot 4.1\robot-documentador\AutomatedDocuments\IntegraElectronicBilling\obj\Debug\IntegraElectronicBilling.csproj.CopyComplete
 F:\Repositorio\Robot 4.1\Robot 4.1\robot-documentador\AutomatedDocuments\IntegraElectronicBilling\obj\Debug\IntegraElectronicBilling.dll
 F:\Repositorio\Robot 4.1\Robot 4.1\robot-documentador\AutomatedDocuments\IntegraElectronicBilling\obj\Debug\IntegraElectronicBilling.pdb
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\IntegraElectronicBilling\bin\Debug\IntegraElectronicBilling.dll
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\IntegraElectronicBilling\bin\Debug\IntegraElectronicBilling.pdb
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\IntegraElectronicBilling\bin\Debug\DB_Component_V2.dll
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\IntegraElectronicBilling\bin\Debug\IntegraServices.dll
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\IntegraElectronicBilling\bin\Debug\IntegraTypes.dll
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\IntegraElectronicBilling\bin\Debug\IntegraUtil.dll
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\IntegraElectronicBilling\bin\Debug\LogAuditoria.dll
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\IntegraElectronicBilling\bin\Debug\Newtonsoft.Json.dll
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\IntegraElectronicBilling\bin\Debug\WebServiceSupplierEB.dll
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\IntegraElectronicBilling\bin\Debug\Integra_Base.dll
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\IntegraElectronicBilling\bin\Debug\QRCoder.dll
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\IntegraElectronicBilling\bin\Debug\UnityEngine.dll
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\IntegraElectronicBilling\bin\Debug\Newtonsoft.Json.xml
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\IntegraElectronicBilling\obj\Debug\IntegraElectronicBilling.csproj.AssemblyReference.cache
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\IntegraElectronicBilling\obj\Debug\IntegraElectronicBilling.csproj.CoreCompileInputs.cache
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\IntegraElectronicBilling\obj\Debug\IntegraElectronicBilling.csproj.CopyComplete
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\IntegraElectronicBilling\obj\Debug\IntegraElectronicBilling.dll
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\IntegraElectronicBilling\obj\Debug\IntegraElectronicBilling.pdb

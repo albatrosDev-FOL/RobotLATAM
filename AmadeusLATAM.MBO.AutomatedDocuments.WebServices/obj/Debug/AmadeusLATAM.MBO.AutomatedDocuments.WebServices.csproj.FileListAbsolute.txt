@@ -47,20 +47,3 @@ F:\Repositorio\Robot 4.1\Robot 4.1\robot-documentador\AutomatedDocuments\Amadeus
 F:\Repositorio\Robot 4.1\Robot 4.1\robot-documentador\AutomatedDocuments\AmadeusLATAM.MBO.AutomatedDocuments.WebServices\obj\Debug\AmadeusLATAM.MBO.AutomatedDocuments.WebServices.csproj.CopyComplete
 F:\Repositorio\Robot 4.1\Robot 4.1\robot-documentador\AutomatedDocuments\AmadeusLATAM.MBO.AutomatedDocuments.WebServices\obj\Debug\AmadeusLATAM.MBO.AutomatedDocuments.WebServices.dll
 F:\Repositorio\Robot 4.1\Robot 4.1\robot-documentador\AutomatedDocuments\AmadeusLATAM.MBO.AutomatedDocuments.WebServices\obj\Debug\AmadeusLATAM.MBO.AutomatedDocuments.WebServices.pdb
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\AmadeusLATAM.MBO.AutomatedDocuments.WebServices\bin\AmadeusLATAM.MBO.AutomatedDocuments.WebServices.dll.config
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\AmadeusLATAM.MBO.AutomatedDocuments.WebServices\bin\AmadeusLATAM.MBO.AutomatedDocuments.WebServices.dll
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\AmadeusLATAM.MBO.AutomatedDocuments.WebServices\bin\AmadeusLATAM.MBO.AutomatedDocuments.WebServices.pdb
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\AmadeusLATAM.MBO.AutomatedDocuments.WebServices\bin\AmadeusLATAM.MBO.AutomatedDocuments.BussinesLayer.dll
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\AmadeusLATAM.MBO.AutomatedDocuments.WebServices\bin\AmadeusLATAM.MBO.AutomatedDocuments.DAL.dll
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\AmadeusLATAM.MBO.AutomatedDocuments.WebServices\bin\AmadeusLATAM.MBO.AutomatedDocuments.Entities.dll
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\AmadeusLATAM.MBO.AutomatedDocuments.WebServices\bin\AmadeusLATAM.MBO.AutomatedDocuments.Common.dll
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\AmadeusLATAM.MBO.AutomatedDocuments.WebServices\bin\WebServiceSupplierEB.dll
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\AmadeusLATAM.MBO.AutomatedDocuments.WebServices\bin\AmadeusLATAM.MBO.AutomatedDocuments.BussinesLayer.pdb
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\AmadeusLATAM.MBO.AutomatedDocuments.WebServices\bin\AmadeusLATAM.MBO.AutomatedDocuments.DAL.pdb
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\AmadeusLATAM.MBO.AutomatedDocuments.WebServices\bin\AmadeusLATAM.MBO.AutomatedDocuments.Entities.pdb
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\AmadeusLATAM.MBO.AutomatedDocuments.WebServices\bin\AmadeusLATAM.MBO.AutomatedDocuments.Common.pdb
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\AmadeusLATAM.MBO.AutomatedDocuments.WebServices\obj\Debug\AmadeusLATAM.MBO.AutomatedDocuments.WebServices.csproj.AssemblyReference.cache
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\AmadeusLATAM.MBO.AutomatedDocuments.WebServices\obj\Debug\AmadeusLATAM.MBO.AutomatedDocuments.WebServices.csproj.CoreCompileInputs.cache
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\AmadeusLATAM.MBO.AutomatedDocuments.WebServices\obj\Debug\AmadeusLATAM.MBO.AutomatedDocuments.WebServices.csproj.CopyComplete
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\AmadeusLATAM.MBO.AutomatedDocuments.WebServices\obj\Debug\AmadeusLATAM.MBO.AutomatedDocuments.WebServices.dll
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\AmadeusLATAM.MBO.AutomatedDocuments.WebServices\obj\Debug\AmadeusLATAM.MBO.AutomatedDocuments.WebServices.pdb

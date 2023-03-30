@@ -1,6 +1,0 @@
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\AmadeusLATAM.MBO.AutomatedDocuments.Common\bin\x86\Debug\AmadeusLATAM.MBO.AutomatedDocuments.Common.dll
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\AmadeusLATAM.MBO.AutomatedDocuments.Common\bin\x86\Debug\AmadeusLATAM.MBO.AutomatedDocuments.Common.pdb
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\AmadeusLATAM.MBO.AutomatedDocuments.Common\obj\x86\Debug\AmadeusLATAM.MBO.AutomatedDocuments.Common.csproj.AssemblyReference.cache
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\AmadeusLATAM.MBO.AutomatedDocuments.Common\obj\x86\Debug\AmadeusLATAM.MBO.AutomatedDocuments.Common.csproj.CoreCompileInputs.cache
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\AmadeusLATAM.MBO.AutomatedDocuments.Common\obj\x86\Debug\AmadeusLATAM.MBO.AutomatedDocuments.Common.dll
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\AmadeusLATAM.MBO.AutomatedDocuments.Common\obj\x86\Debug\AmadeusLATAM.MBO.AutomatedDocuments.Common.pdb
