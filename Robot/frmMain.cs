@@ -553,42 +553,6 @@ namespace Robot
                                     //InitializeTimer();
                                 }
 
-                                //if (oUtilities.GDSId == 5)
-                                //{
-                                //    if (ReadUIR.OKProcess)
-                                //    {
-                                //        string mensaje = null;
-                                //        if (oUtilities.KIUSave(oSave))
-                                //        {
-                                //            if (!oUtilities.IsIMR)
-                                //            {
-                                //                oUtilities.SaveValidationLog(OriginalFile, oUtilities.PNR, GDSId, sXML, oUtilities.DocState, oUtilities.IsIMR, oUtilities.Obsrv, oUtilities.FileID, oUtilities.GDSSign);
-
-                                //            }
-                                //        }
-                                //        else
-                                //        {
-                                //            if (!oUtilities.IsIMR)
-                                //                oUtilities.SaveValidationLog(OriginalFile, oUtilities.PNR, GDSId, sXML, oUtilities.DocState, oUtilities.IsIMR, oUtilities.Obsrv, oUtilities.FileID, oUtilities.GDSSign);
-
-                                //            FileProcess = FileFail;
-                                //        }
-
-                                //        if (!string.IsNullOrEmpty(mensaje))
-                                //        {
-                                //            ShowBallon(mensaje);
-                                //        }
-
-                                //    }
-                                //    else
-                                //    {
-                                //        if (!oUtilities.IsIMR)
-                                //            oUtilities.SaveValidationLog(OriginalFile, oUtilities.PNR, GDSId, sXML, oUtilities.DocState, oUtilities.IsIMR, string.Empty, oUtilities.FileID, oUtilities.GDSSign);
-
-                                //        FileProcess = FileFail;
-                                //    }
-                                //}
-
                                 try
                                 {
                                     if (File.Exists(FileToCharge))

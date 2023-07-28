@@ -1213,7 +1213,7 @@ namespace AmadeusLATAM.MBO.AutomatedDocuments.Utilities
                     }
 
 
-                    if (_eRecord.AirOptionNumber != "IM" && _eRecord.AirOptionNumber != "7A" && _eRecord.TypeAIR != "IM" && _eRecord.TypeAIR != "SA")
+                    if (_eRecord.AirOptionNumber != "IM" && _eRecord.AirOptionNumber != "7A" && _eRecord.AirOptionNumber != "NT" && _eRecord.TypeAIR != "IM" && _eRecord.TypeAIR != "SA")
                     {
                         throw new Exception("Error: Archivo no soportado");
                     }
