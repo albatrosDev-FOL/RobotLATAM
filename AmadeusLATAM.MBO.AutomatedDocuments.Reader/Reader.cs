@@ -12,6 +12,8 @@ using System.Collections;
 using System.Globalization;
 using AmadeusLATAM.MBO.AutomatedDocuments.DAL.Managements;
 using AmadeusLATAM.MBO.AutomatedDocuments.DAL;
+using AmadeusLATAM.CDS.TurismoMASO_Reader.TRMServicio;
+using mshtml;
 
 namespace AmadeusLATAM.MBO.AutomatedDocuments.Reader
 {
@@ -33,7 +35,7 @@ namespace AmadeusLATAM.MBO.AutomatedDocuments.Reader
         List<Miscelaneo> lstMics = new List<Miscelaneo>();
         bool isVoid = false;
         string CurrencyTypeCode = string.Empty;
-
+        
         public Reader()
         {
             try
@@ -542,23 +544,6 @@ namespace AmadeusLATAM.MBO.AutomatedDocuments.Reader
             //string pFare = @"(?<fare>\nK-(?<issue>[A-Z]{1})(?<currTyp>[A-Z]{3})(?<base>(\d+(\.\d{1,2})?\s*));(?<eqv>(?<curCode>[A-Z]{3})(?<eqvamt>\d+(\.\d{1,2})?\s*)?)?(\w{6}\s*)?;{1,10};(?<currcde>([A-Z]{3})?)(?<totmt>\d+(\.\d{1,2})?\s*?);(?<sellbuy1>\d+[.,]?\d+\s*?)?;(?<sellbuy2>\d+[.,]?\d+\s*?)?;?)";
             //string pFare = @"(?<fare>\nK-(?<issue>[A-Z]{1})(?<currTyp>[A-Z]{3})(?<base>(\d+(\.\d{1,2})?\s*));(?<eqv>(?<curCode>[A-Z]{3})((?<eqvamt>\d+(\.\d{1,2})?)?(\s+))?|(\w{1,6}\s+)?);{1,10};(?<currcde>([A-Z]{3})?)(?<totmt>\d+(\.\d{1,2})?\s*?);(?<sellbuy1>\d+[.,]?\d+\s*?)?;(?<sellbuy2>\d+[.,]?\d+\s*?)?;?)";
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
             switch (eRecord.PricingCode)
             {
                 case "G":
@@ -649,77 +634,8 @@ namespace AmadeusLATAM.MBO.AutomatedDocuments.Reader
                             eFare.Tax3 = item.Groups["taxc"].Value;
                             eFare.Value3 += decimal.Parse(item.Groups["taxa"].Value, CultureInfo.InvariantCulture);
                         }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
                         else
                         {
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
                             eFare.Tax1 = "YN";
                             eFare.Tax3 = "YQ";
                             taxesSum = taxesSum + decimal.Parse(item.Groups["taxa"].Value, CultureInfo.InvariantCulture);
@@ -775,7 +691,6 @@ namespace AmadeusLATAM.MBO.AutomatedDocuments.Reader
             return lstFare;
         }
 
-
         private List<Fare> GetFaresAndTaxesK(string input)
         {
             List<Fare> lstFare = new List<Fare>();
@@ -783,18 +698,99 @@ namespace AmadeusLATAM.MBO.AutomatedDocuments.Reader
             string pFare = Regx.PFare;
             Regex reg = new Regex(pFare, RegexOptions.Multiline);
             Match match = reg.Match(input);
+            decimal trmDay = 0;
+            decimal trm = 0;
+            string tktType = "";
+
+            FileCheck fileCheck = new FileCheck();
+            fileCheck.AgencyBranchId = 1;
+            fileCheck.CreationDate = DateTime.Now;
+
+            tktType = GetTicketType(input);
+
 
             if (match.Success)
             {
-                eFare.BaseFare = decimal.Parse(match.Groups["base"].Value.Trim(), CultureInfo.InvariantCulture);
-                eFare.BuyingRate1 = !String.IsNullOrEmpty(match.Groups["sellbuy1"].Value.Trim()) ? decimal.Parse(match.Groups["sellbuy1"].Value.Trim(), CultureInfo.InvariantCulture) : 0;
-                eFare.BuyingRate2 = !String.IsNullOrEmpty(match.Groups["sellbuy2"].Value.Trim()) ? decimal.Parse(match.Groups["sellbuy2"].Value.Trim(), CultureInfo.InvariantCulture) : 0;
-                eFare.CurrencyCodeEquiv = match.Groups["curCode"].Value;
-                eFare.CurrencyCodeTotal = match.Groups["currcde"].Value;
-                eFare.CurrencyTypeCode = CurrencyTypeCode = match.Groups["currTyp"].Value;
-                eFare.EquivalenteFare = !string.IsNullOrEmpty(match.Groups["eqvamt"].Value.Trim()) ? decimal.Parse(match.Groups["eqvamt"].Value.Trim(), CultureInfo.InvariantCulture) : 0;
-                eFare.Total = decimal.Parse(match.Groups["totmt"].Value.Trim(), CultureInfo.InvariantCulture);
-                eFare.FareCalculation = FareCalculation(input);
+                if (eRecord.AirOptionNumber == "NT")
+                {
+                    if (tktType ==  "I")
+                    {
+                        try
+                        {
+                            using (CDS.TurismoMASO_Reader.TRMServicio.TCRMServicesWebService trmsf = new CDS.TurismoMASO_Reader.TRMServicio.TCRMServicesWebService())
+                            {
+
+                                var respuesta = trmsf.queryTCRM(null);
+                                var x = respuesta;
+                                trmDay = Convert.ToDecimal(x.value);
+                            }
+                        }
+                        catch (Exception)
+                        {
+                            trm = rm.GetTRM(fileCheck, true);
+                        }
+
+                        trm = rm.GetTRM(fileCheck, true);
+
+                        if (trm > 0)
+                        {
+                            var baseF = decimal.Parse(match.Groups["base"].Value.Trim(), CultureInfo.InvariantCulture);
+                            eFare.BaseFare = baseF / trm;
+                            eFare.BuyingRate1 = trm;
+                            eFare.BuyingRate2 = 0;
+                            eFare.CurrencyCodeEquiv = "COP";
+                            eFare.CurrencyCodeTotal = match.Groups["currcde"].Value;
+                            eFare.CurrencyTypeCode = "USD";
+                            eFare.EquivalenteFare = decimal.Parse(match.Groups["base"].Value.Trim(), CultureInfo.InvariantCulture);
+                            eFare.Total = decimal.Parse(match.Groups["totmt"].Value.Trim(), CultureInfo.InvariantCulture);
+                            eFare.FareCalculation = FareCalculation(input);
+                        }
+                        else
+                        {
+                            if (trmDay > 0)
+                            {
+                                trm = trmDay;
+                                var baseF = decimal.Parse(match.Groups["base"].Value.Trim(), CultureInfo.InvariantCulture);
+                                eFare.BaseFare = baseF / trm;
+                                eFare.BuyingRate1 = trm;
+                                eFare.BuyingRate2 = 0;
+                                eFare.CurrencyCodeEquiv = match.Groups["curCode"].Value;
+                                eFare.CurrencyCodeTotal = match.Groups["currcde"].Value;
+                                eFare.CurrencyTypeCode = "USD";
+                                eFare.EquivalenteFare = decimal.Parse(match.Groups["base"].Value.Trim(), CultureInfo.InvariantCulture);
+                                eFare.Total = decimal.Parse(match.Groups["totmt"].Value.Trim(), CultureInfo.InvariantCulture);
+                                eFare.FareCalculation = FareCalculation(input);
+                            }
+                        }
+
+                    }
+                    else
+                    {
+                        eFare.BaseFare = decimal.Parse(match.Groups["base"].Value.Trim(), CultureInfo.InvariantCulture);
+                        eFare.BuyingRate1 = !String.IsNullOrEmpty(match.Groups["sellbuy1"].Value.Trim()) ? decimal.Parse(match.Groups["sellbuy1"].Value.Trim(), CultureInfo.InvariantCulture) : 0;
+                        eFare.BuyingRate2 = !String.IsNullOrEmpty(match.Groups["sellbuy2"].Value.Trim()) ? decimal.Parse(match.Groups["sellbuy2"].Value.Trim(), CultureInfo.InvariantCulture) : 0;
+                        eFare.CurrencyCodeEquiv = match.Groups["curCode"].Value;
+                        eFare.CurrencyCodeTotal = match.Groups["currcde"].Value;
+                        eFare.CurrencyTypeCode = CurrencyTypeCode = match.Groups["currTyp"].Value;
+                        eFare.EquivalenteFare = !string.IsNullOrEmpty(match.Groups["eqvamt"].Value.Trim()) ? decimal.Parse(match.Groups["eqvamt"].Value.Trim(), CultureInfo.InvariantCulture) : 0;
+                        eFare.Total = decimal.Parse(match.Groups["totmt"].Value.Trim(), CultureInfo.InvariantCulture);
+                        eFare.FareCalculation = FareCalculation(input);
+                    }
+                    
+                }
+                else
+                {
+                    eFare.BaseFare = decimal.Parse(match.Groups["base"].Value.Trim(), CultureInfo.InvariantCulture);
+                    eFare.BuyingRate1 = !String.IsNullOrEmpty(match.Groups["sellbuy1"].Value.Trim()) ? decimal.Parse(match.Groups["sellbuy1"].Value.Trim(), CultureInfo.InvariantCulture) : 0;
+                    eFare.BuyingRate2 = !String.IsNullOrEmpty(match.Groups["sellbuy2"].Value.Trim()) ? decimal.Parse(match.Groups["sellbuy2"].Value.Trim(), CultureInfo.InvariantCulture) : 0;
+                    eFare.CurrencyCodeEquiv = match.Groups["curCode"].Value;
+                    eFare.CurrencyCodeTotal = match.Groups["currcde"].Value;
+                    eFare.CurrencyTypeCode = CurrencyTypeCode = match.Groups["currTyp"].Value;
+                    eFare.EquivalenteFare = !string.IsNullOrEmpty(match.Groups["eqvamt"].Value.Trim()) ? decimal.Parse(match.Groups["eqvamt"].Value.Trim(), CultureInfo.InvariantCulture) : 0;
+                    eFare.Total = decimal.Parse(match.Groups["totmt"].Value.Trim(), CultureInfo.InvariantCulture);
+                    eFare.FareCalculation = FareCalculation(input);
+                }
+                
 
             }
 
@@ -1581,8 +1577,19 @@ namespace AmadeusLATAM.MBO.AutomatedDocuments.Reader
             List<Payment> lstPayments = new List<Payment>();
             //string pFOPSimple = @"\nFP(?<fop>(?<fopcash>CASH)?(?<fopCC>\+?CC((?<frach>\w{2})(?<trjtnbr>\d{14,16})\/(?<exp>\d{4})\/(?<amtinfo>(?<crrtype>[A-Z]{3})(?<amt>\d+(\.\d+)?)\/)?(?<aprnbr>\w+))?)?)";
             string pFOPSimple = Regx.PFOPSimple;
-            Regex reg = new Regex(pFOPSimple, RegexOptions.Multiline);
+            string pFOPSimpleNT = Regx.PFOPSimpleNT;
+            Regex reg;
+            if (eRecord.AirOptionNumber == "NT")
+            {
+                reg = new Regex(pFOPSimpleNT, RegexOptions.Multiline);                
+            }
+            else
+            {
+                reg = new Regex(pFOPSimple, RegexOptions.Multiline);
+            }
+
             Match match = reg.Match(input);
+
 
             if (match.Success)
             {

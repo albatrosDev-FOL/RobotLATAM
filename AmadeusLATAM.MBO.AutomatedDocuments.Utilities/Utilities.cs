@@ -1171,7 +1171,7 @@ namespace AmadeusLATAM.MBO.AutomatedDocuments.Utilities
         #endregion
         #endregion
 
-        public bool FileSave(string XML)
+        public bool FileSave(string XML)//archivos amadeus y nt
         {
             try
             {
@@ -1477,11 +1477,12 @@ namespace AmadeusLATAM.MBO.AutomatedDocuments.Utilities
                     #endregion
 
 
-                    TKTVoidTRM = (RM_DAL.GetTRM_VE(oSaveFile, false));
+                    TKTVoidTRM = (RM_DAL.GetTRM(oSaveFile, true));//(RM_DAL.GetTRM_VE(oSaveFile, false));
                     #region FileDetails
 
                     //Retrieve TRM
                     TodayTRM = System.Convert.ToDecimal((RM_DAL.GetTRM(oSaveFile, true)));
+
 
                     //Validate Emplyee ID
                     int EmploID = 0;
