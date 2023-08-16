@@ -170,6 +170,7 @@
     <Compile Include="Util.cs" />
   </ItemGroup>
   <ItemGroup>
+    <Content Include="XMLFiles\RegExpressions1A.xml" />
     <Content Include="XMLFiles\RegExpressions1AVersionFEE.xml">
       <SubType>Designer</SubType>
     </Content>
