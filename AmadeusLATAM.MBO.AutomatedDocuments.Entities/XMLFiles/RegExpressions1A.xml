@@ -24,13 +24,13 @@
     <![CDATA[\nB-(?<command>([a-zA-Z].*))]]>
   </RegEX>
   <RegEX name="pSignIn">
-    <![CDATA[\nC-(?<number>(\d+\/\s))(?<signC>(?<signInC>(\w{6}))(?<signInCDut>([A-Z]{2})))\-?(?<signM>(?<signInM>(\w{6}))(?<signInMDut>([A-Z]{2})))(\-?(\d|[A-Z]){1})?(\-?(\d|[A-Z]){1})?(\-?(\d|[A-Z]){1})?(\-?(\d|[A-Z]){1})?]]>
+    <![CDATA[[NULL|\n|\s]C-(?<number>(\d+\/\s))(?<signC>(?<signInC>(\w{6}))(?<signInCDut>([A-Z]{2})))\-?(?<signM>(?<signInM>(\w{6}))(?<signInMDut>([A-Z]{2})))(\-(?<PRCDE>\d|[A-Z]{1})?-?(\d|[A-Z]){1})?(\-?(\d|[A-Z]){1})?(\-?(\d|[A-Z]){1})?]]>
   </RegEX>
   <RegEX name="pDates">
-    <![CDATA[\nD-(?<creationDate>(\d+));(?<updateDate>(\d+));(?<issueDate>(\d+))]]>
+    <![CDATA[[NULL|\n|\s]D-(?<creationDate>(\d+));(?<updateDate>(\d+));(?<issueDate>(\d+))]]>
   </RegEX>
   <RegEX name="pSegments">
-    <![CDATA[(?<segInfo>\n(H|U)-(?<ttombr>\d{3})(\w{1})?;(?<segnbr>\d{3})(?<stop>[O|X])(?<origair>[A-Z]{3});(?<origcty>[A-Z .-]*);(?<destair>[A-Z]{3});(?<destcty>[A-Z .-]*);(VOID|(?<aircde>\w{2})(\s+(?<fltnbr>\d{4})\s+(?<clssvc>[A-Z]{1})\s(?<clsbkg>[A-Z]{1})\s(?<depdte>\d{2}[A-Z]{3})(?<deptim>\d{4}(?<deptimind>[A|P|N|M|\s]))(?<arrtim>\d{4}(?<arrtimind>[A|P|N|M|\s]))(?<arrdte>\d{2}[A-Z]{3});(?<status>[A-Z]{2}\d{2});(?<pnrstat>[A-Z]{2}\d{2});(?<meal>([A-Z ]+))?;(?<nbrstop>\d{1})?;(?<equip>\w+)?;(?<enter>\w{1})?;(?<shrcomm>[0-9A-Z \/\-\.]+)?;(?<bagall>\w{1,3}\s?)?;(?<ckintrm>[0-9A-Z ]+)?;(?<ckintim>\d{4}(?<cktimind>[A|M|P|N|\s]))?;(?<tktt>ET)?;(?<fltdur>\d+\s+)?;(?<nonsmok>[\s|N])?;(?<mltpm>\w{2,5})?;(?<cpnnr>\d+)?)))]]>
+    <![CDATA[(?<segInfo>[NULL|\n|\s](H)-(?<ttombr>\d{3})(\w{1})?;(?<segnbr>\d{3})(?<stop>[O|X])(?<origair>[A-Z]{3});(?<origcty>[A-Z .-]*);(?<destair>[A-Z]{3});(?<destcty>[A-Z .-]*);(VOID|(?<aircde>\w{2})(\s+(?<fltnbr>\d{4})\s+(?<clssvc>[A-Z]{1})\s(?<clsbkg>[A-Z]{1})\s(?<depdte>\d{2}[A-Z]{3})(?<deptim>\d{4}(?<deptimind>[A|P|N|M|\s]))(?<arrtim>\d{4}(?<arrtimind>[A|P|N|M|\s]))(?<arrdte>\d{2}[A-Z]{3});(?<status>[A-Z]{2}\d{2});(?<pnrstat>[A-Z]{2}\d{2});(?<meal>([A-Z ]+))?;(?<nbrstop>\d{1})?;(?<equip>\w+)?;(?<enter>\w{1})?;(?<shrcomm>[0-9A-Z \/\-\.]+)?;(?<bagall>\w{1,3}\s?)?;(?<ckintrm>[0-9A-Z ]+)?;(?<ckintim>\d{4}(?<cktimind>[A|M|P|N|\s]))?;(?<tktt>ET)?;(?<fltdur>\d+\s+)?;(?<nonsmok>[\s|N])?;(?<mltpm>\w{2,5})?;(?<cpnnr>\d+)?)))]]>
   </RegEX>
   <RegEX name="pRlocCiasAirLine">
     <![CDATA[(?<rlocAndCia>(?<cia>\w{2}\s)(?<rloc>\w+))]]>
@@ -45,22 +45,25 @@
     <![CDATA[^(?<muc>MUC1A\s?(?<rloc>(\w{6}))(?<pnrenv>(\s{3}|\w{3}));((?<totpsg>\d{2})(?<airpsg>\d{2})(?<nhpnr>N)?;)(?<idbkg>\w{9});(?<bkgagcy>\w{8})?;(?<idfirst>\w{9})?(?<ownagy>\w+)?;(?<identco>\w+)?;(?<curagcy>\w+)?(?<identt>\w{9})?;(?<tktagcy>\w{8})?;(?<offid>\w{9})?;(?<idenoffid>\w+)?;{20};(\w{2}\s\w+)?;?([A-Z]{2}\s\w+)?)]]>
   </RegEX>
   <RegEX name="pFare">
-    <![CDATA[(?<fare>\nK-(?<issue>[A-Z]{1})(?<currTyp>[A-Z]{3})(?<base>(\d+(\.\d{1,2})?\s*));(?<eqv>(?<curCode>[A-Z]{3})((?<eqvamt>\d+(\.\d{1,2})?)?(\s+))?|(\w{1,6}\s+)?);{1,10};(?<currcde>([A-Z]{3})?)(?<totmt>\d+(\.\d{1,2})?\s*?);(?<sellbuy1>\d+[.,]?\d+\s*?)?;(?<sellbuy2>\d+[.,]?\d+\s*?)?;?)]]>
+    <![CDATA[(?<fare>[NULL|\n|\s]K-(?<issue>[A-Z]{1})(?<currTyp>[A-Z]{3})(?<base>(\d+(\.\d{1,2})?\s*));(?<eqv>(?<curCode>[A-Z]{3})((?<eqvamt>\d+(\.\d{1,2})?)?(\s+))?|(\w{1,6}\s+)?);{1,10};(?<currcde>([A-Z]{3})?)(?<totmt>\d+(\.\d{1,2})?\s*?);(?<sellbuy1>\d+[.,]?\d+\s*?)?;(?<sellbuy2>\d+[.,]?\d+\s*?)?;?)]]>
   </RegEX>
   <RegEX name="pTaxesKFT">
-    <![CDATA[\nKFT[A-Z];(?<issue>.*)]]>
+    <![CDATA[[NULL|\n|\s]KFT[A-Z];(?<issue>.*)]]>
   </RegEX>
   <RegEX name="pTaxes">
     <![CDATA[(?<taxfld>\s(?<tcurr>[A-Z]{3})(?<taxa>\d+(\.\d+)?\s+?)(?<taxc>\w{2}))]]>
   </RegEX>
+  <RegEX name="pTaxesNT">
+    <![CDATA[(?<taxfld>\s(?<tcurr>[A-Z]{3})(?<taxa>\w+(\.\w+)?\s+?)(?<taxc>\w{2}))]]>
+  </RegEX>
   <RegEX name="pFareBasisFlag">
-    <![CDATA[(\nM-(?<fbasis>\w.*))]]>
+    <![CDATA[([NULL|\n|\s]M-(?<fbasis>\w.*))]]>
   </RegEX>
   <RegEX name="pFareBasis">
     <![CDATA[(?<farelem>(?<primcde>\w{3})(?<fareb>\w{1,6})?(?<tktdsg>\w{1,6)?)]]>
   </RegEX>
   <RegEX name="pFareCalculation">
-    <![CDATA[\nQ-(?<fare>\w.*);?(?<prcentry>\w.*)?]]>
+    <![CDATA[[NULL|\n|\s]Q-(?<fare>\w.*);?(?<prcentry>\w.*)?]]>
   </RegEX>
   <RegEX name="pPassangerInfo">
     <![CDATA[^I-(?<psgrInfo>((?<gcpsgr>\d{3});(?<psgrnbr>\d{2}))(?<lastName>\w+(\s\w+)*)\/(?<firtsName>\s?\w+(\s\w+)*)(\s?\(\w{2,3}\))?;(?<crrmk>CR\w.*)?;(?<apinfo>AP\w.*)?;?(?<trarl>\w{6})?;?(?<comrl>\w{6})?)]]>
@@ -69,7 +72,7 @@
     <![CDATA[^U-(\w)+X;\w+MIS\s\w+\s\w+;HK(?<Paxs>\d+)\s(?<Date>\w+)\s*;(?<CitiCode>\w+\s*);(?<CityName>\w+\s*);I/(?<ProdId>\d+)/(?<SubProdId>\d+)/(?<ProvID>\d+)/(?<Desc>\w+\-*\w+)/(?<Tarifa>\d+\.*\d*)/(?<Imp1>\d+\.*\d*)/(?<Imp2>\d+\.*\d*)/(?<Imp3>\d+\.*\d*)/(?<FPagoId>\d+)/(?<Obs>\w*)/;;(?<PaxPs>\w+)]]>
   </RegEX>
   <RegEX name="pRFound">
-    <![CDATA[\n(?<refoundinfo>FE(?<refound>[A-Z0-9\/ ]+))]]>
+    <![CDATA[[NULL|\n|\s](?<refoundinfo>FE(?<refound>[A-Z0-9\/ ]+))]]>
   </RegEX>
   <RegEX name="pPaxType">
     <![CDATA[(?<paxType>(CHD|INF)(\s?(?<infLastName>(\w+(\s\w+)*)?)\/(?<infName>(\w+(\s\w+)*)?)\/?(?<infBirthday>\d{2}[A-Z]{3}\d{2})?)?)]]>
@@ -78,25 +81,28 @@
     <![CDATA[^FQV\s(?<aircde>\w{2,3}\s+?)(FQTV(?<prior>\d{1})-(?<fqtvnbr>\w+);?(?<paxAsso>P(?<paxnbr>\d{1}))?)]]>
   </RegEX>
   <RegEX name="pTourCode">
-    <![CDATA[\n(?<tourcodeinfo>FT(?<tourcode>\w+))]]>
+    <![CDATA[[NULL|\n|\s](?<tourcodeinfo>FT(?<tourcode>\w+))]]>
   </RegEX>
   <RegEX name="pComission">
-    <![CDATA[(?<comm>\nFM\*(?<ind>[A-Z]{1}\*)?(?<comamt>\d+([.,]\d{2})?)?)]]>
+    <![CDATA[(?<comm>[NULL|\n|\s]FM\*(?<ind>[A-Z]{1}\*)?(?<comamt>\d+([.,]\d{2})?)?)]]>
   </RegEX>
   <RegEX name="pTicket">
-    <![CDATA[\nT-(?<tkttype>[A|T|E|K|U|P|\s|H|C|V|O])(?<tkt>(?<numair>\d{3})-(?<tktnbr>(\d{10}))(-?(?<digit>\d{2}))?(?<free>\/\w+)?)]]>
+    <![CDATA[[NULL|\n|\s]T-(?<tkttype>[A|T|E|K|U|P|\s|H|C|V|O])(?<tkt>(?<numair>\d{3})-(?<tktnbr>(\d{10}))(-?(?<digit>\d{2}))?(?<free>\/\w+)?)]]>
   </RegEX>
   <RegEX name="pItiInfo">
-    <![CDATA[(?<itiInfo>\nG-(?<intind>(X\/S|X|\s|S)+);(?<saleind>(SITI|SOTO|SOTI|SITO))?;(?<orgdest>(?<org>\w{3})(?<dest>\w{3}))?;(?<domiso>\w{2})?)]]>
+    <![CDATA[(?<itiInfo>[NULL|\n|\s]G-(?<intind>(X\/S|X|\s|S)+);(?<saleind>(SITI|SOTO|SOTI|SITO))?;(?<orgdest>(?<org>\w{3})(?<dest>\w{3}))?;(?<domiso>\w{2})?)]]>
   </RegEX>
   <RegEX name="pFOPSimple">
-    <![CDATA[\nFP(?<fop>(?<fopcash>CASH)?(?<fopCC>\+?CC((?<frach>\w{2})(?<trjtnbr>[A-Z0-9]{14,16})\/(?<exp>\d{4})\/(?<amtinfo>(?<crrtype>[A-Z]{3})(?<amt>\d+(\.\d+)?)\/)?(?<aprnbr>\w+))?)?)]]>
+    <![CDATA[[NULL|\n|\s]FP(?<fop>(?<fopcash>CASH)?(?<fopCC>\+?CC((?<frach>\w{2})(?<trjtnbr>[A-Z0-9]{14,20})\/(?<exp>\d{4,10})(\*\w+)?\/(?<amtinfo>(?<crrtype>[A-Z]{3})(?<amt>\d+(\.\d+)?)\/)?(?<aprnbr>\w+))?)?)]]>
+  </RegEX>
+  <RegEX name="pFOPSimpleNT">
+    <![CDATA[[NULL|\n|\s]FP(?<fop>(?<fopcash>CASH)?(?<fopCC>\+?CC((?<frach>\w{2})(?<trjtnbr>[A-Z0-9]{10,25})\/(?<exp>\d{4,10}))?)?)]]>
   </RegEX>
   <RegEX name="pFOPExchange">
-    <![CDATA[\n(?<fopEx>FPO\/\w*\+?\w*?\+\/(?<fop>(?<fopcashEx>CASH)?(?<fopCCEx>\+?CC((?<frach>\w{2})(?<trjtnbr>[A-Z0-9]{14,16})\/(?<exp>\d{4})\/(?<amtinfo>(?<crrtype>[A-Z]{3})(?<amt>\d+(\.\d+)?)\/)?(?<aprnbr>\w+))?)?))]]>
+    <![CDATA[[NULL|\n|\s](?<fopEx>FPO\/\w*\+?\w*?\+\/(?<fop>(?<fopcash>CASH)?(?<fopCC>\+?CC((?<frach>\w{2})(?<trjtnbr>[A-Z0-9]{14,20})\/(?<exp>\d{4,10})(\*\w+)?\/(?<amtinfo>(?<crrtype>[A-Z]{3})(?<amt>\d+(\.\d+)?)\/)?(?<aprnbr>\w+))?)?))]]>
   </RegEX>
   <RegEX name="pExchange">
-    <![CDATA[\n(?<Exchinfo>FO(?<fopExch>[0-9\/]+[A-Z0-9-\/]+))]]>
+    <![CDATA[[NULL|\n|\s](?<Exchinfo>FO(?<fopExch>[0-9\/]+[A-Z0-9-\/]+))]]>
   </RegEX>
   <RegEX name="pRemarks">
     <![CDATA[(?<rmk>(^R(M|IR))\s?\*?(?<rmkText>\w+.+)?\s)]]>
