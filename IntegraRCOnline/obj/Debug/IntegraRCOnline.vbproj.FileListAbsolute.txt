@@ -38,12 +38,3 @@ F:\Repositorio\Robot 4.1\Robot 4.1\robot-documentador\AutomatedDocuments\Integra
 F:\Repositorio\Robot 4.1\Robot 4.1\robot-documentador\AutomatedDocuments\IntegraRCOnline\obj\Debug\IntegraRCOnline.dll
 F:\Repositorio\Robot 4.1\Robot 4.1\robot-documentador\AutomatedDocuments\IntegraRCOnline\obj\Debug\IntegraRCOnline.xml
 F:\Repositorio\Robot 4.1\Robot 4.1\robot-documentador\AutomatedDocuments\IntegraRCOnline\obj\Debug\IntegraRCOnline.pdb
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\IntegraRCOnline\bin\Debug\IntegraRCOnline.dll
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\IntegraRCOnline\bin\Debug\IntegraRCOnline.pdb
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\IntegraRCOnline\bin\Debug\IntegraRCOnline.xml
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\IntegraRCOnline\obj\Debug\IntegraRCOnline.Resources.resources
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\IntegraRCOnline\obj\Debug\IntegraRCOnline.vbproj.GenerateResource.cache
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\IntegraRCOnline\obj\Debug\IntegraRCOnline.vbproj.CoreCompileInputs.cache
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\IntegraRCOnline\obj\Debug\IntegraRCOnline.dll
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\IntegraRCOnline\obj\Debug\IntegraRCOnline.xml
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\IntegraRCOnline\obj\Debug\IntegraRCOnline.pdb

@@ -160,35 +160,3 @@ F:\Repositorio\Robot 4.1\Robot 4.1\robot-documentador\AutomatedDocuments\Amadeus
 F:\Repositorio\Robot 4.1\Robot 4.1\robot-documentador\AutomatedDocuments\AmadeusLATAM.MBO.AutomatedDocuments.Invoice\obj\Debug\AmadeusLATAM.MBO.AutomatedDocuments.Invoice.dll
 F:\Repositorio\Robot 4.1\Robot 4.1\robot-documentador\AutomatedDocuments\AmadeusLATAM.MBO.AutomatedDocuments.Invoice\obj\Debug\AmadeusLATAM.MBO.AutomatedDocuments.Invoice.xml
 F:\Repositorio\Robot 4.1\Robot 4.1\robot-documentador\AutomatedDocuments\AmadeusLATAM.MBO.AutomatedDocuments.Invoice\obj\Debug\AmadeusLATAM.MBO.AutomatedDocuments.Invoice.pdb
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\AmadeusLATAM.MBO.AutomatedDocuments.Invoice\bin\Debug\AmadeusLATAM.MBO.AutomatedDocuments.Invoice.dll
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\AmadeusLATAM.MBO.AutomatedDocuments.Invoice\bin\Debug\AmadeusLATAM.MBO.AutomatedDocuments.Invoice.pdb
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\AmadeusLATAM.MBO.AutomatedDocuments.Invoice\bin\Debug\AmadeusLATAM.MBO.AutomatedDocuments.Invoice.xml
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\AmadeusLATAM.MBO.AutomatedDocuments.Invoice\bin\Debug\Amadeus.LATAM.MBO.DAL.dll
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\AmadeusLATAM.MBO.AutomatedDocuments.Invoice\bin\Debug\Amadeus.LATAM.MBO.Utilites.dll
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\AmadeusLATAM.MBO.AutomatedDocuments.Invoice\bin\Debug\AmadeusLATAM.MBO.AutomatedDocuments.Entities.dll
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\AmadeusLATAM.MBO.AutomatedDocuments.Invoice\bin\Debug\AmadeusLATAM.MBO.Model.dll
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\AmadeusLATAM.MBO.AutomatedDocuments.Invoice\bin\Debug\AmadeusLATAM.MBO.PDF.dll
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\AmadeusLATAM.MBO.AutomatedDocuments.Invoice\bin\Debug\AmadeusLATAM.MBO.Print.dll
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\AmadeusLATAM.MBO.AutomatedDocuments.Invoice\bin\Debug\DB_Component_V2.dll
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\AmadeusLATAM.MBO.AutomatedDocuments.Invoice\bin\Debug\IntegraElectronicBilling.dll
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\AmadeusLATAM.MBO.AutomatedDocuments.Invoice\bin\Debug\IntegraExecDAL.dll
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\AmadeusLATAM.MBO.AutomatedDocuments.Invoice\bin\Debug\IntegraServices.dll
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\AmadeusLATAM.MBO.AutomatedDocuments.Invoice\bin\Debug\IntegraTypes.dll
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\AmadeusLATAM.MBO.AutomatedDocuments.Invoice\bin\Debug\IntegraUtil.dll
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\AmadeusLATAM.MBO.AutomatedDocuments.Invoice\bin\Debug\Integra_Base.dll
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\AmadeusLATAM.MBO.AutomatedDocuments.Invoice\bin\Debug\LogAuditoria.dll
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\AmadeusLATAM.MBO.AutomatedDocuments.Invoice\bin\Debug\Newtonsoft.Json.dll
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\AmadeusLATAM.MBO.AutomatedDocuments.Invoice\bin\Debug\QRCoder.dll
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\AmadeusLATAM.MBO.AutomatedDocuments.Invoice\bin\Debug\WebServiceSupplierEB.dll
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\AmadeusLATAM.MBO.AutomatedDocuments.Invoice\bin\Debug\IntegraMenuUserC.dll
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\AmadeusLATAM.MBO.AutomatedDocuments.Invoice\bin\Debug\stdole.dll
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\AmadeusLATAM.MBO.AutomatedDocuments.Invoice\bin\Debug\AmadeusLATAM.MBO.AutomatedDocuments.Entities.pdb
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\AmadeusLATAM.MBO.AutomatedDocuments.Invoice\bin\Debug\DB_Component_V2.pdb
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\AmadeusLATAM.MBO.AutomatedDocuments.Invoice\obj\Debug\AmadeusLATAM.MBO.AutomatedDocuments.Invoice.vbproj.AssemblyReference.cache
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\AmadeusLATAM.MBO.AutomatedDocuments.Invoice\obj\Debug\AmadeusLATAM.MBO.AutomatedDocuments.Invoice.Resources.resources
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\AmadeusLATAM.MBO.AutomatedDocuments.Invoice\obj\Debug\AmadeusLATAM.MBO.AutomatedDocuments.Invoice.vbproj.GenerateResource.cache
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\AmadeusLATAM.MBO.AutomatedDocuments.Invoice\obj\Debug\AmadeusLATAM.MBO.AutomatedDocuments.Invoice.vbproj.CoreCompileInputs.cache
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\AmadeusLATAM.MBO.AutomatedDocuments.Invoice\obj\Debug\AmadeusLATAM.MBO.AutomatedDocuments.Invoice.vbproj.CopyComplete
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\AmadeusLATAM.MBO.AutomatedDocuments.Invoice\obj\Debug\AmadeusLATAM.MBO.AutomatedDocuments.Invoice.dll
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\AmadeusLATAM.MBO.AutomatedDocuments.Invoice\obj\Debug\AmadeusLATAM.MBO.AutomatedDocuments.Invoice.xml
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\AmadeusLATAM.MBO.AutomatedDocuments.Invoice\obj\Debug\AmadeusLATAM.MBO.AutomatedDocuments.Invoice.pdb

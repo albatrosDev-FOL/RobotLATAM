@@ -72,22 +72,3 @@ F:\Repositorio\Robot 4.1\Robot 4.1\robot-documentador\AutomatedDocuments\FillSab
 F:\Repositorio\Robot 4.1\Robot 4.1\robot-documentador\AutomatedDocuments\FillSabreU\obj\x86\Debug\FillSabreU.vbproj.CopyComplete
 F:\Repositorio\Robot 4.1\Robot 4.1\robot-documentador\AutomatedDocuments\FillSabreU\obj\x86\Debug\FillSabreU.dll
 F:\Repositorio\Robot 4.1\Robot 4.1\robot-documentador\AutomatedDocuments\FillSabreU\obj\x86\Debug\FillSabreU.pdb
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\FillSabreU\bin\x86\Debug\FillSabreU.dll
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\FillSabreU\bin\x86\Debug\FillSabreU.pdb
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\FillSabreU\bin\x86\Debug\AmadeusLATAM.MBO.AutomatedDocuments.DAL.dll
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\FillSabreU\bin\x86\Debug\DB_Component_V2.dll
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\FillSabreU\bin\x86\Debug\Suppliers.dll
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\FillSabreU\bin\x86\Debug\ThirdParties.dll
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\FillSabreU\bin\x86\Debug\AmadeusLATAM.MBO.AutomatedDocuments.Entities.dll
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\FillSabreU\bin\x86\Debug\Integra_Base.dll
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\FillSabreU\bin\x86\Debug\LogAuditoria.dll
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\FillSabreU\bin\x86\Debug\WebServiceSupplierEB.dll
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\FillSabreU\bin\x86\Debug\QRCoder.dll
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\FillSabreU\bin\x86\Debug\AmadeusLATAM.MBO.AutomatedDocuments.DAL.pdb
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\FillSabreU\bin\x86\Debug\DB_Component_V2.pdb
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\FillSabreU\bin\x86\Debug\AmadeusLATAM.MBO.AutomatedDocuments.Entities.pdb
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\FillSabreU\obj\x86\Debug\FillSabreU.vbproj.AssemblyReference.cache
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\FillSabreU\obj\x86\Debug\FillSabreU.vbproj.CoreCompileInputs.cache
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\FillSabreU\obj\x86\Debug\FillSabreU.vbproj.CopyComplete
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\FillSabreU\obj\x86\Debug\FillSabreU.dll
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\FillSabreU\obj\x86\Debug\FillSabreU.pdb

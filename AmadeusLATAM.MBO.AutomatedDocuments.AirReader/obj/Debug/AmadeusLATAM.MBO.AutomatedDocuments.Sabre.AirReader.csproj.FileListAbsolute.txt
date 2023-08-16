@@ -44,15 +44,3 @@ F:\Repositorio\Robot 4.1\Robot 4.1\robot-documentador\AutomatedDocuments\Amadeus
 F:\Repositorio\Robot 4.1\Robot 4.1\robot-documentador\AutomatedDocuments\AmadeusLATAM.MBO.AutomatedDocuments.AirReader\obj\Debug\AmadeusLATAM.MBO.AutomatedDocuments.Sabre.AirReader.csproj.CopyComplete
 F:\Repositorio\Robot 4.1\Robot 4.1\robot-documentador\AutomatedDocuments\AmadeusLATAM.MBO.AutomatedDocuments.AirReader\obj\Debug\AirReader.dll
 F:\Repositorio\Robot 4.1\Robot 4.1\robot-documentador\AutomatedDocuments\AmadeusLATAM.MBO.AutomatedDocuments.AirReader\obj\Debug\AirReader.pdb
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\AmadeusLATAM.MBO.AutomatedDocuments.AirReader\bin\Debug\AirReader.dll
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\AmadeusLATAM.MBO.AutomatedDocuments.AirReader\bin\Debug\AirReader.pdb
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\AmadeusLATAM.MBO.AutomatedDocuments.AirReader\bin\Debug\AbstractFileBookingReader.dll
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\AmadeusLATAM.MBO.AutomatedDocuments.AirReader\bin\Debug\TextReader.dll
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\AmadeusLATAM.MBO.AutomatedDocuments.AirReader\bin\Debug\Ciloci.Flee.dll
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\AmadeusLATAM.MBO.AutomatedDocuments.AirReader\bin\Debug\AbstractFileBookingReader.pdb
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\AmadeusLATAM.MBO.AutomatedDocuments.AirReader\bin\Debug\TextReader.pdb
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\AmadeusLATAM.MBO.AutomatedDocuments.AirReader\obj\Debug\AmadeusLATAM.MBO.AutomatedDocuments.Sabre.AirReader.csproj.AssemblyReference.cache
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\AmadeusLATAM.MBO.AutomatedDocuments.AirReader\obj\Debug\AmadeusLATAM.MBO.AutomatedDocuments.Sabre.AirReader.csproj.CoreCompileInputs.cache
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\AmadeusLATAM.MBO.AutomatedDocuments.AirReader\obj\Debug\AmadeusLATAM.MBO.AutomatedDocuments.Sabre.AirReader.csproj.CopyComplete
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\AmadeusLATAM.MBO.AutomatedDocuments.AirReader\obj\Debug\AirReader.dll
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\AmadeusLATAM.MBO.AutomatedDocuments.AirReader\obj\Debug\AirReader.pdb

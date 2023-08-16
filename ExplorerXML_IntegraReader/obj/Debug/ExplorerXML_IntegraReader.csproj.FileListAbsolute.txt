@@ -1,6 +1,0 @@
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\ExplorerXML_IntegraReader\bin\Debug\ExplorerXML_IntegraReader.dll
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\ExplorerXML_IntegraReader\bin\Debug\ExplorerXML_IntegraReader.pdb
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\ExplorerXML_IntegraReader\obj\Debug\ExplorerXML_IntegraReader.csproj.AssemblyReference.cache
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\ExplorerXML_IntegraReader\obj\Debug\ExplorerXML_IntegraReader.csproj.CoreCompileInputs.cache
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\ExplorerXML_IntegraReader\obj\Debug\ExplorerXML_IntegraReader.dll
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\ExplorerXML_IntegraReader\obj\Debug\ExplorerXML_IntegraReader.pdb

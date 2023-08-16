@@ -116,33 +116,3 @@ F:\Repositorio\Robot 4.1\Robot 4.1\robot-documentador\AutomatedDocuments\Amadeus
 F:\Repositorio\Robot 4.1\Robot 4.1\robot-documentador\AutomatedDocuments\AmadeusLATAM.MBO.AutomatedDocuments.FileBookingReader\obj\Debug\AmadeusLATAM.MBO.AutomatedDocuments.Sabre.FileBookingReader.csproj.CopyComplete
 F:\Repositorio\Robot 4.1\Robot 4.1\robot-documentador\AutomatedDocuments\AmadeusLATAM.MBO.AutomatedDocuments.FileBookingReader\obj\Debug\FileBookingReader.dll
 F:\Repositorio\Robot 4.1\Robot 4.1\robot-documentador\AutomatedDocuments\AmadeusLATAM.MBO.AutomatedDocuments.FileBookingReader\obj\Debug\FileBookingReader.pdb
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\AmadeusLATAM.MBO.AutomatedDocuments.FileBookingReader\bin\Debug\Templates\AIR206.xml
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\AmadeusLATAM.MBO.AutomatedDocuments.FileBookingReader\bin\Debug\Templates\Sabre17.xml
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\AmadeusLATAM.MBO.AutomatedDocuments.FileBookingReader\bin\Debug\FileBookingReader.dll.config
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\AmadeusLATAM.MBO.AutomatedDocuments.FileBookingReader\bin\Debug\FileBookingReader.dll
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\AmadeusLATAM.MBO.AutomatedDocuments.FileBookingReader\bin\Debug\FileBookingReader.pdb
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\AmadeusLATAM.MBO.AutomatedDocuments.FileBookingReader\bin\Debug\AbstractFileBookingReader.dll
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\AmadeusLATAM.MBO.AutomatedDocuments.FileBookingReader\bin\Debug\AirReader.dll
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\AmadeusLATAM.MBO.AutomatedDocuments.FileBookingReader\bin\Debug\AmadeusLATAM.MBO.AutomatedDocuments.Common.dll
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\AmadeusLATAM.MBO.AutomatedDocuments.FileBookingReader\bin\Debug\AmadeusLATAM.MBO.AutomatedDocuments.Entities.dll
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\AmadeusLATAM.MBO.AutomatedDocuments.FileBookingReader\bin\Debug\SabreReader.dll
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\AmadeusLATAM.MBO.AutomatedDocuments.FileBookingReader\bin\Debug\TextReader.dll
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\AmadeusLATAM.MBO.AutomatedDocuments.FileBookingReader\bin\Debug\WebServiceSupplierEB.dll
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\AmadeusLATAM.MBO.AutomatedDocuments.FileBookingReader\bin\Debug\Ciloci.Flee.dll
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\AmadeusLATAM.MBO.AutomatedDocuments.FileBookingReader\bin\Debug\DB_Component_V2.dll
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\AmadeusLATAM.MBO.AutomatedDocuments.FileBookingReader\bin\Debug\Integra_Base.dll
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\AmadeusLATAM.MBO.AutomatedDocuments.FileBookingReader\bin\Debug\QRCoder.dll
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\AmadeusLATAM.MBO.AutomatedDocuments.FileBookingReader\bin\Debug\UnityEngine.dll
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\AmadeusLATAM.MBO.AutomatedDocuments.FileBookingReader\bin\Debug\AbstractFileBookingReader.pdb
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\AmadeusLATAM.MBO.AutomatedDocuments.FileBookingReader\bin\Debug\AirReader.pdb
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\AmadeusLATAM.MBO.AutomatedDocuments.FileBookingReader\bin\Debug\AmadeusLATAM.MBO.AutomatedDocuments.Common.pdb
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\AmadeusLATAM.MBO.AutomatedDocuments.FileBookingReader\bin\Debug\AmadeusLATAM.MBO.AutomatedDocuments.Entities.pdb
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\AmadeusLATAM.MBO.AutomatedDocuments.FileBookingReader\bin\Debug\SabreReader.pdb
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\AmadeusLATAM.MBO.AutomatedDocuments.FileBookingReader\bin\Debug\TextReader.pdb
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\AmadeusLATAM.MBO.AutomatedDocuments.FileBookingReader\obj\Debug\AmadeusLATAM.MBO.AutomatedDocuments.Sabre.FileBookingReader.csproj.AssemblyReference.cache
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\AmadeusLATAM.MBO.AutomatedDocuments.FileBookingReader\obj\Debug\FileBookingReader.ErrorMessage.resources
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\AmadeusLATAM.MBO.AutomatedDocuments.FileBookingReader\obj\Debug\AmadeusLATAM.MBO.AutomatedDocuments.Sabre.FileBookingReader.csproj.GenerateResource.cache
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\AmadeusLATAM.MBO.AutomatedDocuments.FileBookingReader\obj\Debug\AmadeusLATAM.MBO.AutomatedDocuments.Sabre.FileBookingReader.csproj.CoreCompileInputs.cache
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\AmadeusLATAM.MBO.AutomatedDocuments.FileBookingReader\obj\Debug\AmadeusLATAM.MBO.AutomatedDocuments.Sabre.FileBookingReader.csproj.CopyComplete
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\AmadeusLATAM.MBO.AutomatedDocuments.FileBookingReader\obj\Debug\FileBookingReader.dll
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\AmadeusLATAM.MBO.AutomatedDocuments.FileBookingReader\obj\Debug\FileBookingReader.pdb

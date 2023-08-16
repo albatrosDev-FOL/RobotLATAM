@@ -52,17 +52,3 @@ F:\Repositorio\Robot 4.1\Robot 4.1\robot-documentador\AutomatedDocuments\Amadeus
 F:\Repositorio\Robot 4.1\Robot 4.1\robot-documentador\AutomatedDocuments\AmadeusLATAM.MBO.AutomatedDocuments.Entities\obj\Debug\AmadeusLATAM.MBO.AutomatedDocuments.Entities.csproj.CopyComplete
 F:\Repositorio\Robot 4.1\Robot 4.1\robot-documentador\AutomatedDocuments\AmadeusLATAM.MBO.AutomatedDocuments.Entities\obj\Debug\AmadeusLATAM.MBO.AutomatedDocuments.Entities.dll
 F:\Repositorio\Robot 4.1\Robot 4.1\robot-documentador\AutomatedDocuments\AmadeusLATAM.MBO.AutomatedDocuments.Entities\obj\Debug\AmadeusLATAM.MBO.AutomatedDocuments.Entities.pdb
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\AmadeusLATAM.MBO.AutomatedDocuments.Entities\bin\Debug\AmadeusLATAM.MBO.AutomatedDocuments.Entities.dll
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\AmadeusLATAM.MBO.AutomatedDocuments.Entities\bin\Debug\AmadeusLATAM.MBO.AutomatedDocuments.Entities.pdb
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\AmadeusLATAM.MBO.AutomatedDocuments.Entities\bin\Debug\BasicTables.dll
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\AmadeusLATAM.MBO.AutomatedDocuments.Entities\bin\Debug\IntegraUtil.dll
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\AmadeusLATAM.MBO.AutomatedDocuments.Entities\bin\Debug\WebServiceSupplierEB.dll
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\AmadeusLATAM.MBO.AutomatedDocuments.Entities\bin\Debug\DB_Component_V2.dll
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\AmadeusLATAM.MBO.AutomatedDocuments.Entities\bin\Debug\Integra_Base.dll
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\AmadeusLATAM.MBO.AutomatedDocuments.Entities\bin\Debug\QRCoder.dll
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\AmadeusLATAM.MBO.AutomatedDocuments.Entities\bin\Debug\UnityEngine.dll
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\AmadeusLATAM.MBO.AutomatedDocuments.Entities\obj\Debug\AmadeusLATAM.MBO.AutomatedDocuments.Entities.csproj.CoreCompileInputs.cache
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\AmadeusLATAM.MBO.AutomatedDocuments.Entities\obj\Debug\AmadeusLATAM.MBO.AutomatedDocuments.Entities.csproj.CopyComplete
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\AmadeusLATAM.MBO.AutomatedDocuments.Entities\obj\Debug\AmadeusLATAM.MBO.AutomatedDocuments.Entities.dll
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\AmadeusLATAM.MBO.AutomatedDocuments.Entities\obj\Debug\AmadeusLATAM.MBO.AutomatedDocuments.Entities.pdb
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\AmadeusLATAM.MBO.AutomatedDocuments.Entities\obj\Debug\AmadeusLATAM.MBO.AutomatedDocuments.Entities.csproj.AssemblyReference.cache

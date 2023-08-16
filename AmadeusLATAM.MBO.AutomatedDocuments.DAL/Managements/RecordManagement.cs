@@ -666,8 +666,8 @@ namespace AmadeusLATAM.MBO.AutomatedDocuments.DAL.Managements
 			}
 		}
 
-		
-		public Decimal GetTRM_VE(FileCheck FileData, bool TodayTRM)
+
+        public Decimal GetTRM_VE(FileCheck FileData, bool TodayTRM)
         {
             try
             {

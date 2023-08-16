@@ -44,15 +44,3 @@ F:\Repositorio\Robot 4.1\Robot 4.1\robot-documentador\AutomatedDocuments\Amadeus
 F:\Repositorio\Robot 4.1\Robot 4.1\robot-documentador\AutomatedDocuments\AmadeusLATAM.MBO.AutomatedDocuments.SabreReader\obj\Debug\AmadeusLATAM.MBO.AutomatedDocuments.Sabre.SabreReader.csproj.CopyComplete
 F:\Repositorio\Robot 4.1\Robot 4.1\robot-documentador\AutomatedDocuments\AmadeusLATAM.MBO.AutomatedDocuments.SabreReader\obj\Debug\SabreReader.dll
 F:\Repositorio\Robot 4.1\Robot 4.1\robot-documentador\AutomatedDocuments\AmadeusLATAM.MBO.AutomatedDocuments.SabreReader\obj\Debug\SabreReader.pdb
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\AmadeusLATAM.MBO.AutomatedDocuments.SabreReader\bin\Debug\SabreReader.dll
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\AmadeusLATAM.MBO.AutomatedDocuments.SabreReader\bin\Debug\SabreReader.pdb
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\AmadeusLATAM.MBO.AutomatedDocuments.SabreReader\bin\Debug\AbstractFileBookingReader.dll
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\AmadeusLATAM.MBO.AutomatedDocuments.SabreReader\bin\Debug\TextReader.dll
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\AmadeusLATAM.MBO.AutomatedDocuments.SabreReader\bin\Debug\Ciloci.Flee.dll
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\AmadeusLATAM.MBO.AutomatedDocuments.SabreReader\bin\Debug\AbstractFileBookingReader.pdb
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\AmadeusLATAM.MBO.AutomatedDocuments.SabreReader\bin\Debug\TextReader.pdb
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\AmadeusLATAM.MBO.AutomatedDocuments.SabreReader\obj\Debug\AmadeusLATAM.MBO.AutomatedDocuments.Sabre.SabreReader.csproj.AssemblyReference.cache
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\AmadeusLATAM.MBO.AutomatedDocuments.SabreReader\obj\Debug\AmadeusLATAM.MBO.AutomatedDocuments.Sabre.SabreReader.csproj.CoreCompileInputs.cache
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\AmadeusLATAM.MBO.AutomatedDocuments.SabreReader\obj\Debug\AmadeusLATAM.MBO.AutomatedDocuments.Sabre.SabreReader.csproj.CopyComplete
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\AmadeusLATAM.MBO.AutomatedDocuments.SabreReader\obj\Debug\SabreReader.dll
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\AmadeusLATAM.MBO.AutomatedDocuments.SabreReader\obj\Debug\SabreReader.pdb

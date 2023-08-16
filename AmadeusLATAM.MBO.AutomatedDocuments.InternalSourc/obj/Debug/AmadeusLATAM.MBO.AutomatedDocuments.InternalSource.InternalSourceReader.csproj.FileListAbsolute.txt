@@ -68,21 +68,3 @@ F:\Repositorio\Robot 4.1\Robot 4.1\robot-documentador\AutomatedDocuments\Amadeus
 F:\Repositorio\Robot 4.1\Robot 4.1\robot-documentador\AutomatedDocuments\AmadeusLATAM.MBO.AutomatedDocuments.InternalSourc\obj\Debug\AmadeusLATAM.MBO.AutomatedDocuments.InternalSource.InternalSourceReader.csproj.CopyComplete
 F:\Repositorio\Robot 4.1\Robot 4.1\robot-documentador\AutomatedDocuments\AmadeusLATAM.MBO.AutomatedDocuments.InternalSourc\obj\Debug\AmadeusLATAM.MBO.AutomatedDocuments.InternalSource.InternalSourceReader.dll
 F:\Repositorio\Robot 4.1\Robot 4.1\robot-documentador\AutomatedDocuments\AmadeusLATAM.MBO.AutomatedDocuments.InternalSourc\obj\Debug\AmadeusLATAM.MBO.AutomatedDocuments.InternalSource.InternalSourceReader.pdb
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\AmadeusLATAM.MBO.AutomatedDocuments.InternalSourc\bin\Debug\AmadeusLATAM.MBO.AutomatedDocuments.InternalSource.InternalSourceReader.dll
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\AmadeusLATAM.MBO.AutomatedDocuments.InternalSourc\bin\Debug\AmadeusLATAM.MBO.AutomatedDocuments.InternalSource.InternalSourceReader.pdb
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\AmadeusLATAM.MBO.AutomatedDocuments.InternalSourc\bin\Debug\AmadeusLATAM.MBO.AutomatedDocuments.Common.dll
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\AmadeusLATAM.MBO.AutomatedDocuments.InternalSourc\bin\Debug\AmadeusLATAM.MBO.AutomatedDocuments.DAL.dll
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\AmadeusLATAM.MBO.AutomatedDocuments.InternalSourc\bin\Debug\AmadeusLATAM.MBO.AutomatedDocuments.Entities.dll
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\AmadeusLATAM.MBO.AutomatedDocuments.InternalSourc\bin\Debug\WebServiceSupplierEB.dll
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\AmadeusLATAM.MBO.AutomatedDocuments.InternalSourc\bin\Debug\DB_Component_V2.dll
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\AmadeusLATAM.MBO.AutomatedDocuments.InternalSourc\bin\Debug\Integra_Base.dll
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\AmadeusLATAM.MBO.AutomatedDocuments.InternalSourc\bin\Debug\QRCoder.dll
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\AmadeusLATAM.MBO.AutomatedDocuments.InternalSourc\bin\Debug\UnityEngine.dll
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\AmadeusLATAM.MBO.AutomatedDocuments.InternalSourc\bin\Debug\AmadeusLATAM.MBO.AutomatedDocuments.Common.pdb
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\AmadeusLATAM.MBO.AutomatedDocuments.InternalSourc\bin\Debug\AmadeusLATAM.MBO.AutomatedDocuments.DAL.pdb
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\AmadeusLATAM.MBO.AutomatedDocuments.InternalSourc\bin\Debug\AmadeusLATAM.MBO.AutomatedDocuments.Entities.pdb
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\AmadeusLATAM.MBO.AutomatedDocuments.InternalSourc\obj\Debug\AmadeusLATAM.MBO.AutomatedDocuments.InternalSource.InternalSourceReader.csproj.AssemblyReference.cache
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\AmadeusLATAM.MBO.AutomatedDocuments.InternalSourc\obj\Debug\AmadeusLATAM.MBO.AutomatedDocuments.InternalSource.InternalSourceReader.csproj.CoreCompileInputs.cache
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\AmadeusLATAM.MBO.AutomatedDocuments.InternalSourc\obj\Debug\AmadeusLATAM.MBO.AutomatedDocuments.InternalSource.InternalSourceReader.csproj.CopyComplete
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\AmadeusLATAM.MBO.AutomatedDocuments.InternalSourc\obj\Debug\AmadeusLATAM.MBO.AutomatedDocuments.InternalSource.InternalSourceReader.dll
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\AmadeusLATAM.MBO.AutomatedDocuments.InternalSourc\obj\Debug\AmadeusLATAM.MBO.AutomatedDocuments.InternalSource.InternalSourceReader.pdb

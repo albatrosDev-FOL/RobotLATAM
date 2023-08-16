@@ -50,21 +50,3 @@ F:\Repositorio\Robot 4.1\Robot 4.1\robot-documentador\AutomatedDocuments\RobotEx
 F:\Repositorio\Robot 4.1\Robot 4.1\robot-documentador\AutomatedDocuments\RobotExec\obj\Debug\RobotExec.csproj.CopyComplete
 F:\Repositorio\Robot 4.1\Robot 4.1\robot-documentador\AutomatedDocuments\RobotExec\obj\Debug\RobotExec.exe
 F:\Repositorio\Robot 4.1\Robot 4.1\robot-documentador\AutomatedDocuments\RobotExec\obj\Debug\RobotExec.pdb
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\RobotExec\bin\Debug\RobotExec.exe.config
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\RobotExec\bin\Debug\RobotExec.exe
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\RobotExec\bin\Debug\RobotExec.pdb
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\RobotExec\bin\Debug\RobotExecLogic.dll
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\RobotExec\bin\Debug\RobotExecDAL.dll
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\RobotExec\bin\Debug\Ionic.Zip.dll
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\RobotExec\bin\Debug\Microsoft.Practices.EnterpriseLibrary.Data.dll
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\RobotExec\bin\Debug\Microsoft.Practices.EnterpriseLibrary.Common.dll
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\RobotExec\bin\Debug\Microsoft.Practices.ObjectBuilder.dll
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\RobotExec\bin\Debug\RobotExecLogic.pdb
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\RobotExec\bin\Debug\RobotExecDAL.pdb
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\RobotExec\obj\Debug\RobotExec.csproj.AssemblyReference.cache
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\RobotExec\obj\Debug\RobotExec.Properties.Resources.resources
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\RobotExec\obj\Debug\RobotExec.csproj.GenerateResource.cache
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\RobotExec\obj\Debug\RobotExec.csproj.CoreCompileInputs.cache
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\RobotExec\obj\Debug\RobotExec.csproj.CopyComplete
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\RobotExec\obj\Debug\RobotExec.exe
-F:\Robot Documentador\amadeuslatam.mbo.automateddocument\RobotExec\obj\Debug\RobotExec.pdb
