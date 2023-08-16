@@ -136,6 +136,13 @@ namespace AmadeusLATAM.MBO.AutomatedDocuments.Entities
             get { return _pTaxes; }
             set { _pTaxes = value; }
         }
+        private string _pTaxesNT;
+
+        public string PTaxesNT
+        {
+            get { return _pTaxesNT; }
+            set { _pTaxesNT = value; }
+        }
         private string _pFareBasisFlag;
 
         public string PFareBasisFlag
@@ -171,7 +178,7 @@ namespace AmadeusLATAM.MBO.AutomatedDocuments.Entities
             get { return _pMiscInfo; }
             set { _pMiscInfo = value; }
         }
-        
+
         private string _pRFound;
 
         public string PRFound
@@ -228,6 +235,13 @@ namespace AmadeusLATAM.MBO.AutomatedDocuments.Entities
             get { return _pFOPSimple; }
             set { _pFOPSimple = value; }
         }
+        private string _pFOPSimpleNT;
+
+        public string PFOPSimpleNT
+        {
+            get { return _pFOPSimpleNT; }
+            set { _pFOPSimpleNT = value; }
+        }
         private string _pFOPExchange;
 
         public string PFOPExchange
@@ -251,14 +265,14 @@ namespace AmadeusLATAM.MBO.AutomatedDocuments.Entities
         }
 
         private string _prizes;
-        
+
         public string prizes
         {
             get { return _prizes; }
             set { _prizes = value; }
         }
 
-             
+
         private string _pFOID;
 
         public string PFOID
@@ -302,7 +316,7 @@ namespace AmadeusLATAM.MBO.AutomatedDocuments.Entities
                 string PathL = Path.Combine(System.IO.Directory.GetCurrentDirectory().ToString(), @"XMLFiles\RegExpressions1A.xml");
                 XDocument xdoc = XDocument.Load(PathL);
 
-                var regx = from regxs in xdoc.Descendants("RegExpressions").Elements()                          
+                var regx = from regxs in xdoc.Descendants("RegExpressions").Elements()
                            select regxs;
 
 
@@ -364,6 +378,9 @@ namespace AmadeusLATAM.MBO.AutomatedDocuments.Entities
                         case "pTaxes":
                             _pTaxes = itemRegx.Value;
                             break;
+                        case "pTaxesNT":
+                            _pTaxesNT = itemRegx.Value;
+                            break;
                         case "pFareBasisFlag":
                             _pFareBasisFlag = itemRegx.Value;
                             break;
@@ -403,6 +420,9 @@ namespace AmadeusLATAM.MBO.AutomatedDocuments.Entities
                         case "pFOPSimple":
                             _pFOPSimple = itemRegx.Value;
                             break;
+                        case "pFOPSimpleNT":
+                            _pFOPSimpleNT = itemRegx.Value;
+                            break;
                         case "pFOPExchange":
                             _pFOPExchange = itemRegx.Value;
                             break;
@@ -430,14 +450,14 @@ namespace AmadeusLATAM.MBO.AutomatedDocuments.Entities
                         case "pRecordLocatorCias":
                             _pRecordLocatorCias = itemRegx.Value;
                             break;
-                    }                 
+                    }
                 }
 
             }
             catch (Exception ex)
-            {   
+            {
                 throw ex;
-            }        
+            }
         }
     }
 }
