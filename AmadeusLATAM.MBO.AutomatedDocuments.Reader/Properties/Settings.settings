@@ -3,7 +3,7 @@
   <Profiles />
   <Settings>
     <Setting Name="AmadeusLATAM_CDS_TurismoMASO_Reader_TRMServicio_TCRMServicesWebService" Type="(Web Service URL)" Scope="Application">
-      <Value Profile="(Default)">http://10.172.14.199:8183/SuperfinancieraWebServiceTRM/TCRMServicesWebService/TCRMServicesWebService</Value>
+      <Value Profile="(Default)">https://www.superfinanciera.gov.co/SuperfinancieraWebServiceTRM/TCRMServicesWebService/TCRMServicesWebService?wsdl</Value>
     </Setting>
   </Settings>
 </SettingsFile>

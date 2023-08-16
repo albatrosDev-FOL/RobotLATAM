@@ -725,7 +725,7 @@ namespace AmadeusLATAM.MBO.AutomatedDocuments.Reader
                                 trmDay = Convert.ToDecimal(x.value);
                             }
                         }
-                        catch (Exception)
+                        catch (Exception ex)
                         {
                             trm = rm.GetTRM(fileCheck, true);
                         }
@@ -819,6 +819,8 @@ namespace AmadeusLATAM.MBO.AutomatedDocuments.Reader
                 
                 MatchCollection taxesMatch = regTaxes.Matches(matchKFTF.Groups["issue"].Value);
                 List<Tax> lstTax = new List<Tax>();
+                string impuesto ="";
+                int lengthImpuesto = 0;
 
                 if (taxesMatch.Count > 0)
                 {
@@ -832,31 +834,45 @@ namespace AmadeusLATAM.MBO.AutomatedDocuments.Reader
 
                         if (item.Value.Contains("COP") || item.Value.Contains("USD") || item.Value.Contains("EUR"))
                         {
-                            if (item.Groups["taxc"].Value.ToUpper().Contains("YN"))
+                            if (eRecord.AirOptionNumber == "NT" && !IsNumeric(item.Groups["taxa"].Value))
+                            {
+                                lengthImpuesto = item.Groups["taxa"].Value.Substring(0, item.Groups["taxa"].Value.Length - 3).Length;
+                            }
+
+                            if (lengthImpuesto >= 9)
+                            {
+                                impuesto = item.Groups["taxa"].Value.Substring(item.Groups["taxa"].Value.Length - 3, 2);
+                            }
+                            else
+                            {
+                                impuesto = item.Groups["taxc"].Value;
+                            }
+
+                            if (impuesto.ToUpper().Contains("YN"))
                             {
                                 if (eRecord.AirOptionNumber == "NT" && !IsNumeric(item.Groups["taxa"].Value))
                                 {
-                                    eFare.Tax1 = item.Groups["taxc"].Value;
+                                    eFare.Tax1 = impuesto;
                                     eFare.Value1 += decimal.Parse(item.Groups["taxa"].Value.Substring(0, item.Groups["taxa"].Value.Length-3), CultureInfo.InvariantCulture);
                                 }
                                 else
                                 {
-                                    eFare.Tax1 = item.Groups["taxc"].Value;
+                                    eFare.Tax1 = impuesto;
                                     eFare.Value1 += decimal.Parse(item.Groups["taxa"].Value, CultureInfo.InvariantCulture);
                                 }
                                
                             }
 
-                            else if (item.Groups["taxc"].Value.ToUpper().Contains("YQ"))
+                            else if (impuesto.ToUpper().Contains("YQ"))
                             {
                                 if (eRecord.AirOptionNumber == "NT" && !IsNumeric(item.Groups["taxa"].Value))
                                 {
-                                    eFare.Tax3 = item.Groups["taxc"].Value;
+                                    eFare.Tax3 = impuesto;
                                     eFare.Value3 += decimal.Parse(item.Groups["taxa"].Value.Substring(0, item.Groups["taxa"].Value.Length - 3), CultureInfo.InvariantCulture);
                                 }
                                 else
                                 {
-                                    eFare.Tax3 = item.Groups["taxc"].Value;
+                                    eFare.Tax3 = impuesto;
                                     eFare.Value3 += decimal.Parse(item.Groups["taxa"].Value, CultureInfo.InvariantCulture);
                                 }
                                 
@@ -892,7 +908,7 @@ namespace AmadeusLATAM.MBO.AutomatedDocuments.Reader
                             {
                                 eTax.TaxAmount = decimal.Parse(item.Groups["taxa"].Value, CultureInfo.InvariantCulture);
                             }                            
-                            eTax.TaxCode = item.Groups["taxc"].Value;
+                            eTax.TaxCode = impuesto;
 
                             lstTax.Add(eTax);
                         }

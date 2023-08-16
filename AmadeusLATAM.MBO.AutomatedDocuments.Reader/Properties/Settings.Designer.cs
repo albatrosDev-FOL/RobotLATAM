@@ -26,8 +26,8 @@ namespace AmadeusLATAM.CDS.TurismoMASO_Reader.Properties {
         [global::System.Configuration.ApplicationScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.SpecialSettingAttribute(global::System.Configuration.SpecialSetting.WebServiceUrl)]
-        [global::System.Configuration.DefaultSettingValueAttribute("http://10.172.14.199:8183/SuperfinancieraWebServiceTRM/TCRMServicesWebService/TCR" +
-            "MServicesWebService")]
+        [global::System.Configuration.DefaultSettingValueAttribute("https://www.superfinanciera.gov.co/SuperfinancieraWebServiceTRM/TCRMServicesWebSe" +
+            "rvice/TCRMServicesWebService?wsdl")]
         public string AmadeusLATAM_CDS_TurismoMASO_Reader_TRMServicio_TCRMServicesWebService {
             get {
                 return ((string)(this["AmadeusLATAM_CDS_TurismoMASO_Reader_TRMServicio_TCRMServicesWebService"]));
