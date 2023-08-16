@@ -28,3 +28,11 @@ F:\Repositorio\Robot 4.1\Robot 4.1\robot-documentador\AutomatedDocuments\Amadeus
 F:\Repositorio\Robot 4.1\Robot 4.1\robot-documentador\AutomatedDocuments\AmadeusLATAM.MBO.AutomatedDocuments.TextReader\obj\Debug\AmadeusLATAM.MBO.AutomatedDocuments.Sabre.TextReader.csproj.CopyComplete
 F:\Repositorio\Robot 4.1\Robot 4.1\robot-documentador\AutomatedDocuments\AmadeusLATAM.MBO.AutomatedDocuments.TextReader\obj\Debug\TextReader.dll
 F:\Repositorio\Robot 4.1\Robot 4.1\robot-documentador\AutomatedDocuments\AmadeusLATAM.MBO.AutomatedDocuments.TextReader\obj\Debug\TextReader.pdb
+F:\Robot Documentador\amadeuslatam.mbo.automateddocument\AmadeusLATAM.MBO.AutomatedDocuments.TextReader\bin\Debug\TextReader.dll
+F:\Robot Documentador\amadeuslatam.mbo.automateddocument\AmadeusLATAM.MBO.AutomatedDocuments.TextReader\bin\Debug\TextReader.pdb
+F:\Robot Documentador\amadeuslatam.mbo.automateddocument\AmadeusLATAM.MBO.AutomatedDocuments.TextReader\bin\Debug\Ciloci.Flee.dll
+F:\Robot Documentador\amadeuslatam.mbo.automateddocument\AmadeusLATAM.MBO.AutomatedDocuments.TextReader\obj\Debug\AmadeusLATAM.MBO.AutomatedDocuments.Sabre.TextReader.csproj.CoreCompileInputs.cache
+F:\Robot Documentador\amadeuslatam.mbo.automateddocument\AmadeusLATAM.MBO.AutomatedDocuments.TextReader\obj\Debug\AmadeusLATAM.MBO.AutomatedDocuments.Sabre.TextReader.csproj.CopyComplete
+F:\Robot Documentador\amadeuslatam.mbo.automateddocument\AmadeusLATAM.MBO.AutomatedDocuments.TextReader\obj\Debug\TextReader.dll
+F:\Robot Documentador\amadeuslatam.mbo.automateddocument\AmadeusLATAM.MBO.AutomatedDocuments.TextReader\obj\Debug\TextReader.pdb
+F:\Robot Documentador\amadeuslatam.mbo.automateddocument\AmadeusLATAM.MBO.AutomatedDocuments.TextReader\obj\Debug\AmadeusLATAM.MBO.AutomatedDocuments.Sabre.TextReader.csproj.AssemblyReference.cache

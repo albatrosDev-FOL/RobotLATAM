@@ -1,0 +1,71 @@
+﻿<?xml version="1.0"?>
+<doc>
+<assembly>
+<name>
+AmadeusLATAM.MBO.AutomatedDocuments.Invoice
+</name>
+</assembly>
+<members>
+<member name="T:AmadeusLATAM.MBO.AutomatedDocuments.Invoice.My.Resources.Resources">
+<summary>
+  Clase de recurso fuertemente tipado, para buscar cadenas traducidas, etc.
+</summary>
+</member>
+<member name="P:AmadeusLATAM.MBO.AutomatedDocuments.Invoice.My.Resources.Resources.ResourceManager">
+<summary>
+  Devuelve la instancia de ResourceManager almacenada en caché utilizada por esta clase.
+</summary>
+</member>
+<member name="P:AmadeusLATAM.MBO.AutomatedDocuments.Invoice.My.Resources.Resources.Culture">
+<summary>
+  Reemplaza la propiedad CurrentUICulture del subproceso actual para todas las
+  búsquedas de recursos mediante esta clase de recurso fuertemente tipado.
+</summary>
+</member>
+<member name="M:AmadeusLATAM.MBO.AutomatedDocuments.Invoice.clsInvoice.GenerateCUFEV2(DB_Component_V2.DataBaseCompV2.clsDbOperation,System.Boolean,System.String@,System.Int32)">
+ <summary>
+ Genera el CUFE de una factura teniendo en cuneta una transaccion
+ </summary>
+ <param name="odb"></param>
+ <returns></returns>
+</member>
+<member name="M:AmadeusLATAM.MBO.AutomatedDocuments.Invoice.clsInvoice.GeneraCUFE(System.Int32,System.String,DB_Component_V2.DataBaseCompV2.clsDbOperation,System.String@,System.String@,System.Int32)">
+ <summary>
+ Genera el cufe de una factura
+ </summary>
+ <param name="InvoiceID"></param>
+ <param name="numberInvoice"></param>
+ <returns></returns>
+</member>
+<member name="M:AmadeusLATAM.MBO.AutomatedDocuments.Invoice.clsInvoice.establishConnection(IntegraServices.Mercado.SvcElectronicBilling@,System.Data.DataSet@)">
+ <summary>
+ Establece la conexion con el servicio para revisar su estado
+ </summary>
+ <param name="svcService"></param>
+ <param name="dsSupplier"></param>
+ <returns></returns>
+</member>
+<member name="M:AmadeusLATAM.MBO.AutomatedDocuments.Invoice.clsInvoice.DefineSupplierEB(System.Int32,System.Boolean,System.Data.DataSet,IntegraServices.Mercado.SvcElectronicBilling,DB_Component_V2.DataBaseCompV2.clsDbOperation)">
+ <summary>
+ Instacia el servicio del proveedor a utilizar
+ </summary>
+ <param name="documentId"></param>
+ <param name="invoice"></param>
+ <param name="dsSupplier"></param>
+ <param name="svcService"></param>
+</member>
+<member name="M:AmadeusLATAM.MBO.AutomatedDocuments.Invoice.clsInvoice.generateQrImage(System.Int32,System.String)">
+ <summary>
+ Genera el QR de una factura
+ </summary>
+ <param name="numberFactura"></param>
+</member>
+<member name="M:AmadeusLATAM.MBO.AutomatedDocuments.Invoice.clsInvoice.generateGraphicRepresentation(System.Int32,System.Byte[],System.Boolean,System.Int32)">
+ <summary>
+ Envia la representacion grafica de una factura
+ </summary>
+ <param name="type"></param>
+ <param name="archivo"></param>
+</member>
+</members>
+</doc>

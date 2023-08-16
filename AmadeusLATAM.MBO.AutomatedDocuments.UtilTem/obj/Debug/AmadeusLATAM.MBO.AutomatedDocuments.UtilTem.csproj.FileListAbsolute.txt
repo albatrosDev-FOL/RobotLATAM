@@ -14,3 +14,9 @@ F:\Repositorio\Robot 4.1\Robot 4.1\robot-documentador\AutomatedDocuments\Amadeus
 F:\Repositorio\Robot 4.1\Robot 4.1\robot-documentador\AutomatedDocuments\AmadeusLATAM.MBO.AutomatedDocuments.UtilTem\obj\Debug\AmadeusLATAM.MBO.AutomatedDocuments.UtilTem.csproj.CoreCompileInputs.cache
 F:\Repositorio\Robot 4.1\Robot 4.1\robot-documentador\AutomatedDocuments\AmadeusLATAM.MBO.AutomatedDocuments.UtilTem\obj\Debug\AmadeusLATAM.MBO.AutomatedDocuments.UtilTem.dll
 F:\Repositorio\Robot 4.1\Robot 4.1\robot-documentador\AutomatedDocuments\AmadeusLATAM.MBO.AutomatedDocuments.UtilTem\obj\Debug\AmadeusLATAM.MBO.AutomatedDocuments.UtilTem.pdb
+F:\Robot Documentador\amadeuslatam.mbo.automateddocument\AmadeusLATAM.MBO.AutomatedDocuments.UtilTem\bin\Debug\AmadeusLATAM.MBO.AutomatedDocuments.UtilTem.dll
+F:\Robot Documentador\amadeuslatam.mbo.automateddocument\AmadeusLATAM.MBO.AutomatedDocuments.UtilTem\bin\Debug\AmadeusLATAM.MBO.AutomatedDocuments.UtilTem.pdb
+F:\Robot Documentador\amadeuslatam.mbo.automateddocument\AmadeusLATAM.MBO.AutomatedDocuments.UtilTem\obj\Debug\AmadeusLATAM.MBO.AutomatedDocuments.UtilTem.csproj.CoreCompileInputs.cache
+F:\Robot Documentador\amadeuslatam.mbo.automateddocument\AmadeusLATAM.MBO.AutomatedDocuments.UtilTem\obj\Debug\AmadeusLATAM.MBO.AutomatedDocuments.UtilTem.dll
+F:\Robot Documentador\amadeuslatam.mbo.automateddocument\AmadeusLATAM.MBO.AutomatedDocuments.UtilTem\obj\Debug\AmadeusLATAM.MBO.AutomatedDocuments.UtilTem.pdb
+F:\Robot Documentador\amadeuslatam.mbo.automateddocument\AmadeusLATAM.MBO.AutomatedDocuments.UtilTem\obj\Debug\AmadeusLATAM.MBO.AutomatedDocuments.UtilTem.csproj.AssemblyReference.cache

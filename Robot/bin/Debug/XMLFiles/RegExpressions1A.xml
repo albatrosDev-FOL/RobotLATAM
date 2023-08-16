@@ -53,6 +53,9 @@
   <RegEX name="pTaxes">
     <![CDATA[(?<taxfld>\s(?<tcurr>[A-Z]{3})(?<taxa>\d+(\.\d+)?\s+?)(?<taxc>\w{2}))]]>
   </RegEX>
+  <RegEX name="pTaxesNT">
+    <![CDATA[(?<taxfld>\s(?<tcurr>[A-Z]{3})(?<taxa>\w+(\.\w+)?\s+?)(?<taxc>\w{2}))]]>
+  </RegEX>
   <RegEX name="pFareBasisFlag">
     <![CDATA[([NULL|\n|\s]M-(?<fbasis>\w.*))]]>
   </RegEX>
@@ -91,6 +94,9 @@
   </RegEX>
   <RegEX name="pFOPSimple">
     <![CDATA[[NULL|\n|\s]FP(?<fop>(?<fopcash>CASH)?(?<fopCC>\+?CC((?<frach>\w{2})(?<trjtnbr>[A-Z0-9]{14,20})\/(?<exp>\d{4,10})(\*\w+)?\/(?<amtinfo>(?<crrtype>[A-Z]{3})(?<amt>\d+(\.\d+)?)\/)?(?<aprnbr>\w+))?)?)]]>
+  </RegEX>
+  <RegEX name="pFOPSimpleNT">
+    <![CDATA[[NULL|\n|\s]FP(?<fop>(?<fopcash>CASH)?(?<fopCC>\+?CC((?<frach>\w{2})(?<trjtnbr>[A-Z0-9]{10,25})\/(?<exp>\d{4,10}))?)?)]]>
   </RegEX>
   <RegEX name="pFOPExchange">
     <![CDATA[[NULL|\n|\s](?<fopEx>FPO\/\w*\+?\w*?\+\/(?<fop>(?<fopcash>CASH)?(?<fopCC>\+?CC((?<frach>\w{2})(?<trjtnbr>[A-Z0-9]{14,20})\/(?<exp>\d{4,10})(\*\w+)?\/(?<amtinfo>(?<crrtype>[A-Z]{3})(?<amt>\d+(\.\d+)?)\/)?(?<aprnbr>\w+))?)?))]]>

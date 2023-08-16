@@ -136,6 +136,13 @@ namespace AmadeusLATAM.MBO.AutomatedDocuments.Entities
             get { return _pTaxes; }
             set { _pTaxes = value; }
         }
+        private string _pTaxesNT;
+
+        public string PTaxesNT
+        {
+            get { return _pTaxesNT; }
+            set { _pTaxesNT = value; }
+        }
         private string _pFareBasisFlag;
 
         public string PFareBasisFlag
@@ -227,6 +234,13 @@ namespace AmadeusLATAM.MBO.AutomatedDocuments.Entities
         {
             get { return _pFOPSimple; }
             set { _pFOPSimple = value; }
+        }
+        private string _pFOPSimpleNT;
+
+        public string PFOPSimpleNT
+        {
+            get { return _pFOPSimpleNT; }
+            set { _pFOPSimpleNT = value; }
         }
         private string _pFOPExchange;
 
@@ -364,6 +378,9 @@ namespace AmadeusLATAM.MBO.AutomatedDocuments.Entities
                         case "pTaxes":
                             _pTaxes = itemRegx.Value;
                             break;
+                        case "pTaxesNT":
+                            _pTaxesNT = itemRegx.Value;
+                            break;
                         case "pFareBasisFlag":
                             _pFareBasisFlag = itemRegx.Value;
                             break;
@@ -402,6 +419,9 @@ namespace AmadeusLATAM.MBO.AutomatedDocuments.Entities
                             break;
                         case "pFOPSimple":
                             _pFOPSimple = itemRegx.Value;
+                            break;
+                        case "pFOPSimpleNT":
+                            _pFOPSimpleNT = itemRegx.Value;
                             break;
                         case "pFOPExchange":
                             _pFOPExchange = itemRegx.Value;

@@ -31,3 +31,11 @@ F:\Repositorio\Robot 4.1\Robot 4.1\robot-documentador\AutomatedDocuments\DB_COMP
 F:\Repositorio\Robot 4.1\Robot 4.1\robot-documentador\AutomatedDocuments\DB_COMPONENT_V2\obj\x86\Debug\DB_Component_V2.vbproj.CopyComplete
 F:\Repositorio\Robot 4.1\Robot 4.1\robot-documentador\AutomatedDocuments\DB_COMPONENT_V2\obj\x86\Debug\DB_Component_V2.dll
 F:\Repositorio\Robot 4.1\Robot 4.1\robot-documentador\AutomatedDocuments\DB_COMPONENT_V2\obj\x86\Debug\DB_Component_V2.pdb
+F:\Robot Documentador\amadeuslatam.mbo.automateddocument\DB_COMPONENT_V2\bin\x86\Debug\DB_Component_V2.dll
+F:\Robot Documentador\amadeuslatam.mbo.automateddocument\DB_COMPONENT_V2\bin\x86\Debug\DB_Component_V2.pdb
+F:\Robot Documentador\amadeuslatam.mbo.automateddocument\DB_COMPONENT_V2\bin\x86\Debug\Integra_Base.dll
+F:\Robot Documentador\amadeuslatam.mbo.automateddocument\DB_COMPONENT_V2\bin\x86\Debug\QRCoder.dll
+F:\Robot Documentador\amadeuslatam.mbo.automateddocument\DB_COMPONENT_V2\obj\x86\Debug\DB_Component_V2.vbproj.CoreCompileInputs.cache
+F:\Robot Documentador\amadeuslatam.mbo.automateddocument\DB_COMPONENT_V2\obj\x86\Debug\DB_Component_V2.vbproj.CopyComplete
+F:\Robot Documentador\amadeuslatam.mbo.automateddocument\DB_COMPONENT_V2\obj\x86\Debug\DB_Component_V2.dll
+F:\Robot Documentador\amadeuslatam.mbo.automateddocument\DB_COMPONENT_V2\obj\x86\Debug\DB_Component_V2.pdb

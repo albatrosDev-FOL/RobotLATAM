@@ -26,3 +26,13 @@ F:\Repositorio\Robot 4.1\Robot 4.1\robot-documentador\AutomatedDocuments\RobotEx
 F:\Repositorio\Robot 4.1\Robot 4.1\robot-documentador\AutomatedDocuments\RobotExecDAL\obj\Debug\RobotExecDAL.csproj.CopyComplete
 F:\Repositorio\Robot 4.1\Robot 4.1\robot-documentador\AutomatedDocuments\RobotExecDAL\obj\Debug\RobotExecDAL.dll
 F:\Repositorio\Robot 4.1\Robot 4.1\robot-documentador\AutomatedDocuments\RobotExecDAL\obj\Debug\RobotExecDAL.pdb
+F:\Robot Documentador\amadeuslatam.mbo.automateddocument\RobotExecDAL\bin\Debug\RobotExecDAL.dll
+F:\Robot Documentador\amadeuslatam.mbo.automateddocument\RobotExecDAL\bin\Debug\RobotExecDAL.pdb
+F:\Robot Documentador\amadeuslatam.mbo.automateddocument\RobotExecDAL\bin\Debug\Microsoft.Practices.EnterpriseLibrary.Common.dll
+F:\Robot Documentador\amadeuslatam.mbo.automateddocument\RobotExecDAL\bin\Debug\Microsoft.Practices.EnterpriseLibrary.Data.dll
+F:\Robot Documentador\amadeuslatam.mbo.automateddocument\RobotExecDAL\bin\Debug\Microsoft.Practices.ObjectBuilder.dll
+F:\Robot Documentador\amadeuslatam.mbo.automateddocument\RobotExecDAL\obj\Debug\RobotExecDAL.csproj.CoreCompileInputs.cache
+F:\Robot Documentador\amadeuslatam.mbo.automateddocument\RobotExecDAL\obj\Debug\RobotExecDAL.csproj.CopyComplete
+F:\Robot Documentador\amadeuslatam.mbo.automateddocument\RobotExecDAL\obj\Debug\RobotExecDAL.dll
+F:\Robot Documentador\amadeuslatam.mbo.automateddocument\RobotExecDAL\obj\Debug\RobotExecDAL.pdb
+F:\Robot Documentador\amadeuslatam.mbo.automateddocument\RobotExecDAL\obj\Debug\RobotExecDAL.csproj.AssemblyReference.cache
