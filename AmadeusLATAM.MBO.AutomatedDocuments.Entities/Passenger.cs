@@ -127,6 +127,14 @@ namespace AmadeusLATAM.MBO.AutomatedDocuments.Entities
             set { _tickets = value; }
         }
 
+        private List<Ancillary> _ancillaries;
+
+        public List<Ancillary> Ancillaries
+        {
+            get { return _ancillaries; }
+            set { _ancillaries = value; }
+        }
+
         //Miscelaneos
         private List<Miscelaneo> _miscelaneos;
 

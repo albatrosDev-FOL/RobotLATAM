@@ -1508,6 +1508,47 @@ namespace AmadeusLATAM.MBO.AutomatedDocuments.Utilities
                         decimal FWT = 0; //Fare With Taxes
                         decimal FWTIMRAIR = 0;
                         FileDetailId = 0;
+
+                        #region ancillaries
+                        if (itemPassenger.Ancillaries != null)
+                        {
+                            foreach (Ancillary ancillary in itemPassenger.Ancillaries)
+                            {
+                                FileDetailsCheck FileDetails = new FileDetailsCheck();
+                                FileDetails.CEmyId = EmploID;
+                                FileDetails.ReferenceValue = oSaveFile.RM_ReferenceValue;
+                                string Name = string.Empty;
+                                string LastName = string.Empty;
+
+                                if (itemPassenger.PassengerName.Contains("/"))
+                                {
+                                    Name = itemPassenger.PassengerName.Split(new string[] { "/" }, StringSplitOptions.RemoveEmptyEntries)[1];
+                                    LastName = itemPassenger.PassengerName.Split(new string[] { "/" }, StringSplitOptions.RemoveEmptyEntries)[0];
+                                }
+
+                                else
+                                {
+                                    Name = itemPassenger.PassengerName;
+                                }
+
+                                FileDetails.PaxFirstName = Name;
+                                FileDetails.PaxLastName = LastName;
+                                FileDetails.IsAir = true;
+                                FileDetails.PriceRefID = null;
+                                FileDetails.PaxType = itemPassenger.PassengerType;
+                                FileDetails.ProductStateId = 2;
+                                FileDetails.Fare = ancillary.Fare.BaseFare;
+                                FileDetails.FareWithTaxes = ancillary.Fare.Total;
+                                FileDetails.AmadeusValidationValue = "Ancillary";
+                                FileDetails.TourCode = itemPassenger.TourCode;
+                                FileDetails.ProductId = 3;
+                                FileDetails.SupplierId = this.ValidateSupplierData(ancillary.IataCode, ancillary.CarrierCode);
+
+                                FileDetails.FileDetailId = FileDetailId = FileDetailIdAIRWithIMR = System.Convert.ToInt32(RM_DAL.InsertFileDetailData(FileDetails, oSaveFile));
+                            }
+                        }
+                        #endregion
+
                         #region tkts
                         if (itemPassenger.Tickets != null)
                         {
@@ -1542,13 +1583,9 @@ namespace AmadeusLATAM.MBO.AutomatedDocuments.Utilities
                                         if (int.TryParse(item.RemarkText.Split('/')[1], out n))
                                             FileDetails.PriceRefID = Convert.ToInt32(n);
                                         else FileDetails.PriceRefID = RM_DAL.OnlineAngencyConfig().Tables[0].Rows[0].Field<Int32>("priceref");
-
-
                                     }
 
                                 }
-
-
 
                                 if (isVenezuela)
                                 {
@@ -1581,9 +1618,6 @@ namespace AmadeusLATAM.MBO.AutomatedDocuments.Utilities
                                 if (FileDetails.LowFare == null)
                                     if (!oSaveFile.DocIssuesOptional.ContainsKey(12))
                                         oSaveFile.DocIssuesOptional.Add(12, "");
-
-
-
 
                                 FileDetails.PaxType = itemPassenger.PassengerType;
                                 FileDetails.AmadeusValidationValue = string.Format("{0}-{1}", itemTicket.TicketNumber.Substring(0, 4), itemTicket.TicketNumber.Substring(4, 6));
@@ -1677,10 +1711,6 @@ namespace AmadeusLATAM.MBO.AutomatedDocuments.Utilities
                                 if (FileDetails.PriceRefID == null)
 
                                     FileDetails.PriceRefID = RM_DAL.OnlineAngencyConfig().Tables[0].Rows[0].Field<Int32>("priceref");
-
-
-
-
 
                                 if (FileDetails.PriceRefID < 1 || FileDetails.PriceRefID > 3)
                                 {

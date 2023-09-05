@@ -35,7 +35,7 @@ namespace AmadeusLATAM.MBO.AutomatedDocuments.Reader
         List<Miscelaneo> lstMics = new List<Miscelaneo>();
         bool isVoid = false;
         string CurrencyTypeCode = string.Empty;
-        
+
         public Reader()
         {
             try
@@ -73,6 +73,7 @@ namespace AmadeusLATAM.MBO.AutomatedDocuments.Reader
             eRecord.NumFiles = ValidateNumFiles(airText);
             eRecord.NumTotalFile = ValidateNumTotalFiles(airText);
             eRecord.Passengers = GetPassagerInfo(airText);
+            AssignAncillariesToPax();
             AssignTicketsToPax();
             AssignMiscToPax();
             eRecord.Seats = GetSeats(airText, eRecord.AirSegments);
@@ -148,6 +149,21 @@ namespace AmadeusLATAM.MBO.AutomatedDocuments.Reader
             else
                 De = "0";
             return Convert.ToInt32(De);
+        }
+
+        private void AssignAncillariesToPax()
+        {
+            var ancillaries = this.GetAncillaries(airText);
+
+            if (ancillaries.Count > 0)
+            {
+                foreach (Passenger passenger in eRecord.Passengers)
+                {
+                    var passengerAncillaries = ancillaries.Where(a => a.PassengerId == passenger.PassengerNumber).ToList();
+
+                    passenger.Ancillaries = passengerAncillaries;
+                }
+            }
         }
 
         private void AssignTicketsToPax()
@@ -713,7 +729,7 @@ namespace AmadeusLATAM.MBO.AutomatedDocuments.Reader
             {
                 if (eRecord.AirOptionNumber == "NT")
                 {
-                    if (tktType ==  "I")
+                    if (tktType == "I")
                     {
                         try
                         {
@@ -776,7 +792,7 @@ namespace AmadeusLATAM.MBO.AutomatedDocuments.Reader
                         eFare.Total = decimal.Parse(match.Groups["totmt"].Value.Trim(), CultureInfo.InvariantCulture);
                         eFare.FareCalculation = FareCalculation(input);
                     }
-                    
+
                 }
                 else
                 {
@@ -790,7 +806,7 @@ namespace AmadeusLATAM.MBO.AutomatedDocuments.Reader
                     eFare.Total = decimal.Parse(match.Groups["totmt"].Value.Trim(), CultureInfo.InvariantCulture);
                     eFare.FareCalculation = FareCalculation(input);
                 }
-                
+
 
             }
 
@@ -816,20 +832,20 @@ namespace AmadeusLATAM.MBO.AutomatedDocuments.Reader
                 {
                     regTaxes = new Regex(pTaxes, RegexOptions.Multiline);
                 }
-                
+
                 MatchCollection taxesMatch = regTaxes.Matches(matchKFTF.Groups["issue"].Value);
                 List<Tax> lstTax = new List<Tax>();
-                string impuesto ="";
+                string impuesto = "";
                 int lengthImpuesto = 0;
 
                 if (taxesMatch.Count > 0)
                 {
-                  
+
                     decimal taxesSum = 0;
 
                     foreach (Match item in taxesMatch)
                     {
-                                                
+
                         Tax eTax = new Tax();
 
                         if (item.Value.Contains("COP") || item.Value.Contains("USD") || item.Value.Contains("EUR"))
@@ -853,14 +869,14 @@ namespace AmadeusLATAM.MBO.AutomatedDocuments.Reader
                                 if (eRecord.AirOptionNumber == "NT" && !IsNumeric(item.Groups["taxa"].Value))
                                 {
                                     eFare.Tax1 = impuesto;
-                                    eFare.Value1 += decimal.Parse(item.Groups["taxa"].Value.Substring(0, item.Groups["taxa"].Value.Length-3), CultureInfo.InvariantCulture);
+                                    eFare.Value1 += decimal.Parse(item.Groups["taxa"].Value.Substring(0, item.Groups["taxa"].Value.Length - 3), CultureInfo.InvariantCulture);
                                 }
                                 else
                                 {
                                     eFare.Tax1 = impuesto;
                                     eFare.Value1 += decimal.Parse(item.Groups["taxa"].Value, CultureInfo.InvariantCulture);
                                 }
-                               
+
                             }
 
                             else if (impuesto.ToUpper().Contains("YQ"))
@@ -875,7 +891,7 @@ namespace AmadeusLATAM.MBO.AutomatedDocuments.Reader
                                     eFare.Tax3 = impuesto;
                                     eFare.Value3 += decimal.Parse(item.Groups["taxa"].Value, CultureInfo.InvariantCulture);
                                 }
-                                
+
                             }
 
                             else
@@ -893,7 +909,7 @@ namespace AmadeusLATAM.MBO.AutomatedDocuments.Reader
                                 {
                                     taxesSum = taxesSum + decimal.Parse(item.Groups["taxa"].Value, CultureInfo.InvariantCulture);
                                 }
-                                
+
                                 eFare.Tax2 = "XT";
                                 eFare.Value2 = taxesSum;
                             }
@@ -902,12 +918,12 @@ namespace AmadeusLATAM.MBO.AutomatedDocuments.Reader
 
                             if (eRecord.AirOptionNumber == "NT" && !IsNumeric(item.Groups["taxa"].Value))
                             {
-                                eTax.TaxAmount =  decimal.Parse(item.Groups["taxa"].Value.Substring(0, item.Groups["taxa"].Value.Length - 3), CultureInfo.InvariantCulture);
+                                eTax.TaxAmount = decimal.Parse(item.Groups["taxa"].Value.Substring(0, item.Groups["taxa"].Value.Length - 3), CultureInfo.InvariantCulture);
                             }
                             else
                             {
                                 eTax.TaxAmount = decimal.Parse(item.Groups["taxa"].Value, CultureInfo.InvariantCulture);
-                            }                            
+                            }
                             eTax.TaxCode = impuesto;
 
                             lstTax.Add(eTax);
@@ -916,7 +932,7 @@ namespace AmadeusLATAM.MBO.AutomatedDocuments.Reader
                         eFare.Taxes = lstTax;
                     }
 
-                        
+
                 }
                 else
                 {
@@ -1529,6 +1545,35 @@ namespace AmadeusLATAM.MBO.AutomatedDocuments.Reader
             return commisionValue;
         }
 
+        private List<Ancillary> GetAncillaries(string input)
+        {
+            var ancillaries = new List<Ancillary>();
+            string pattern = @"(?m)^EMD(?<id>\d+);.*$";
+            Regex regex = new Regex(pattern);
+            MatchCollection matches = regex.Matches(input);
+
+            foreach (Match match in matches)
+            {
+                var ancillary = new Ancillary
+                {
+                    Id = match.Groups["id"].Value,
+                    Description = match.Groups["description"].Value,
+                    Fare = new Fare 
+                    { 
+                        EquivalenteFare = 68200,
+                        Total = 81200
+                    },
+                    PassengerId = 1,
+                    IataCode = "134",
+                    CarrierCode = "AV"
+                };
+
+                ancillaries.Add(ancillary);
+            }
+
+            return ancillaries;
+        }
+
         private List<Ticket> GetTickets(string input)
         {
             List<AmadeusLATAM.MBO.AutomatedDocuments.Entities.Ticket> lstTickets = new List<Ticket>();
@@ -1539,9 +1584,6 @@ namespace AmadeusLATAM.MBO.AutomatedDocuments.Reader
             MatchCollection ticketMatch = reg.Matches(input);
 
             if (ticketMatch.Count > 0)
-
-
-
             {
                 int i = eRecord.AirSegments.Count;
                 string clases = string.Empty;
@@ -1645,7 +1687,7 @@ namespace AmadeusLATAM.MBO.AutomatedDocuments.Reader
             Regex reg;
             if (eRecord.AirOptionNumber == "NT")
             {
-                reg = new Regex(pFOPSimpleNT, RegexOptions.Multiline);                
+                reg = new Regex(pFOPSimpleNT, RegexOptions.Multiline);
             }
             else
             {
@@ -1789,7 +1831,7 @@ namespace AmadeusLATAM.MBO.AutomatedDocuments.Reader
                 for (int i = 1; i < remakes.Length; i++)
                 {
                     Remark eRemark = new Remark();
-                    eRemark.RemarkText = "RM*"+remakes[i];
+                    eRemark.RemarkText = "RM*" + remakes[i];
                     lstRemarks.Add(eRemark);
                 }
             }
