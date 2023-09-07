@@ -4,7 +4,11 @@ using AmadeusLATAM.MBO.AutomatedDocuments.Common;
 using AmadeusLATAM.MBO.AutomatedDocuments.DAL.Managements;
 using AmadeusLATAM.MBO.AutomatedDocuments.Entities;
 using AmadeusLATAM.MBO.AutomatedDocuments.Invoice;
-using IntegraRCOnline;
+using AmadeusLATAM.MBO.Model;
+using AmadeusLATAM.MBO.Printing;
+using DB_Component_V2.DataBaseCompV2;
+using IntegraUtil;
+using Microsoft.VisualBasic;
 using System;
 using System.Collections.Generic;
 using System.Configuration;
@@ -16,17 +20,6 @@ using System.Text;
 using System.Windows.Forms;
 using System.Xml;
 using System.Xml.Linq;
-using TaFeeCalc;
-
-using CrystalDecisions.CrystalReports.Engine;
-using System.Drawing.Printing;
-using CrystalDecisions.Shared;
-using DB_Component_V2.DataBaseCompV2;
-using System.Collections.ObjectModel;
-using Microsoft.VisualBasic;
-using IntegraUtil;
-using AmadeusLATAM.MBO.Printing;
-using AmadeusLATAM.MBO.Model;
 
 namespace AmadeusLATAM.MBO.AutomatedDocuments.Utilities
 {
@@ -1220,8 +1213,6 @@ namespace AmadeusLATAM.MBO.AutomatedDocuments.Utilities
 
                 }
 
-
-
                 FileCheck oSaveFile = new FileCheck();
                 oSaveFile.BranchId = oRoutesFiles.BranchId;
 
@@ -1483,7 +1474,6 @@ namespace AmadeusLATAM.MBO.AutomatedDocuments.Utilities
                     //Retrieve TRM
                     TodayTRM = System.Convert.ToDecimal((RM_DAL.GetTRM(oSaveFile, true)));
 
-
                     //Validate Emplyee ID
                     int EmploID = 0;
                     if (IsIdEmpAct)
@@ -1497,8 +1487,6 @@ namespace AmadeusLATAM.MBO.AutomatedDocuments.Utilities
                     }
                     else
                         oSaveFile.DocIssuesSpecial.Remove(5);
-
-
 
                     //////////////PRUEBA
                     oSaveFile.FileDetails = new List<FileDetailsCheck>();
@@ -1543,7 +1531,7 @@ namespace AmadeusLATAM.MBO.AutomatedDocuments.Utilities
                                 FileDetails.TourCode = itemPassenger.TourCode;
                                 FileDetails.ProductId = 3;
                                 FileDetails.SupplierId = ValidateSupplierData(ancillary.NumericAirline, _eRecord.CodeCarrier);
-
+                                
                                 FileDetails.FileDetailId = FileDetailId = FileDetailIdAIRWithIMR = System.Convert.ToInt32(RM_DAL.InsertFileDetailData(FileDetails, oSaveFile));
 
                                 bool IsChecked = false;
@@ -1557,6 +1545,22 @@ namespace AmadeusLATAM.MBO.AutomatedDocuments.Utilities
                                 }
 
                                 RM_DAL.InsertTicketData(ancillary, FileDetails, IsChecked, ExchTKT, ancillary.Fares[0]);
+
+                                int index = 0;
+
+                                foreach (AirSegment itemAirSegment in _eRecord.AirSegments)
+                                {
+                                    if (index < 4)
+                                    {
+                                        RM_DAL.InsertItineraryData(itemAirSegment, FileDetailIdAIRWithIMR);
+                                        index++;
+                                    }
+                                    else if (index == 4)
+                                    {
+                                        InsertAditionalConjuntedDetails(FileDetails, oSaveFile, _eRecord.AirSegments, itemPassenger, isVenezuela, !string.IsNullOrEmpty(itemPassenger.Exchange));
+                                        index++;
+                                    }
+                                }
                             }
                         }
                         #endregion
@@ -1596,7 +1600,6 @@ namespace AmadeusLATAM.MBO.AutomatedDocuments.Utilities
                                             FileDetails.PriceRefID = Convert.ToInt32(n);
                                         else FileDetails.PriceRefID = RM_DAL.OnlineAngencyConfig().Tables[0].Rows[0].Field<Int32>("priceref");
                                     }
-
                                 }
 
                                 if (isVenezuela)
@@ -1856,12 +1859,9 @@ namespace AmadeusLATAM.MBO.AutomatedDocuments.Utilities
 
                                 if (isTktFacturado(oSaveFile))
                                 {
-
                                     DocState = 3;
                                     _Obsrv += strErrorDescriptionRM;
-
                                 }
-
 
                                 if (isVenezuela)
                                 {
@@ -1954,10 +1954,8 @@ namespace AmadeusLATAM.MBO.AutomatedDocuments.Utilities
                                         FileDetails.FileDetailId = FileDetailId = FileDetailIdAIRWithIMR = System.Convert.ToInt32(RM_DAL.InsertFileDetailData(FileDetails, oSaveFile));
 
                                     }
-
-
-
                                 }
+
                                 if (FileDetails.FileDetailId == 0)
                                 {
                                     throw new ApplicationException(_Obsrv);

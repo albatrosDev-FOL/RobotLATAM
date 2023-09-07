@@ -1563,24 +1563,71 @@ namespace AmadeusLATAM.MBO.AutomatedDocuments.Reader
                     },
                     PassengerId = 1,
                     TicketNumber = "5013915471",
-                    NumericAirline = "134"
-                },
-                new Ticket
-                {
-                    Id = 030,
-                    Fares = new List<Fare>
-                    {
-                        new Fare
-                        {
-                            BaseFare = 68200,
-                            Total = 81200
-                        }
-                    },
-                    PassengerId = 1,
-                    TicketNumber = "5013915472",
-                    NumericAirline = "134"
+                    NumericAirline = "134",
+                    Itinerarios = this.GetAncillaryItineraries()
                 }
             };
+        }
+
+        private List<Itinerario> GetAncillaryItineraries()
+        {
+            var itineraries = new List<Itinerario>();
+
+            if (eRecord.AirSegments.Count > 0)
+            {
+                string itinerarySummary = GetSummaryItinerary();
+
+                itineraries.Add(new Itinerario
+                {
+                    Clases = this.GetServiceClasses(),
+                    FechaPrimerVuelo = eRecord.AirSegments.First().DepartureDate.ToShortDateString(),
+                    HoraPrimerVuelo = eRecord.AirSegments.First().DepartureTime.ToShortTimeString(),
+                    Itinerary = itinerarySummary,
+                    FechaUltimoVuelo = eRecord.AirSegments.Last().DepartureDate.ToShortDateString(),
+                    HoraUltimoVuelo = eRecord.AirSegments.Last().ArrivalTime.ToShortTimeString()
+                });
+
+                return itineraries;
+            }
+
+            return itineraries;
+        }
+
+        private string GetSummaryItinerary()
+        {
+            string tempCity = string.Empty;
+            string summaryItinerary = string.Empty;
+
+            foreach (AirSegment segment in eRecord.AirSegments)
+            {
+                var departureCity = segment.OriginAirportCode;
+                var destinationCity = segment.DestinationAirportCode;
+
+                if (tempCity != departureCity)
+                {
+                    summaryItinerary += departureCity + " " + destinationCity + " ";
+                }
+                else
+                {
+                    summaryItinerary += destinationCity + " ";
+                }
+
+                tempCity = destinationCity;
+            }
+
+            return summaryItinerary;
+        }
+
+        private string GetServiceClasses()
+        {
+            string serviceClasses = string.Empty;
+
+            foreach (AirSegment segment in eRecord.AirSegments)
+            {
+                serviceClasses += !string.IsNullOrEmpty(segment.ClassService.Trim()) ? segment.ClassService + "," : "";
+            }
+
+            return serviceClasses;
         }
 
         private List<Ticket> GetTickets(string input)
