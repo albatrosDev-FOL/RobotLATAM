@@ -1512,7 +1512,7 @@ namespace AmadeusLATAM.MBO.AutomatedDocuments.Utilities
                         #region ancillaries
                         if (itemPassenger.Ancillaries != null)
                         {
-                            foreach (Ancillary ancillary in itemPassenger.Ancillaries)
+                            foreach (Ticket ancillary in itemPassenger.Ancillaries)
                             {
                                 FileDetailsCheck FileDetails = new FileDetailsCheck();
                                 FileDetails.CEmyId = EmploID;
@@ -1537,14 +1537,26 @@ namespace AmadeusLATAM.MBO.AutomatedDocuments.Utilities
                                 FileDetails.PriceRefID = null;
                                 FileDetails.PaxType = itemPassenger.PassengerType;
                                 FileDetails.ProductStateId = 2;
-                                FileDetails.Fare = ancillary.Fare.BaseFare;
-                                FileDetails.FareWithTaxes = ancillary.Fare.Total;
-                                FileDetails.AmadeusValidationValue = "Ancillary";
+                                FileDetails.Fare = ancillary.Fares[0].BaseFare;
+                                FileDetails.FareWithTaxes = ancillary.Fares[0].Total;
+                                FileDetails.AmadeusValidationValue = string.Format("{0}-{1}", ancillary.TicketNumber.Substring(0, 4), ancillary.TicketNumber.Substring(4, 6)); ;
                                 FileDetails.TourCode = itemPassenger.TourCode;
                                 FileDetails.ProductId = 3;
-                                FileDetails.SupplierId = this.ValidateSupplierData(ancillary.IataCode, ancillary.CarrierCode);
+                                FileDetails.SupplierId = ValidateSupplierData(ancillary.NumericAirline, _eRecord.CodeCarrier);
 
                                 FileDetails.FileDetailId = FileDetailId = FileDetailIdAIRWithIMR = System.Convert.ToInt32(RM_DAL.InsertFileDetailData(FileDetails, oSaveFile));
+
+                                bool IsChecked = false;
+
+                                List<string> ExchTKT = new List<string>();
+
+                                if (!string.IsNullOrEmpty(itemPassenger.Exchange))
+                                {
+                                    IsChecked = true;
+                                    ExchTKT = ValidateExchengeTKT(itemPassenger.Exchange);
+                                }
+
+                                RM_DAL.InsertTicketData(ancillary, FileDetails, IsChecked, ExchTKT, ancillary.Fares[0]);
                             }
                         }
                         #endregion

@@ -54,9 +54,7 @@ namespace AmadeusLATAM.MBO.AutomatedDocuments.Entities
         {
             get { return _conjutiveTicketNumber; }
             set { _conjutiveTicketNumber = value; }
-        }
-
-        
+        }        
         
         private bool _emmision;
 
@@ -80,6 +78,14 @@ namespace AmadeusLATAM.MBO.AutomatedDocuments.Entities
         {
             get { return _itinerarios; }
             set { _itinerarios = value; }
+        }
+
+        private int _passengerId;
+
+        public int PassengerId
+        {
+            get { return _passengerId; }
+            set { _passengerId = value; }
         }
     }
 }

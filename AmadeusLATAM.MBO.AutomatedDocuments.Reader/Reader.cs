@@ -585,17 +585,14 @@ namespace AmadeusLATAM.MBO.AutomatedDocuments.Reader
             return lstFare;
 
         }
+
         private List<Fare> GetFaresAndTaxesKS(string input)
         {
-
             List<Fare> lstFare = new List<Fare>();
             Fare eFare = new Fare();
             string pFare = Regx.PFare;
             Regex reg = new Regex(pFare.Replace("K-(", "KS-("), RegexOptions.Multiline);
             Match match = reg.Match(input);
-
-
-
 
             if (match.Success)
             {
@@ -1545,33 +1542,45 @@ namespace AmadeusLATAM.MBO.AutomatedDocuments.Reader
             return commisionValue;
         }
 
-        private List<Ancillary> GetAncillaries(string input)
-        {
-            var ancillaries = new List<Ancillary>();
+        private List<Ticket> GetAncillaries(string input)
+        {            
             string pattern = @"(?m)^EMD(?<id>\d+);.*$";
             Regex regex = new Regex(pattern);
             MatchCollection matches = regex.Matches(input);
 
-            foreach (Match match in matches)
+            return new List<Ticket>
             {
-                var ancillary = new Ancillary
+                new Ticket
                 {
-                    Id = match.Groups["id"].Value,
-                    Description = match.Groups["description"].Value,
-                    Fare = new Fare 
-                    { 
-                        EquivalenteFare = 68200,
-                        Total = 81200
+                    Id = 029,
+                    Fares = new List<Fare>
+                    {
+                        new Fare
+                        {
+                            BaseFare = 68200,
+                            Total = 81200
+                        }
                     },
                     PassengerId = 1,
-                    IataCode = "134",
-                    CarrierCode = "AV"
-                };
-
-                ancillaries.Add(ancillary);
-            }
-
-            return ancillaries;
+                    TicketNumber = "5013915471",
+                    NumericAirline = "134"
+                },
+                new Ticket
+                {
+                    Id = 030,
+                    Fares = new List<Fare>
+                    {
+                        new Fare
+                        {
+                            BaseFare = 68200,
+                            Total = 81200
+                        }
+                    },
+                    PassengerId = 1,
+                    TicketNumber = "5013915472",
+                    NumericAirline = "134"
+                }
+            };
         }
 
         private List<Ticket> GetTickets(string input)
@@ -1629,15 +1638,8 @@ namespace AmadeusLATAM.MBO.AutomatedDocuments.Reader
 
                 foreach (Match item in ticketMatch)
                 {
-
-
                     Ticket eTicket = new Ticket();
                     eTicket.Emmision = !isVoid;
-
-
-
-
-
                     eTicket.Fares = GetFaresAndTaxes(input);
                     eTicket.TicketNumber = item.Groups["tktnbr"].Value;
                     eTicket.ConjutiveTicketNumber = !string.IsNullOrEmpty(item.Groups["digit"].Value.Trim()) ? true : false;

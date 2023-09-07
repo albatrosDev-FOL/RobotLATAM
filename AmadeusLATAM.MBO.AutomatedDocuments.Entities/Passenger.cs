@@ -127,9 +127,9 @@ namespace AmadeusLATAM.MBO.AutomatedDocuments.Entities
             set { _tickets = value; }
         }
 
-        private List<Ancillary> _ancillaries;
+        private List<Ticket> _ancillaries;
 
-        public List<Ancillary> Ancillaries
+        public List<Ticket> Ancillaries
         {
             get { return _ancillaries; }
             set { _ancillaries = value; }
