@@ -1564,20 +1564,18 @@ namespace AmadeusLATAM.MBO.AutomatedDocuments.Reader
                     PassengerId = 1,
                     TicketNumber = "5013915471",
                     NumericAirline = "134",
-                    Itinerarios = this.GetAncillaryItineraries()
+                    Itinerarios = eRecord.AirSegments.Count > 0 ? this.GetAncillaryItineraries() : this.GetAncillaryItinerariesFromEmd( "LGW", "FRA", input )
                 }
             };
         }
 
         private List<Itinerario> GetAncillaryItineraries()
         {
-            var itineraries = new List<Itinerario>();
+            string itinerarySummary = GetSummaryItinerary();
 
-            if (eRecord.AirSegments.Count > 0)
+            return new List<Itinerario>()
             {
-                string itinerarySummary = GetSummaryItinerary();
-
-                itineraries.Add(new Itinerario
+                new Itinerario
                 {
                     Clases = this.GetServiceClasses(),
                     FechaPrimerVuelo = eRecord.AirSegments.First().DepartureDate.ToShortDateString(),
@@ -1585,12 +1583,37 @@ namespace AmadeusLATAM.MBO.AutomatedDocuments.Reader
                     Itinerary = itinerarySummary,
                     FechaUltimoVuelo = eRecord.AirSegments.Last().DepartureDate.ToShortDateString(),
                     HoraUltimoVuelo = eRecord.AirSegments.Last().ArrivalTime.ToShortTimeString()
-                });
+                }
+            };
+        }
 
-                return itineraries;
+        private List<Itinerario> GetAncillaryItinerariesFromEmd( string departureCity, string arrivalCity, string input )
+        {            
+            string pattern = @"^U-(?:[^;]+;){5}(?<classes>[^;]+);";
+            Regex regex = new Regex(pattern, RegexOptions.Multiline);
+            MatchCollection matches = regex.Matches(input);
+            var itinerary = new Itinerario();
+
+            foreach (Match match in matches)
+            {
+                if (true)
+                {
+                    itinerary.Clases = this.GetServiceClassesFromEmd(match.Groups["classes"].Value);
+                    itinerary.FechaPrimerVuelo = match.Groups["date"].Value;
+                    itinerary.HoraPrimerVuelo = match.Groups["dateTime"].Value;
+                    itinerary.Itinerary = match.Groups["itinerary"].Value;
+                    itinerary.FechaUltimoVuelo = match.Groups["date"].Value;
+                    itinerary.HoraUltimoVuelo = match.Groups["dateTime"].Value;
+                }
             }
 
-            return itineraries;
+            return new List<Itinerario> { itinerary };
+        }
+
+        private string GetServiceClassesFromEmd(string serviceClasses)
+        {
+            var classesFormated = serviceClasses.Replace(" ", "");
+            return $"{classesFormated[6]} {classesFormated[7]}";
         }
 
         private string GetSummaryItinerary()
