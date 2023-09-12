@@ -1588,22 +1588,22 @@ namespace AmadeusLATAM.MBO.AutomatedDocuments.Reader
         }
 
         private List<Itinerario> GetAncillaryItinerariesFromEmd( string departureCity, string arrivalCity, string input )
-        {            
-            string pattern = @"^U-(?:[^;]+;){5}(?<classes>[^;]+);";
+        {
+            string pattern = @"^U-(?:[^;]+;){1}(?<departureCity>[^;]+);(?:[^;]+;){1}(?<arrivalCity>[^;]+);(?:[^;]+;){1}(?<classes>[^;]+);";
             Regex regex = new Regex(pattern, RegexOptions.Multiline);
             MatchCollection matches = regex.Matches(input);
             var itinerary = new Itinerario();
 
             foreach (Match match in matches)
             {
-                if (true)
+                string departureCityCode = match.Groups["departureCity"].Value.Substring(4);
+                string arrivalCityCode = match.Groups["arrivalCity"].Value;
+                if (departureCityCode == departureCity && arrivalCityCode == arrivalCity)
                 {
                     itinerary.Clases = this.GetServiceClassesFromEmd(match.Groups["classes"].Value);
-                    itinerary.FechaPrimerVuelo = match.Groups["date"].Value;
-                    itinerary.HoraPrimerVuelo = match.Groups["dateTime"].Value;
-                    itinerary.Itinerary = match.Groups["itinerary"].Value;
-                    itinerary.FechaUltimoVuelo = match.Groups["date"].Value;
-                    itinerary.HoraUltimoVuelo = match.Groups["dateTime"].Value;
+                    itinerary.FechaPrimerVuelo = match.Groups["classes"].Value.Substring(29);
+                    itinerary.HoraPrimerVuelo = match.Groups["classes"].Value.Substring(20, 4);
+                    itinerary.Itinerary = $"{departureCity} {arrivalCity}";
                 }
             }
 
