@@ -1523,12 +1523,14 @@ namespace AmadeusLATAM.MBO.AutomatedDocuments.Utilities
                                 FileDetails.ProductStateId = 2;
                                 FileDetails.Fare = ancillary.Fares[0].BaseFare;
                                 FileDetails.FareWithTaxes = ancillary.Fares[0].Total;
-                                FileDetails.AmadeusValidationValue = string.Format("{0}-{1}", ancillary.TicketNumber.Substring(0, 4), ancillary.TicketNumber.Substring(4, 6)); ;
+                                FileDetails.AmadeusValidationValue = string.Format("{0}-{1}", ancillary.TicketNumber.Substring(0, 4), ancillary.TicketNumber.Substring(4, 6));
                                 FileDetails.TourCode = itemPassenger.TourCode;
                                 FileDetails.ProductId = 3;
                                 FileDetails.SupplierId = ValidateSupplierData(ancillary.NumericAirline, _eRecord.CodeCarrier);
                                 
                                 FileDetails.FileDetailId = FileDetailId = FileDetailIdAIRWithIMR = System.Convert.ToInt32(RM_DAL.InsertFileDetailData(FileDetails, oSaveFile));
+
+                                oSaveFile.FileDetails.Add(FileDetails);
 
                                 bool IsChecked = false;
 
@@ -1544,18 +1546,36 @@ namespace AmadeusLATAM.MBO.AutomatedDocuments.Utilities
 
                                 int index = 0;
 
-                                foreach (AirSegment itemAirSegment in _eRecord.AirSegments)
+                                if (_eRecord.AirSegments.Count > 0)
                                 {
-                                    if (index < 4)
+                                    foreach (AirSegment itemAirSegment in _eRecord.AirSegments)
                                     {
-                                        RM_DAL.InsertItineraryData(itemAirSegment, FileDetailIdAIRWithIMR);
-                                        index++;
+                                        if (index < 4)
+                                        {
+                                            RM_DAL.InsertItineraryData(itemAirSegment, FileDetailIdAIRWithIMR);
+                                            index++;
+                                        }
+                                        else if (index == 4)
+                                        {
+                                            InsertAditionalConjuntedDetails(FileDetails, oSaveFile, _eRecord.AirSegments, itemPassenger, isVenezuela, !string.IsNullOrEmpty(itemPassenger.Exchange));
+                                            index++;
+                                        }
                                     }
-                                    else if (index == 4)
+                                }
+
+                                else
+                                {
+                                    var itemAirSegment = new AirSegment
                                     {
-                                        InsertAditionalConjuntedDetails(FileDetails, oSaveFile, _eRecord.AirSegments, itemPassenger, isVenezuela, !string.IsNullOrEmpty(itemPassenger.Exchange));
-                                        index++;
-                                    }
+                                        DepartureDate = DateTime.Parse(ancillary.Itinerarios[0].FechaPrimerVuelo),
+                                        ArrivalDate = DateTime.Parse(ancillary.Itinerarios[0].FechaPrimerVuelo),
+                                        FlightNumber = ancillary.Itinerarios[0].FlightNumbers[0],
+                                        OriginAirportCode = ancillary.Itinerarios[0].Itinerary.Substring(0, 3),
+                                        DestinationAirportCode = ancillary.Itinerarios[0].Itinerary.Substring(4),
+                                        ClassService = ancillary.Itinerarios[0].Clases.Substring(0,1),
+                                    };
+
+                                    RM_DAL.InsertItineraryData(itemAirSegment, FileDetailIdAIRWithIMR);                                    
                                 }
                             }
                         }

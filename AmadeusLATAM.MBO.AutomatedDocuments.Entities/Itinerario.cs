@@ -61,6 +61,14 @@ namespace AmadeusLATAM.MBO.AutomatedDocuments.Entities
         {
             get { return _horaUltimoVuelo; }
             set { _horaUltimoVuelo = value; }
-        } 
+        }
+
+        private List<string> _flightNumbers;
+
+        public List<string> FlightNumbers
+        {
+            get { return _flightNumbers; }
+            set { _flightNumbers = value; }
+        }
     }
 }

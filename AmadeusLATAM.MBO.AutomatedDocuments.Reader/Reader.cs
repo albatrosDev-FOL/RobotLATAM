@@ -1629,12 +1629,14 @@ namespace AmadeusLATAM.MBO.AutomatedDocuments.Reader
             {
                 string departureCityCode = match.Groups["departureCity"].Value;
                 string arrivalCityCode = match.Groups["arrivalCity"].Value;
+                var departureDate = DateUtils.GetDateFromCentralSystemDateDDMMMandTimeHHmm(match.Groups["itinerary"].Value.Substring(29).Trim(), match.Groups["itinerary"].Value.Substring(20, 4).Trim(), eRecord.DateCreation, 0);
                 if (departureCityCode == departureCity && arrivalCityCode == arrivalCity)
                 {
                     itinerary.Clases = this.GetServiceClassesFromEmd(match.Groups["itinerary"].Value);
-                    itinerary.FechaPrimerVuelo = match.Groups["itinerary"].Value.Substring(29);
-                    itinerary.HoraPrimerVuelo = match.Groups["itinerary"].Value.Substring(20, 4);
+                    itinerary.FechaPrimerVuelo = departureDate.ToShortDateString();
+                    itinerary.HoraPrimerVuelo = departureDate.ToShortTimeString();
                     itinerary.Itinerary = $"{departureCity} {arrivalCity}";
+                    itinerary.FlightNumbers = new List<string> { match.Groups["itinerary"].Value.Substring(3, 7).Trim() };
                 }
             }
 
