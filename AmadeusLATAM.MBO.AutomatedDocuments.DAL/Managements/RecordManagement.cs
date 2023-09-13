@@ -837,8 +837,6 @@ namespace AmadeusLATAM.MBO.AutomatedDocuments.DAL.Managements
 			}
 		}
 
-
-
 		public void SaveValidationLog(string Filename, string PNR, int GDSID, string XML, int StateID, bool IsIMR, String ErrorDescription, int FileID, string GDSSign)
 		{
 			try

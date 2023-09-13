@@ -1205,12 +1205,10 @@ namespace AmadeusLATAM.MBO.AutomatedDocuments.Utilities
                         _IsIMR = true;
                     }
 
-
-                    if (_eRecord.AirOptionNumber != "IM" && _eRecord.AirOptionNumber != "7A" && _eRecord.AirOptionNumber != "NT" && _eRecord.TypeAIR != "IM" && _eRecord.TypeAIR != "SA")
+                    if (_eRecord.AirOptionNumber != "IM" && (_eRecord.AirOptionNumber != "7A" && _eRecord.AirOptionNumber != "7D") && _eRecord.AirOptionNumber != "NT" && _eRecord.TypeAIR != "IM" && _eRecord.TypeAIR != "SA")
                     {
                         throw new Exception("Error: Archivo no soportado");
                     }
-
                 }
 
                 FileCheck oSaveFile = new FileCheck();
@@ -1235,8 +1233,6 @@ namespace AmadeusLATAM.MBO.AutomatedDocuments.Utilities
                     {
                         oSaveFile.SalesTypeId = RM_DAL.OnlineAngencyConfig().Tables[0].Rows[0].Field<Int32>("SalesType");
                     }
-
-
 
                     int CustomerValidateResult = 0;
                     _PNR = oSaveFile.PNR;

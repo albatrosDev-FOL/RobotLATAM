@@ -34,6 +34,7 @@ namespace AmadeusLATAM.MBO.AutomatedDocuments.InternalSource.InternalSourceReade
         List<Ticket> lstTkt = new List<Ticket>();
         List<Hotel> lstHotel = new List<Hotel>();
         List<Extras> lstExtras = new List<Extras>();
+
         public string BeginReader(DirectoryInfo pDirectory1, String pFileName1)
         {
             string textXML;
@@ -611,6 +612,7 @@ namespace AmadeusLATAM.MBO.AutomatedDocuments.InternalSource.InternalSourceReade
             }
             return lstPassanger;
         }
+
         private void GetFileHeader()
         {
 
@@ -618,6 +620,7 @@ namespace AmadeusLATAM.MBO.AutomatedDocuments.InternalSource.InternalSourceReade
             eRecord.TypeAIR = "SA";
             eRecord.AirOptionNumber = "7A";
         }
+
         private List<Remark> GetRemarks()
         {
             List<Remark> lstRemarks = new List<Remark>();

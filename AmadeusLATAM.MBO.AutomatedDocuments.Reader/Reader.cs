@@ -1544,29 +1544,60 @@ namespace AmadeusLATAM.MBO.AutomatedDocuments.Reader
 
         private List<Ticket> GetAncillaries(string input)
         {            
-            string pattern = @"(?m)^EMD(?<id>\d+);.*$";
-            Regex regex = new Regex(pattern);
+            string pattern = @"^EMD(?:[^;]+;){5}[A-Za-z](?<id>[^;]+);(?:[^;]+;){2};(?:[^;]+;)(?<departureCity>[^;]+);(?<arrivalCity>[^;]+);(?:[^;]+;){7};(?:[^;]+;){1};;;;;;(?:[^;]+;){1}(?<baseFareCurrency>[A-Za-z]+)\s+(?<baseFare>[0-9]+);N;;(?<totalFareCurrency>[A-Za-z]+)\s+(?<totalFare>[0-9]+);+(?:[^;]+;){2};(?:[^;]+;)[A-Za-z](?<passengerId>[^;]+);";
+            Regex regex = new Regex(pattern, RegexOptions.Multiline);
             MatchCollection matches = regex.Matches(input);
+            var ancillaries = new List<Ticket>();
 
-            return new List<Ticket>
+            foreach (Match match in matches)
             {
-                new Ticket
+                var ancillaryData = this.GetTicketNumberFromEmd(input, match.Groups["id"].Value);
+                string departureCity = match.Groups["departureCity"].Value;
+                string arrivalCity = match.Groups["arrivalCity"].Value;
+                var ancillary = new Ticket
                 {
-                    Id = 029,
+                    Id = int.Parse(match.Groups["id"].Value),
                     Fares = new List<Fare>
                     {
                         new Fare
                         {
-                            BaseFare = 68200,
-                            Total = 81200
+                            BaseFare = decimal.Parse(match.Groups["baseFare"].Value),
+                            CurrencyTypeCode = match.Groups["baseFareCurrency"].Value,
+                            Total = decimal.Parse(match.Groups["totalFare"].Value),
+                            CurrencyCodeTotal = match.Groups["totalFare"].Value
                         }
                     },
-                    PassengerId = 1,
-                    TicketNumber = "5013915471",
-                    NumericAirline = "134",
-                    Itinerarios = eRecord.AirSegments.Count > 0 ? this.GetAncillaryItineraries() : this.GetAncillaryItinerariesFromEmd( "LGW", "FRA", input )
+                    PassengerId = int.Parse(match.Groups["passengerId"].Value),
+                    TicketNumber = ancillaryData.TicketNumber,
+                    NumericAirline = ancillaryData.IataCode,
+                    Itinerarios = eRecord.AirSegments.Count > 0 ? this.GetAncillaryItineraries() : this.GetAncillaryItinerariesFromEmd(departureCity, arrivalCity, input)
+                };
+
+                ancillaries.Add(ancillary);
+            }
+
+            return ancillaries;
+        }
+
+        private Ancillary GetTicketNumberFromEmd(string input, string emdId)
+        {
+            string pattern = @"^TMCD(?<iataCode>[0-9]+)-(?<ticketNumber>[0-9]+);;[A-Za-z](?<id>[^;])";
+            Regex regex = new Regex(pattern, RegexOptions.Multiline);
+            MatchCollection matches = regex.Matches(input);
+            Ancillary ancillary = new Ancillary();
+
+            foreach (Match match in matches)
+            {
+                var ticketId = match.Groups["id"].Value;
+
+                if (ticketId == emdId)
+                {
+                    ancillary.TicketNumber = match.Groups["ticketNumber"].Value;
+                    ancillary.IataCode = match.Groups["iataCode"].Value;
                 }
-            };
+            }
+
+            return ancillary;
         }
 
         private List<Itinerario> GetAncillaryItineraries()
@@ -1589,20 +1620,20 @@ namespace AmadeusLATAM.MBO.AutomatedDocuments.Reader
 
         private List<Itinerario> GetAncillaryItinerariesFromEmd( string departureCity, string arrivalCity, string input )
         {
-            string pattern = @"^U-(?:[^;]+;){1}(?<departureCity>[^;]+);(?:[^;]+;){1}(?<arrivalCity>[^;]+);(?:[^;]+;){1}(?<classes>[^;]+);";
+            string pattern = @"^U-(?:[^;]+;)\d\d\d[A-Za-z](?<departureCity>[^;]+);(?:[^;]+;){1}(?<arrivalCity>[^;]+);(?:[^;]+;){1}(?<itinerary>[^;]+);";
             Regex regex = new Regex(pattern, RegexOptions.Multiline);
             MatchCollection matches = regex.Matches(input);
             var itinerary = new Itinerario();
 
             foreach (Match match in matches)
             {
-                string departureCityCode = match.Groups["departureCity"].Value.Substring(4);
+                string departureCityCode = match.Groups["departureCity"].Value;
                 string arrivalCityCode = match.Groups["arrivalCity"].Value;
                 if (departureCityCode == departureCity && arrivalCityCode == arrivalCity)
                 {
-                    itinerary.Clases = this.GetServiceClassesFromEmd(match.Groups["classes"].Value);
-                    itinerary.FechaPrimerVuelo = match.Groups["classes"].Value.Substring(29);
-                    itinerary.HoraPrimerVuelo = match.Groups["classes"].Value.Substring(20, 4);
+                    itinerary.Clases = this.GetServiceClassesFromEmd(match.Groups["itinerary"].Value);
+                    itinerary.FechaPrimerVuelo = match.Groups["itinerary"].Value.Substring(29);
+                    itinerary.HoraPrimerVuelo = match.Groups["itinerary"].Value.Substring(20, 4);
                     itinerary.Itinerary = $"{departureCity} {arrivalCity}";
                 }
             }
