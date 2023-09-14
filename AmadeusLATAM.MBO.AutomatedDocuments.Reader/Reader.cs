@@ -1543,8 +1543,8 @@ namespace AmadeusLATAM.MBO.AutomatedDocuments.Reader
         }
 
         private List<Ticket> GetAncillaries(string input)
-        {            
-            string pattern = @"^EMD(?:[^;]+;){5}[A-Za-z](?<id>[^;]+);(?:[^;]+;){2};(?:[^;]+;)(?<departureCity>[^;]+);(?<arrivalCity>[^;]+);(?:[^;]+;){7};(?:[^;]+;){1};;;;;;(?:[^;]+;){1}(?<baseFareCurrency>[A-Za-z]+)\s+(?<baseFare>[0-9]+);N;;(?<totalFareCurrency>[A-Za-z]+)\s+(?<totalFare>[0-9]+);+(?:[^;]+;){2};(?:[^;]+;)[A-Za-z](?<passengerId>[^;]+);";
+        {
+            string pattern = @"^EMD(?:[^;]+;){5}[A-Za-z](?<id>[^;]+);(?:[^;]+;){2};(?:[^;]+;)(?<departureCity>[^;]+);(?<arrivalCity>[^;]+);(?:[^;]+;){7};(?:[^;]+;){1};;;;;;(?:[^;]+;){1}(?<baseFareCurrency>[A-Za-z]+)\s+(?<baseFare>[0-9]+);N;;(?<totalFareCurrency>[A-Za-z]+)\s+(?<totalFare>[0-9]+);;(?<data>[^;]*;){103}[A-Za-z](?<passengerId>[^;]+);";
             Regex regex = new Regex(pattern, RegexOptions.Multiline);
             MatchCollection matches = regex.Matches(input);
             var ancillaries = new List<Ticket>();
@@ -1564,7 +1564,8 @@ namespace AmadeusLATAM.MBO.AutomatedDocuments.Reader
                             BaseFare = decimal.Parse(match.Groups["baseFare"].Value),
                             CurrencyTypeCode = match.Groups["baseFareCurrency"].Value,
                             Total = decimal.Parse(match.Groups["totalFare"].Value),
-                            CurrencyCodeTotal = match.Groups["totalFare"].Value
+                            CurrencyCodeTotal = match.Groups["totalFare"].Value,
+                            Taxes = this.GetEmdTaxes(match.Groups["data"].Captures)
                         }
                     },
                     PassengerId = int.Parse(match.Groups["passengerId"].Value),
@@ -1577,6 +1578,29 @@ namespace AmadeusLATAM.MBO.AutomatedDocuments.Reader
             }
 
             return ancillaries;
+        }
+
+        private List<Tax> GetEmdTaxes(CaptureCollection captures)
+        {
+            var taxes = new List<Tax>();
+
+            foreach (Capture capture in captures)
+            {
+                if (capture.Value.StartsWith("T"))
+                {
+                    string pattern = @"^T-\s(?<currencyCode>[A-Za-z0-9]+)\s+(?<amount>[0-9]+)(?<code>[A-Za-z]+)";
+                    Match match = Regex.Match(capture.Value, pattern);
+
+                    taxes.Add(new Tax
+                    {
+                        CurrencyCode = match.Groups["currencyCode"].Value,
+                        TaxAmount = decimal.Parse(match.Groups["amount"].Value),
+                        TaxCode = match.Groups["code"].Value
+                    });
+                }
+            }
+
+            return taxes;
         }
 
         private Ancillary GetTicketNumberFromEmd(string input, string emdId)

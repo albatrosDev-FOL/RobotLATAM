@@ -360,8 +360,6 @@ namespace Robot
                                         IsPNR = true;
                                     }
 
-
-
                                     break;
 
                                 case ".PNR": //Sabre 

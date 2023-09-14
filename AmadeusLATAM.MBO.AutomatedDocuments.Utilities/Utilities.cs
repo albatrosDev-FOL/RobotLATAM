@@ -1527,7 +1527,7 @@ namespace AmadeusLATAM.MBO.AutomatedDocuments.Utilities
                                 FileDetails.TourCode = itemPassenger.TourCode;
                                 FileDetails.ProductId = 3;
                                 FileDetails.SupplierId = ValidateSupplierData(ancillary.NumericAirline, _eRecord.CodeCarrier);
-                                
+
                                 FileDetails.FileDetailId = FileDetailId = FileDetailIdAIRWithIMR = System.Convert.ToInt32(RM_DAL.InsertFileDetailData(FileDetails, oSaveFile));
 
                                 oSaveFile.FileDetails.Add(FileDetails);
@@ -1572,10 +1572,30 @@ namespace AmadeusLATAM.MBO.AutomatedDocuments.Utilities
                                         FlightNumber = ancillary.Itinerarios[0].FlightNumbers[0],
                                         OriginAirportCode = ancillary.Itinerarios[0].Itinerary.Substring(0, 3),
                                         DestinationAirportCode = ancillary.Itinerarios[0].Itinerary.Substring(4),
-                                        ClassService = ancillary.Itinerarios[0].Clases.Substring(0,1),
+                                        ClassService = ancillary.Itinerarios[0].Clases.Substring(0, 1),
                                     };
 
-                                    RM_DAL.InsertItineraryData(itemAirSegment, FileDetailIdAIRWithIMR);                                    
+                                    RM_DAL.InsertItineraryData(itemAirSegment, FileDetailIdAIRWithIMR);
+                                }
+
+                                if (ancillary.Fares.Count > 0)
+                                {
+                                    if (ancillary.Fares[0].Taxes != null)
+                                    {
+                                        foreach (Tax itemTax in ancillary.Fares[0].Taxes)
+                                        {
+                                            FileTaxes FTaxes = new FileTaxes();
+                                            FTaxes.FileDetailId = FileDetails.FileDetailId;
+                                            FTaxes.TaxCode = itemTax.TaxCode;
+                                            FTaxes.Difference = itemTax.Difference;
+                                            if (FTaxes.TaxCode != "FEE" && FTaxes.TaxCode != "FTA" && FTaxes.TaxCode != "MKP")
+                                            {
+                                                FTaxes.Value = itemTax.TaxAmount.ToString();
+                                                FTaxes.Base = FileDetails.Fare;
+                                                RM_DAL.InsertFileTaxesData(FTaxes);
+                                            }
+                                        }
+                                    }
                                 }
                             }
                         }
