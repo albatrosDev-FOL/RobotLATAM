@@ -1571,7 +1571,8 @@ namespace AmadeusLATAM.MBO.AutomatedDocuments.Reader
                     PassengerId = int.Parse(match.Groups["passengerId"].Value),
                     TicketNumber = ancillaryData.TicketNumber,
                     NumericAirline = ancillaryData.IataCode,
-                    Itinerarios = eRecord.AirSegments.Count > 0 ? this.GetAncillaryItineraries() : this.GetAncillaryItinerariesFromEmd(departureCity, arrivalCity, input)
+                    Itinerarios = eRecord.AirSegments.Count > 0 ? this.GetAncillaryItineraries() : this.GetAncillaryItinerariesFromEmd(departureCity, arrivalCity, input),
+                    TktType = GetTicketType(input)
                 };
 
                 ancillaries.Add(ancillary);

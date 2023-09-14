@@ -1528,6 +1528,17 @@ namespace AmadeusLATAM.MBO.AutomatedDocuments.Utilities
                                 FileDetails.ProductId = 3;
                                 FileDetails.SupplierId = ValidateSupplierData(ancillary.NumericAirline, _eRecord.CodeCarrier);
 
+                                if (ancillary.TktType == "I")
+                                {
+                                    FileDetails.SubProductId = 12;
+                                    FileDetails.ProductId = 4;
+                                }
+                                else
+                                {
+                                    FileDetails.SubProductId = 3;
+                                    FileDetails.ProductId = 3;
+                                }
+
                                 FileDetails.FileDetailId = FileDetailId = FileDetailIdAIRWithIMR = System.Convert.ToInt32(RM_DAL.InsertFileDetailData(FileDetails, oSaveFile));
 
                                 oSaveFile.FileDetails.Add(FileDetails);
