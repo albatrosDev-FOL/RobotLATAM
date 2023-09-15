@@ -1494,6 +1494,7 @@ namespace AmadeusLATAM.MBO.AutomatedDocuments.Utilities
                         FileDetailId = 0;
 
                         #region ancillaries
+
                         if (itemPassenger.Ancillaries != null)
                         {
                             foreach (Ticket ancillary in itemPassenger.Ancillaries)
@@ -1555,39 +1556,17 @@ namespace AmadeusLATAM.MBO.AutomatedDocuments.Utilities
 
                                 RM_DAL.InsertTicketData(ancillary, FileDetails, IsChecked, ExchTKT, ancillary.Fares[0]);
 
-                                int index = 0;
-
-                                if (_eRecord.AirSegments.Count > 0)
+                                var itemAirSegment = new AirSegment
                                 {
-                                    foreach (AirSegment itemAirSegment in _eRecord.AirSegments)
-                                    {
-                                        if (index < 4)
-                                        {
-                                            RM_DAL.InsertItineraryData(itemAirSegment, FileDetailIdAIRWithIMR);
-                                            index++;
-                                        }
-                                        else if (index == 4)
-                                        {
-                                            InsertAditionalConjuntedDetails(FileDetails, oSaveFile, _eRecord.AirSegments, itemPassenger, isVenezuela, !string.IsNullOrEmpty(itemPassenger.Exchange));
-                                            index++;
-                                        }
-                                    }
-                                }
+                                    DepartureDate = DateTime.Parse(ancillary.Itinerarios[0].FechaPrimerVuelo),
+                                    ArrivalDate = DateTime.Parse(ancillary.Itinerarios[0].FechaPrimerVuelo),
+                                    FlightNumber = ancillary.Itinerarios[0].FlightNumbers[0],
+                                    OriginAirportCode = ancillary.Itinerarios[0].Itinerary.Substring(0, 3),
+                                    DestinationAirportCode = ancillary.Itinerarios[0].Itinerary.Substring(4),
+                                    ClassService = ancillary.Itinerarios[0].Clases.Substring(0, 1),
+                                };
 
-                                else
-                                {
-                                    var itemAirSegment = new AirSegment
-                                    {
-                                        DepartureDate = DateTime.Parse(ancillary.Itinerarios[0].FechaPrimerVuelo),
-                                        ArrivalDate = DateTime.Parse(ancillary.Itinerarios[0].FechaPrimerVuelo),
-                                        FlightNumber = ancillary.Itinerarios[0].FlightNumbers[0],
-                                        OriginAirportCode = ancillary.Itinerarios[0].Itinerary.Substring(0, 3),
-                                        DestinationAirportCode = ancillary.Itinerarios[0].Itinerary.Substring(4),
-                                        ClassService = ancillary.Itinerarios[0].Clases.Substring(0, 1),
-                                    };
-
-                                    RM_DAL.InsertItineraryData(itemAirSegment, FileDetailIdAIRWithIMR);
-                                }
+                                RM_DAL.InsertItineraryData(itemAirSegment, FileDetailIdAIRWithIMR);                                
 
                                 if (ancillary.Fares.Count > 0)
                                 {

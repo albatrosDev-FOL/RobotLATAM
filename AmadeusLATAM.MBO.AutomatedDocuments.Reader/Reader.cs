@@ -1571,7 +1571,7 @@ namespace AmadeusLATAM.MBO.AutomatedDocuments.Reader
                     PassengerId = int.Parse(match.Groups["passengerId"].Value),
                     TicketNumber = ancillaryData.TicketNumber,
                     NumericAirline = ancillaryData.IataCode,
-                    Itinerarios = eRecord.AirSegments.Count > 0 ? this.GetAncillaryItineraries() : this.GetAncillaryItinerariesFromEmd(departureCity, arrivalCity, input),
+                    Itinerarios = this.GetAncillaryItineraries(departureCity, arrivalCity, input),
                     TktType = GetTicketType(input)
                 };
 
@@ -1625,27 +1625,11 @@ namespace AmadeusLATAM.MBO.AutomatedDocuments.Reader
             return ancillary;
         }
 
-        private List<Itinerario> GetAncillaryItineraries()
+        private List<Itinerario> GetAncillaryItineraries( string departureCity, string arrivalCity, string input )
         {
-            string itinerarySummary = GetSummaryItinerary();
-
-            return new List<Itinerario>()
-            {
-                new Itinerario
-                {
-                    Clases = this.GetServiceClasses(),
-                    FechaPrimerVuelo = eRecord.AirSegments.First().DepartureDate.ToShortDateString(),
-                    HoraPrimerVuelo = eRecord.AirSegments.First().DepartureTime.ToShortTimeString(),
-                    Itinerary = itinerarySummary,
-                    FechaUltimoVuelo = eRecord.AirSegments.Last().DepartureDate.ToShortDateString(),
-                    HoraUltimoVuelo = eRecord.AirSegments.Last().ArrivalTime.ToShortTimeString()
-                }
-            };
-        }
-
-        private List<Itinerario> GetAncillaryItinerariesFromEmd( string departureCity, string arrivalCity, string input )
-        {
-            string pattern = @"^U-(?:[^;]+;)\d\d\d[A-Za-z](?<departureCity>[^;]+);(?:[^;]+;){1}(?<arrivalCity>[^;]+);(?:[^;]+;){1}(?<itinerary>[^;]+);";
+            string patternA = @"^U-(?:[^;]+;)\d\d\d[A-Za-z](?<departureCity>[^;]+);(?:[^;]+;){1}(?<arrivalCity>[^;]+);(?:[^;]+;){1}(?<itinerary>[^;]+);";
+            string patternB = @"^H-(?:[^;]+;)\d\d\d[A-Za-z](?<departureCity>[^;]+);(?:[^;]+;){1}(?<arrivalCity>[^;]+);(?:[^;]+;){1}(?<itinerary>[^;]+);";
+            string pattern = eRecord.AirSegments.Count > 0 ? patternB : patternA;
             Regex regex = new Regex(pattern, RegexOptions.Multiline);
             MatchCollection matches = regex.Matches(input);
             var itinerary = new Itinerario();
@@ -1672,43 +1656,6 @@ namespace AmadeusLATAM.MBO.AutomatedDocuments.Reader
         {
             var classesFormated = serviceClasses.Replace(" ", "");
             return $"{classesFormated[6]} {classesFormated[7]}";
-        }
-
-        private string GetSummaryItinerary()
-        {
-            string tempCity = string.Empty;
-            string summaryItinerary = string.Empty;
-
-            foreach (AirSegment segment in eRecord.AirSegments)
-            {
-                var departureCity = segment.OriginAirportCode;
-                var destinationCity = segment.DestinationAirportCode;
-
-                if (tempCity != departureCity)
-                {
-                    summaryItinerary += departureCity + " " + destinationCity + " ";
-                }
-                else
-                {
-                    summaryItinerary += destinationCity + " ";
-                }
-
-                tempCity = destinationCity;
-            }
-
-            return summaryItinerary;
-        }
-
-        private string GetServiceClasses()
-        {
-            string serviceClasses = string.Empty;
-
-            foreach (AirSegment segment in eRecord.AirSegments)
-            {
-                serviceClasses += !string.IsNullOrEmpty(segment.ClassService.Trim()) ? segment.ClassService + "," : "";
-            }
-
-            return serviceClasses;
         }
 
         private List<Ticket> GetTickets(string input)
