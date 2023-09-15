@@ -1551,7 +1551,7 @@ namespace AmadeusLATAM.MBO.AutomatedDocuments.Reader
 
             foreach (Match match in matches)
             {
-                var ancillaryData = this.GetTicketNumberFromEmd(input, match.Groups["id"].Value);
+                var ancillaryData = this.GetEmdTicketNumber(input, match.Groups["id"].Value);
                 string departureCity = match.Groups["departureCity"].Value;
                 string arrivalCity = match.Groups["arrivalCity"].Value;
                 var ancillary = new Ticket
@@ -1572,13 +1572,79 @@ namespace AmadeusLATAM.MBO.AutomatedDocuments.Reader
                     TicketNumber = ancillaryData.TicketNumber,
                     NumericAirline = ancillaryData.IataCode,
                     Itinerarios = this.GetAncillaryItineraries(departureCity, arrivalCity, input),
-                    TktType = GetTicketType(input)
+                    TktType = GetTicketType(input),
+                    Payment = GetEmdPayment(input, match.Groups["id"].Value, decimal.Parse(match.Groups["totalFare"].Value))
                 };
 
                 ancillaries.Add(ancillary);
             }
 
             return ancillaries;
+        }
+
+        private Payments GetEmdPayment(string input, string ticketId, decimal totalFare)
+        {
+            string pattern = @"^MFP(?<data>[^;]*);;;D(?<ticketId>[0-9])";
+            Regex regex = new Regex(pattern, RegexOptions.Multiline);
+            MatchCollection matches = regex.Matches(input);
+            var payment = new Payments();
+
+            foreach (Match match in matches)
+            {
+                if( match.Groups["ticketId"].Value == ticketId)
+                {
+                    string paymentType = match.Groups["data"].Value.Substring(0, 4);
+                    int paymentTypeId = paymentType == "CASH" ? (int)fopType.CASH : (int)fopType.CC;
+                    payment.PaymentTypeId = paymentTypeId;                    
+
+                    if (paymentTypeId == (int)fopType.CC)
+                    {
+                        this.SetCreditCardInfo(payment, match.Groups["data"].Value);
+                        this.SetFranchiseId(payment, paymentType.Substring(2));
+                        payment.Franchise = paymentType.Substring(2);
+                    }
+
+                    payment.Value = totalFare;
+                }
+            }
+
+            return payment;
+        }
+
+        private void SetFranchiseId(Payments payment, string franchise)
+        {            
+            switch (franchise)
+            {
+                case "CA":
+                    payment.FranchiseId = 1;
+                    break;
+                case "VI":
+                    payment.FranchiseId = 2;
+                    break;
+                case "AX":
+                    payment.FranchiseId = 3;
+                    break;
+                case "DC":
+                    payment.FranchiseId = 5;
+                    break;
+                case "BI":
+                    payment.FranchiseId = 6;
+                    break;
+                case "TP":
+                    payment.FranchiseId = 8;
+                    break;
+            }
+        }
+
+        private void SetCreditCardInfo(Payments payment, string creditCardData)
+        {
+            string pattern = @"^[A-Za-z]+(?<number>[0-9]+)[A-Za-z0-9]+/(?<expirationDate>[0-9]+)/+[A-Za-z](?<approvalCode>[0-9]+)";
+            Regex regex = new Regex(pattern);
+            Match match = regex.Match(creditCardData);
+
+            payment.CardNumber = match.Groups["number"].Value;
+            payment.ExpirationDate = match.Groups["expirationDate"].Value;
+            payment.ApprovalNumber = match.Groups["approvalCode"].Value;
         }
 
         private List<Tax> GetEmdTaxes(CaptureCollection captures)
@@ -1604,7 +1670,7 @@ namespace AmadeusLATAM.MBO.AutomatedDocuments.Reader
             return taxes;
         }
 
-        private Ancillary GetTicketNumberFromEmd(string input, string emdId)
+        private Ancillary GetEmdTicketNumber(string input, string emdId)
         {
             string pattern = @"^TMCD(?<iataCode>[0-9]+)-(?<ticketNumber>[0-9]+);;[A-Za-z](?<id>[^;])";
             Regex regex = new Regex(pattern, RegexOptions.Multiline);

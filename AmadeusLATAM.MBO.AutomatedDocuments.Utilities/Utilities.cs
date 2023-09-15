@@ -1587,6 +1587,52 @@ namespace AmadeusLATAM.MBO.AutomatedDocuments.Utilities
                                         }
                                     }
                                 }
+
+                                ancillary.Payment.FileDetailId = FileDetailIdAIRWithIMR;
+
+                                if (ancillary.Payment.PaymentTypeId == 1)
+                                {
+                                    int CardId = 0;
+                                    int FPTACardId = 0;
+
+                                    CardId = RM_DAL.ValidateCardData(ancillary.Payment.CardNumber, ancillary.Payment.Franchise, oSaveFile.CustomerId, oSaveFile.HTC_Owner);
+
+                                    if (!oSaveFile.HTC_Owner)
+                                    {
+                                        if (oSaveFile.FpTaM == 2)
+                                        {
+                                            FPTACardId = RM_DAL.ValidateCardData(oSaveFile.FPTCnumber, oSaveFile.FPFranchise, oSaveFile.CustomerId, oSaveFile.HTC_Owner);
+                                        }
+
+                                        if (CardId == 0)
+                                        {
+                                            ancillary.Payment.CardId = RM_DAL.InsertPaymentCardData(ancillary.Payment, oSaveFile.CustomerId);
+                                        }
+                                        else
+                                        {
+                                            ancillary.Payment.CardId = CardId;
+                                        }                                            
+                                    }
+
+                                    else
+                                    {
+                                        if (CardId == 0)
+                                        {
+                                            _Obsrv += "La agencia no tiene creada la TC No. " + ancillary.Payment.CardNumber + " con la franquicia " + ancillary.Payment.Franchise;
+                                            RM_DAL.RollbackTrans();
+                                            return false;
+                                        }
+                                        else
+                                        {
+                                            ancillary.Payment.CardId = CardId;
+                                        }                                            
+                                    }
+                                }
+
+                                if (ancillary.Payment.FileDetailId != 0)
+                                {
+                                    RM_DAL.InsertPaymentData(ancillary.Payment);
+                                }
                             }
                         }
                         #endregion
@@ -2342,7 +2388,6 @@ namespace AmadeusLATAM.MBO.AutomatedDocuments.Utilities
 
                         foreach (Payment itemPay in itemPassenger.Payments)
                         {
-
                             int CardId = 0;
                             int FPTACardId = 0;
                             Payments Pay = new Payments();
@@ -2399,7 +2444,6 @@ namespace AmadeusLATAM.MBO.AutomatedDocuments.Utilities
                                     if (oSaveFile.FpTaM == 2)
                                     {
                                         FPTACardId = RM_DAL.ValidateCardData(oSaveFile.FPTCnumber, oSaveFile.FPFranchise, oSaveFile.CustomerId, oSaveFile.HTC_Owner);
-
                                     }
                                 }
 

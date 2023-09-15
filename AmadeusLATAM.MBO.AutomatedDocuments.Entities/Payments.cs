@@ -78,5 +78,13 @@ namespace AmadeusLATAM.MBO.AutomatedDocuments.Entities
             get { return _Value; }
             set { _Value = value; }
         }
+
+        string _franchise;
+
+        public string Franchise
+        {
+            get { return _franchise; }
+            set { _franchise = value; }
+        }
     }
 }

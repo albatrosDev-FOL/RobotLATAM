@@ -84,5 +84,13 @@ namespace AmadeusLATAM.MBO.AutomatedDocuments.Entities
             get { return _passengerId; }
             set { _passengerId = value; }
         }
+
+        private Payments _payment;
+
+        public Payments Payment
+        {
+            get { return _payment; }
+            set { _payment = value; }
+        }
     }
 }
