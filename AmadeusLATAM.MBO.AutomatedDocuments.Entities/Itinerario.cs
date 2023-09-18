@@ -70,5 +70,7 @@ namespace AmadeusLATAM.MBO.AutomatedDocuments.Entities
             get { return _flightNumbers; }
             set { _flightNumbers = value; }
         }
+
+        public bool IsInternacional { get; set; }
     }
 }

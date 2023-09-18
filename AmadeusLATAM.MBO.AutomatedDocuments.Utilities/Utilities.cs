@@ -1,6 +1,4 @@
-﻿
-
-using AmadeusLATAM.MBO.AutomatedDocuments.Common;
+﻿using AmadeusLATAM.MBO.AutomatedDocuments.Common;
 using AmadeusLATAM.MBO.AutomatedDocuments.DAL.Managements;
 using AmadeusLATAM.MBO.AutomatedDocuments.Entities;
 using AmadeusLATAM.MBO.AutomatedDocuments.Invoice;
@@ -1538,7 +1536,7 @@ namespace AmadeusLATAM.MBO.AutomatedDocuments.Utilities
                                 {
                                     FileDetails.SubProductId = 3;
                                     FileDetails.ProductId = 3;
-                                }
+                                }                               
 
                                 FileDetails.FileDetailId = FileDetailId = FileDetailIdAIRWithIMR = System.Convert.ToInt32(RM_DAL.InsertFileDetailData(FileDetails, oSaveFile));
 
