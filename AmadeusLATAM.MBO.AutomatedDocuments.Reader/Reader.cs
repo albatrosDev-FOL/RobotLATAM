@@ -1693,10 +1693,10 @@ namespace AmadeusLATAM.MBO.AutomatedDocuments.Reader
             return ancillary;
         }
 
-        private List<Itinerario> GetAncillaryItineraries( string departureCity, string arrivalCity, string input )
+        private List<Itinerario> GetAncillaryItineraries( string departureCity, string arrivalCity, string input) //(?<data>[^;]*;){103}
         {
-            string patternA = @"^U-(?:[^;]+;)\d\d\d[A-Za-z](?<departureCity>[^;]+);(?:[^;]+;){1}(?<arrivalCity>[^;]+);(?:[^;]+;){1}(?<itinerary>[^;]+);(?:[^;]*;){16}(?<departureCountry>[^;]+);(?<arrivalCountry>[^;]+);";
-            string patternB = @"^H-(?:[^;]+;)\d\d\d[A-Za-z](?<departureCity>[^;]+);(?:[^;]+;){1}(?<arrivalCity>[^;]+);(?:[^;]+;){1}(?<itinerary>[^;]+);(?:[^;]*;){16}(?<departureCountry>[^;]+);(?<arrivalCountry>[^;]+);";
+            string patternA = @"^U-(?:[^;]*;)\d\d\d[A-Za-z](?<departureCity>[^;]+);(?:[^;]*;){1}(?<arrivalCity>[^;]+);(?:[^;]*;){1}(?<itinerary>[^;]+);(?:[^;]*;){16}(?<departureCountry>[^;]+);(?<arrivalCountry>[^;]+);";
+            string patternB = @"^H-(?:[^;]*;)\d\d\d[A-Za-z](?<departureCity>[^;]+);(?:[^;]*;){1}(?<arrivalCity>[^;]+);(?:[^;]*;){1}(?<itinerary>[^;]+);(?:[^;]*;){14}(?<departureCountry>[^;]+);(?<arrivalCountry>[^;]+);";
             string pattern = eRecord.AirSegments.Count > 0 ? patternB : patternA;
             Regex regex = new Regex(pattern, RegexOptions.Multiline);
             MatchCollection matches = regex.Matches(input);
