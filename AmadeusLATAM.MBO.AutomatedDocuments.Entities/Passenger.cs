@@ -1,7 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
+﻿using System.Collections.Generic;
 
 namespace AmadeusLATAM.MBO.AutomatedDocuments.Entities
 {
@@ -21,6 +18,14 @@ namespace AmadeusLATAM.MBO.AutomatedDocuments.Entities
         {
             get { return _passengerNumber; }
             set { _passengerNumber = value; }
+        }
+
+        private int _passengerOriginNumber;
+
+        public int PassengerOriginNumber
+        {
+            get { return _passengerOriginNumber; }
+            set { _passengerOriginNumber = value; }
         }
 
         private string _passengerName;

@@ -159,9 +159,7 @@ namespace AmadeusLATAM.MBO.AutomatedDocuments.Reader
             {
                 foreach (Passenger passenger in eRecord.Passengers)
                 {
-                    var passengerAncillaries = ancillaries.Where(a => a.PassengerId == passenger.PassengerNumber).ToList();
-
-                    passenger.Ancillaries = passengerAncillaries;
+                    passenger.Ancillaries = ancillaries.Where(a => a.PassengerId == passenger.PassengerOriginNumber).ToList();
                 }
             }
         }
@@ -1287,6 +1285,7 @@ namespace AmadeusLATAM.MBO.AutomatedDocuments.Reader
                                 Rizes = GetRiz(input, id + 1),
                                 TourCode = GetTourCode(input),
                                 Fsr = GetFsrs(input, intPaxNumber),
+                                PassengerOriginNumber = int.Parse(pax.Groups["psgrnbr"].Value)
                             };
 
                             id += 1;
@@ -1544,7 +1543,7 @@ namespace AmadeusLATAM.MBO.AutomatedDocuments.Reader
 
         private List<Ticket> GetAncillaries(string input)
         {
-            string pattern = @"^EMD(?:[^;]+;){5}[A-Za-z](?<id>[^;]+);(?:[^;]+;){2};(?:[^;]+;)(?<departureCity>[^;]+);(?<arrivalCity>[^;]+);(?:[^;]+;){7};(?:[^;]+;){1};;;;;;(?:[^;]+;){1}(?<baseFareCurrency>[A-Za-z]+)\s+(?<baseFare>[0-9]+);N;;(?<totalFareCurrency>[A-Za-z]+)\s+(?<totalFare>[0-9]+);;(?<data>[^;]*;){103}[A-Za-z](?<passengerId>[^;]+);";
+            string pattern = @"^EMD(?:[^;]+;){5}[A-Za-z](?<id>[^;]+);(?:[^;]*;){4}(?<departureCity>[^;]*);(?<arrivalCity>[^;]*);(?:[^;]*;){16}(?<baseFareCurrency>[A-Za-z]+)\s+(?<baseFare>[0-9]+);(?:[^;]*;){2}(?<totalFareCurrency>[A-Za-z]+)\s+(?<totalFare>[0-9]+);;(?<data>[^;]*;){103}[A-Za-z](?<passengerId>[0-9])";
             Regex regex = new Regex(pattern, RegexOptions.Multiline);
             MatchCollection matches = regex.Matches(input);
             var ancillaries = new List<Ticket>();
@@ -1640,12 +1639,12 @@ namespace AmadeusLATAM.MBO.AutomatedDocuments.Reader
 
         private void SetCreditCardInfo(Payments payment, string creditCardData)
         {
-            string pattern = @"^[A-Za-z]+(?<number>[0-9]+)[A-Za-z0-9]+/(?<expirationDate>[0-9]+)/+[A-Za-z](?<approvalCode>[0-9]+)";
+            string pattern = @"^[A-Za-z]+(?<number>[^;]*)/(?<expirationDate>[0-9]+)/+[A-Za-z](?<approvalCode>[0-9]+)";
             Regex regex = new Regex(pattern);
             Match match = regex.Match(creditCardData);
 
-            payment.CardNumber = match.Groups["number"].Value;
-            payment.ExpirationDate = $"01{match.Groups["expirationDate"].Value}";
+            payment.CardNumber = match.Groups["number"].Value.Substring(0,16);
+            payment.ExpirationDate = $"01/{match.Groups["expirationDate"].Value.Substring(0,2)}/{match.Groups["expirationDate"].Value.Substring(2)}";
             payment.ApprovalNumber = match.Groups["approvalCode"].Value;
         }
 
@@ -1693,10 +1692,10 @@ namespace AmadeusLATAM.MBO.AutomatedDocuments.Reader
             return ancillary;
         }
 
-        private List<Itinerario> GetAncillaryItineraries( string departureCity, string arrivalCity, string input) //(?<data>[^;]*;){103}
+        private List<Itinerario> GetAncillaryItineraries( string departureCity, string arrivalCity, string input)
         {
             string patternA = @"^U-(?:[^;]*;)\d\d\d[A-Za-z](?<departureCity>[^;]+);(?:[^;]*;){1}(?<arrivalCity>[^;]+);(?:[^;]*;){1}(?<itinerary>[^;]+);(?:[^;]*;){16}(?<departureCountry>[^;]+);(?<arrivalCountry>[^;]+);";
-            string patternB = @"^H-(?:[^;]*;)\d\d\d[A-Za-z](?<departureCity>[^;]+);(?:[^;]*;){1}(?<arrivalCity>[^;]+);(?:[^;]*;){1}(?<itinerary>[^;]+);(?:[^;]*;){14}(?<departureCountry>[^;]+);(?<arrivalCountry>[^;]+);";
+            string patternB = @"^H-(?:[^;]*;)\d\d\d[A-Za-z](?<departureCity>[^;]+);(?:[^;]*;){1}(?<arrivalCity>[^;]+);(?:[^;]*;){1}(?<itinerary>[^;]*(?<!\bVOID\b));(?:[^;]*;){14}(?<departureCountry>[^;]+);(?<arrivalCountry>[^;]+);";
             string pattern = eRecord.AirSegments.Count > 0 ? patternB : patternA;
             Regex regex = new Regex(pattern, RegexOptions.Multiline);
             MatchCollection matches = regex.Matches(input);
@@ -1707,6 +1706,7 @@ namespace AmadeusLATAM.MBO.AutomatedDocuments.Reader
                 string departureCityCode = match.Groups["departureCity"].Value;
                 string arrivalCityCode = match.Groups["arrivalCity"].Value;
                 var departureDate = DateUtils.GetDateFromCentralSystemDateDDMMMandTimeHHmm(match.Groups["itinerary"].Value.Substring(29).Trim(), match.Groups["itinerary"].Value.Substring(20, 4).Trim(), eRecord.DateCreation, 0);
+               
                 if (departureCityCode == departureCity && arrivalCityCode == arrivalCity)
                 {
                     itinerary.Clases = this.GetServiceClassesFromEmd(match.Groups["itinerary"].Value);
@@ -1714,8 +1714,20 @@ namespace AmadeusLATAM.MBO.AutomatedDocuments.Reader
                     itinerary.HoraPrimerVuelo = departureDate.ToShortTimeString();
                     itinerary.Itinerary = $"{departureCity} {arrivalCity}";
                     itinerary.FlightNumbers = new List<string> { match.Groups["itinerary"].Value.Substring(3, 7).Trim() };
-                    itinerary.IsInternacional = match.Groups["departureCountry"].Value != "CO" || match.Groups["arrivalCountry"].Value != "CO";
+                    itinerary.IsInternacional = match.Groups["departureCountry"].Value != "CO" || match.Groups["arrivalCountry"].Value != "CO";                    
                 }
+
+                else if (string.IsNullOrEmpty(departureCity) || string.IsNullOrEmpty(arrivalCity))
+                {
+                    itinerary.Clases = this.GetServiceClassesFromEmd(match.Groups["itinerary"].Value);
+                    itinerary.FechaPrimerVuelo = departureDate.ToShortDateString();
+                    itinerary.HoraPrimerVuelo = departureDate.ToShortTimeString();
+                    itinerary.Itinerary = $"{departureCityCode} {arrivalCityCode}";
+                    itinerary.FlightNumbers = new List<string> { match.Groups["itinerary"].Value.Substring(3, 7).Trim() };
+                    itinerary.IsInternacional = match.Groups["departureCountry"].Value != "CO" || match.Groups["arrivalCountry"].Value != "CO";
+
+                    return new List<Itinerario> { itinerary };
+                }                
             }
 
             return new List<Itinerario> { itinerary };
