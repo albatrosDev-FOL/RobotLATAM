@@ -159,7 +159,7 @@ namespace AmadeusLATAM.MBO.AutomatedDocuments.Reader
             {
                 foreach (Passenger passenger in eRecord.Passengers)
                 {
-                    passenger.Ancillaries = ancillaries.Where(a => a.PassengerId == passenger.PassengerOriginNumber).ToList();
+                    passenger.Ancillaries = ancillaries.Where(a => a.PassengerId == passenger.PassengerOriginNumber).ToList();                     
                 }
             }
         }
@@ -1244,6 +1244,7 @@ namespace AmadeusLATAM.MBO.AutomatedDocuments.Reader
                             Rizes = GetRiz(input, id + 1),
                             TourCode = GetTourCode(input),
                             Fsr = GetFsrs(input, intPaxNumber),
+                            PassengerOriginNumber = int.Parse(pax.Groups["psgrnbr"].Value)
                         };
 
                         id += 1;
