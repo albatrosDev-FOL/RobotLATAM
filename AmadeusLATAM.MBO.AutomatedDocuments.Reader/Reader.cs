@@ -1575,7 +1575,8 @@ namespace AmadeusLATAM.MBO.AutomatedDocuments.Reader
                     NumericAirline = ancillaryData.IataCode,
                     Itinerarios = itinerario,
                     TktType = itinerario[0].IsInternacional ? "I" : "N",
-                    Payment = GetEmdPayment(input, match.Groups["id"].Value, decimal.Parse(match.Groups["totalFare"].Value))
+                    Payment = GetEmdPayment(input, match.Groups["id"].Value, decimal.Parse(match.Groups["totalFare"].Value)),
+                    ConjutiveTicketNumber = false,              
                 };
 
                 ancillaries.Add(ancillary);
@@ -1586,7 +1587,7 @@ namespace AmadeusLATAM.MBO.AutomatedDocuments.Reader
 
         private Payments GetEmdPayment(string input, string ticketId, decimal totalFare)
         {
-            string pattern = @"^MFP(?<data>[^;]*);;;D(?<ticketId>[0-9])";
+            string pattern = @"^MFP(?:O/)?(?<data>[^;]*);;;D(?<ticketId>\d{1,2})";
             Regex regex = new Regex(pattern, RegexOptions.Multiline);
             MatchCollection matches = regex.Matches(input);
             var payment = new Payments();
@@ -1644,9 +1645,12 @@ namespace AmadeusLATAM.MBO.AutomatedDocuments.Reader
             Regex regex = new Regex(pattern);
             Match match = regex.Match(creditCardData);
 
-            payment.CardNumber = match.Groups["number"].Value.Substring(0,16);
-            payment.ExpirationDate = $"01/{match.Groups["expirationDate"].Value.Substring(0,2)}/{match.Groups["expirationDate"].Value.Substring(2)}";
-            payment.ApprovalNumber = match.Groups["approvalCode"].Value;
+            if (match.Success)
+            {
+                payment.CardNumber = match.Groups["number"].Value.Substring(0,16);
+                payment.ExpirationDate = $"01/{match.Groups["expirationDate"].Value.Substring(0,2)}/{match.Groups["expirationDate"].Value.Substring(2)}";
+                payment.ApprovalNumber = match.Groups["approvalCode"].Value;
+            }
         }
 
         private List<Tax> GetEmdTaxes(CaptureCollection captures)
@@ -1657,15 +1661,18 @@ namespace AmadeusLATAM.MBO.AutomatedDocuments.Reader
             {
                 if (capture.Value.StartsWith("T"))
                 {
-                    string pattern = @"^T-\s(?<currencyCode>[A-Za-z0-9]+)\s+(?<amount>[0-9]+)(?<code>[A-Za-z]+)";
+                    string pattern = @"^T-[A-Za-z\s](?<currencyCode>[A-Za-z0-9]+)\s+(?<amount>[0-9]+)(?<code>[A-Za-z]+)";
                     Match match = Regex.Match(capture.Value, pattern);
 
-                    taxes.Add(new Tax
+                    if (match.Success)
                     {
-                        CurrencyCode = match.Groups["currencyCode"].Value,
-                        TaxAmount = decimal.Parse(match.Groups["amount"].Value),
-                        TaxCode = match.Groups["code"].Value
-                    });
+                        taxes.Add(new Tax
+                        {
+                            CurrencyCode = match.Groups["currencyCode"].Value,
+                            TaxAmount = decimal.Parse(match.Groups["amount"].Value),
+                            TaxCode = match.Groups["code"].Value
+                        });
+                    }
                 }
             }
 
@@ -1840,7 +1847,6 @@ namespace AmadeusLATAM.MBO.AutomatedDocuments.Reader
         private List<Payment> GetPayments(string input)
         {
             List<Payment> lstPayments = new List<Payment>();
-            //string pFOPSimple = @"\nFP(?<fop>(?<fopcash>CASH)?(?<fopCC>\+?CC((?<frach>\w{2})(?<trjtnbr>\d{14,16})\/(?<exp>\d{4})\/(?<amtinfo>(?<crrtype>[A-Z]{3})(?<amt>\d+(\.\d+)?)\/)?(?<aprnbr>\w+))?)?)";
             string pFOPSimple = Regx.PFOPSimple;
             string pFOPSimpleNT = Regx.PFOPSimpleNT;
             Regex reg;
@@ -1854,7 +1860,6 @@ namespace AmadeusLATAM.MBO.AutomatedDocuments.Reader
             }
 
             Match match = reg.Match(input);
-
 
             if (match.Success)
             {
@@ -1911,12 +1916,8 @@ namespace AmadeusLATAM.MBO.AutomatedDocuments.Reader
                     }
                 }
                 else
-                {
-                    //string pFOPExchange = @"\n(?<fopEx>FPO\/\w*\+?\w*?\+\/((?<fopcashEx>(CASH))?((?<fopCCEx>\+?CC((?<frach>\w{2})(?<trjtnbr>\d{14,16})\/(?<exp>\d{4})\/(?<amtinfo>(?<crrtype>[A-Z]{3})(?<amt>\d+(\.\d+)?))\/?(?<aprnbr>\w+))))?))";
-                    //string pFOPExchange = @"\n(?<fopEx>FPO\/\w*\+?\w*?((\+?\/?)((?<fopcashEx>(CASH))?((?<fopCCEx>\+?CC((?<frach>\w{2})(?<trjtnbr>\d{14,16})\/(?<exp>\d{4})\/(?<amtinfo>(?<crrtype>[A-Z]{3})(?<amt>\d+(\.\d+)?))\/?(?<aprnbr>\w+))))?)))";
-                    //string pFOPExchange = @"\n(?<fopEx>FPO\/\w*\+?\w*?((\+?\/?)((?<fopcashEx>(CASH))?((?<fopCCEx>\+?CC((?<frach>\w{2})(?<trjtnbr>\d{14,16})\/(?<exp>\d{4})\/(?<amtinfo>(?<crrtype>[A-Z]{3})(?<amt>\d+(\.\d+)?))\/?(?<aprnbr>\w+))))?)))";
-                    string pFOPExchange = Regx.PFOPExchange;
-                    //string pFOPExchange = @"\n(?<fopEx>FPO\/\w*\+?\w*?\+\/(?<fop>(?<fopcashEx>CASH)?(?<fopCCEx>\+?CC((?<frach>\w{2})(?<trjtnbr>\d{14,16})\/(?<exp>\d{4})\/(?<amtinfo>(?<crrtype>[A-Z]{3})(?<amt>\d+(\.\d+)?)\/)?(?<aprnbr>\w+))?)?))"; 
+                {                    
+                    string pFOPExchange = @"[NULL|\n|\s](?<fopEx>FPO\/\w*\+?\w*?\+?\/?(?<fop>(?<fopcash>CASH)?(?<fopCC>\+?CC((?<frach>\w{2})(?<trjtnbr>[A-Z0-9]{14,20})\/(?<exp>\d{4,10})(\*\w+)?\/(?<amtinfo>(?<crrtype>[A-Z]{3})(?<amt>\d+(\.\d+)?)\/)?(?<aprnbr>\w+))?)?))";
 
                     Regex regEx = new Regex(pFOPExchange, RegexOptions.Multiline);
                     Match matchEx = regEx.Match(input);

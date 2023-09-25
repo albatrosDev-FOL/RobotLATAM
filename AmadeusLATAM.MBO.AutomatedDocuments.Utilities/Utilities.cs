@@ -1542,17 +1542,7 @@ namespace AmadeusLATAM.MBO.AutomatedDocuments.Utilities
 
                                 oSaveFile.FileDetails.Add(FileDetails);
 
-                                bool IsChecked = false;
-
-                                List<string> ExchTKT = new List<string>();
-
-                                if (!string.IsNullOrEmpty(itemPassenger.Exchange))
-                                {
-                                    IsChecked = true;
-                                    ExchTKT = ValidateExchengeTKT(itemPassenger.Exchange);
-                                }
-
-                                RM_DAL.InsertTicketData(ancillary, FileDetails, IsChecked, ExchTKT, ancillary.Fares[0]);
+                                RM_DAL.InsertTicketData(ancillary, FileDetails, false, new List<string>(), ancillary.Fares[0]);
 
                                 var itemAirSegment = new AirSegment
                                 {
