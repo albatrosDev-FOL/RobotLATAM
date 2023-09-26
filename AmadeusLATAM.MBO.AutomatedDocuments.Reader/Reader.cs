@@ -1661,7 +1661,7 @@ namespace AmadeusLATAM.MBO.AutomatedDocuments.Reader
             {
                 if (capture.Value.StartsWith("T"))
                 {
-                    string pattern = @"^T-[A-Za-z\s](?<currencyCode>[A-Za-z0-9]+)\s+(?<amount>[0-9]+)(?<code>[A-Za-z]+)";
+                    string pattern = @"^T-\s(?<currencyCode>[A-Za-z0-9]+)\s+(?<amount>[0-9]+)(?<code>[A-Za-z]+)";
                     Match match = Regex.Match(capture.Value, pattern);
 
                     if (match.Success)
