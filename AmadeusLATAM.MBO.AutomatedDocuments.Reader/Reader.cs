@@ -1544,7 +1544,7 @@ namespace AmadeusLATAM.MBO.AutomatedDocuments.Reader
 
         private List<Ticket> GetAncillaries(string input)
         {
-            string pattern = @"^EMD(?:[^;]+;){5}[A-Za-z](?<id>[^;]+);(?:[^;]*;){4}(?<departureCity>[^;]*);(?<arrivalCity>[^;]*);(?:[^;]*;){16}(?<baseFareCurrency>[A-Za-z]+)\s+(?<baseFare>[0-9]+);(?:[^;]*;){2}(?<totalFareCurrency>[A-Za-z]+)\s+(?<totalFare>[0-9]+);;(?<data>[^;]*;){103}[A-Za-z](?<passengerId>[0-9])";
+            string pattern = @"^EMD(?:[^;]+;){5}[A-Za-z](?<id>[^;]+);(?:[^;]*;){4}(?<departureCity>[^;]*);(?<arrivalCity>[^;]*);(?:[^;]*;){16}(?<baseFareCurrency>[A-Za-z]+)\s+(?<baseFare>[0-9]+);(?:[^;]*;){4}(?<data>[^;]*;){99}(?<totalFareCurrency>[A-Za-z]+)\s*(?<totalFare>[0-9]+);(?:[^;]*;){3}[A-Za-z](?<passengerId>[0-9])";
             Regex regex = new Regex(pattern, RegexOptions.Multiline);
             MatchCollection matches = regex.Matches(input);
             var ancillaries = new List<Ticket>();
@@ -1563,10 +1563,10 @@ namespace AmadeusLATAM.MBO.AutomatedDocuments.Reader
                     {
                         new Fare
                         {
-                            BaseFare = decimal.Parse(match.Groups["baseFare"].Value),
+                            BaseFare = decimal.Parse(match.Groups["totalFare"].Value) == 0 ? 0 : decimal.Parse(match.Groups["baseFare"].Value),
                             CurrencyTypeCode = match.Groups["baseFareCurrency"].Value,
                             Total = decimal.Parse(match.Groups["totalFare"].Value),
-                            CurrencyCodeTotal = match.Groups["totalFare"].Value,
+                            CurrencyCodeTotal = match.Groups["totalFareCurrency"].Value,
                             Taxes = this.GetEmdTaxes(match.Groups["data"].Captures)
                         }
                     },
