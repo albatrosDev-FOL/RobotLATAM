@@ -1,19 +1,14 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.IO;
-using System.Data;
-using AmadeusLATAM.MBO.AutomatedDocuments.Entities;
-using System.Text.RegularExpressions;
-using AmadeusLATAM.MBO.AutomatedDocuments.Common;
-using AmadeusLATAM.MBO.AutomatedDocuments.Reader.Utils;
-using System.Collections;
-using System.Globalization;
+﻿using AmadeusLATAM.MBO.AutomatedDocuments.Common;
 using AmadeusLATAM.MBO.AutomatedDocuments.DAL.Managements;
-using AmadeusLATAM.MBO.AutomatedDocuments.DAL;
-using AmadeusLATAM.CDS.TurismoMASO_Reader.TRMServicio;
-using mshtml;
+using AmadeusLATAM.MBO.AutomatedDocuments.Entities;
+using AmadeusLATAM.MBO.AutomatedDocuments.Reader.Utils;
+using System;
+using System.Collections.Generic;
+using System.Data;
+using System.Globalization;
+using System.IO;
+using System.Linq;
+using System.Text.RegularExpressions;
 
 namespace AmadeusLATAM.MBO.AutomatedDocuments.Reader
 {
@@ -1647,7 +1642,7 @@ namespace AmadeusLATAM.MBO.AutomatedDocuments.Reader
 
             if (match.Success)
             {
-                payment.CardNumber = match.Groups["number"].Value.Substring(0,16);
+                payment.CardNumber = match.Groups["number"].Value;
                 payment.ExpirationDate = $"01/{match.Groups["expirationDate"].Value.Substring(0,2)}/{match.Groups["expirationDate"].Value.Substring(2)}";
                 payment.ApprovalNumber = match.Groups["approvalCode"].Value;
             }

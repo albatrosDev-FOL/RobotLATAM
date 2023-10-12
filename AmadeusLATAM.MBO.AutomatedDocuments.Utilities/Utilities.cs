@@ -1516,7 +1516,7 @@ namespace AmadeusLATAM.MBO.AutomatedDocuments.Utilities
 
                                 FileDetails.PaxFirstName = Name;
                                 FileDetails.PaxLastName = LastName;
-                                FileDetails.IsAir = true;
+                                FileDetails.IsAir = false;
                                 FileDetails.PriceRefID = null;
                                 FileDetails.PaxType = itemPassenger.PassengerType;
                                 FileDetails.ProductStateId = 2;
@@ -1529,13 +1529,13 @@ namespace AmadeusLATAM.MBO.AutomatedDocuments.Utilities
 
                                 if (ancillary.TktType == "I")
                                 {
-                                    FileDetails.SubProductId = 12;
-                                    FileDetails.ProductId = 4;
+                                    FileDetails.SubProductId = 21;
+                                    FileDetails.ProductId = 9990;
                                 }
                                 else
                                 {
-                                    FileDetails.SubProductId = 3;
-                                    FileDetails.ProductId = 3;
+                                    FileDetails.SubProductId = 20;
+                                    FileDetails.ProductId = 9991;
                                 }                               
 
                                 FileDetails.FileDetailId = FileDetailId = FileDetailIdAIRWithIMR = System.Convert.ToInt32(RM_DAL.InsertFileDetailData(FileDetails, oSaveFile));
@@ -3103,7 +3103,7 @@ namespace AmadeusLATAM.MBO.AutomatedDocuments.Utilities
 
                             foreach (FileDetailsCheck itemFileDetail in oSaveFile.FileDetails)
                             {
-                                if (!isVenezuela)
+                                if (!isVenezuela && itemFileDetail.SubProductId != 20 && itemFileDetail.SubProductId != 21)
                                 {
                                     if (itemFileDetail.IsAir)
                                     {
