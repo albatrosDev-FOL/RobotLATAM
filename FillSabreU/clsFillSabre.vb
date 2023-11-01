@@ -274,11 +274,8 @@ Public Class clsFillSabre
         '    System.IO.Directory.GetFiles(Me.mstrDirFill, Trim(Me.strLocator) & "*.Fil")
 
 
-
-
-        Dim dirs As String() = _
+        Dim dirs As String() =
             System.IO.Directory.GetFiles(Me.mstrDirFill, Trim(Me.strLocator) & "*." & Me.Extension)
-
 
         Dim dir As String
 
@@ -307,10 +304,11 @@ Public Class clsFillSabre
         ' verificamos que el fill sea emision de tkt y facturacion (1 y 2)
         ' parece que en el caso de tkt manual es 2
         'blnHasClient = False
-        If strFill.Substring(0, 2) = "AA" And _
-                strFill.Substring(11, 2) = "M0" And _
-                (strFill.Substring(13, 1) = "1" Or _
-                 strFill.Substring(13, 1) = "2") Then
+        If strFill.Substring(0, 2) = "AA" And
+                strFill.Substring(11, 2) = "M0" And
+                (strFill.Substring(13, 1) = "1" Or
+                 strFill.Substring(13, 1) = "2" Or
+                 strFill.Substring(13, 1) = "A") Then
 
             drNewRow = dsRegistry.Tables("Readed").NewRow
             drNewRow("FileName") = dir
@@ -325,24 +323,13 @@ Public Class clsFillSabre
 
                     'oct. 20/06 Edgar Piraneque
                     'Ajuste para recibir Interfaz contable M8
-                    If strFill.Substring(0, 2) = "M1" Or _
-                       strFill.Substring(0, 2) = "M2" Or _
-                       strFill.Substring(0, 2) = "M3" Or _
-                       strFill.Substring(0, 2) = "M5" Or _
-                       strFill.Substring(0, 2) = "M6" Or _
-                       strFill.Substring(0, 2) = "M8" Then
-                        'nonecesitamos m9
-                        '  Or _
-                        '(strFill.Substring(0, 2) = "M9" And _
-                        ' strFill.Substring(4, 2) = "CL") Then
-
-                        '' ahora se va sin remark de cliente
-                        'If (strFill.Substring(0, 2) = "M9" And _
-                        '    strFill.Substring(4, 2) = "CL") Then
-
-                        '    blnHasClient = True
-
-                        'End If
+                    If strFill.Substring(0, 2) = "M1" Or
+                       strFill.Substring(0, 2) = "M2" Or
+                       strFill.Substring(0, 2) = "M3" Or
+                       strFill.Substring(0, 2) = "M5" Or
+                       strFill.Substring(0, 2) = "M6" Or
+                       strFill.Substring(0, 2) = "M8" Or
+                       strFill.Substring(0, 2) = "MG" Then
 
                         drNewRow = dsRegistry.Tables("Readed").NewRow
                         drNewRow("FileName") = dir
@@ -492,8 +479,6 @@ Public Class clsFillSabre
     End Function
 
     Private Function DataFill()
-        'Dim aSlach As New Collection
-
         Dim aMonth As New Collection
         aMonth.Add(1, "JAN")
         aMonth.Add(2, "FEB")
@@ -577,14 +562,14 @@ Public Class clsFillSabre
                     drNewRow("M2_ForeignFare_Currency") = strAuxiliar.Substring(34, 3)
 
 
-                    If Trim(strAuxiliar.Substring(46, 7)) <> "" And _
+                    If Trim(strAuxiliar.Substring(46, 7)) <> "" And
                     IsNumeric(Trim(strAuxiliar.Substring(46, 7))) Then
                         drNewRow("TaxValue1") = CType(strAuxiliar.Substring(46, 7), Integer)
                     Else
                         drNewRow("TaxValue1") = 0
                     End If
                     drNewRow("TaxCode1") = strAuxiliar.Substring(53, 2)
-                    If Trim(strAuxiliar.Substring(56, 7)) <> "" And _
+                    If Trim(strAuxiliar.Substring(56, 7)) <> "" And
                     IsNumeric(Trim(strAuxiliar.Substring(56, 7))) Then
                         drNewRow("TaxValue2") = CType(strAuxiliar.Substring(56, 7), Integer)
                     Else
@@ -592,7 +577,7 @@ Public Class clsFillSabre
                     End If
                     drNewRow("TaxCode2") = strAuxiliar.Substring(63, 2)
 
-                    If Trim(strAuxiliar.Substring(66, 7)) <> "" And _
+                    If Trim(strAuxiliar.Substring(66, 7)) <> "" And
                     IsNumeric(Trim(strAuxiliar.Substring(66, 7))) Then
                         drNewRow("TaxValue3") = CType(strAuxiliar.Substring(66, 7), Integer)
                     Else
@@ -607,8 +592,8 @@ Public Class clsFillSabre
                     'If strAuxiliar.Length > 65 Then
                     If strAuxiliar.Substring(4, 1) = "1" Then
                         drNewRow = dsRegistry.Tables("Itinerary").NewRow
-                        drNewRow("FlyDate") = New Date(Year(Today()), _
-                            aMonth.Item(strAuxiliar.Substring(11, 3)), _
+                        drNewRow("FlyDate") = New Date(Year(Today()),
+                            aMonth.Item(strAuxiliar.Substring(11, 3)),
                             CType(strAuxiliar.Substring(9, 2), Integer))
                         drNewRow("Segment") = strAuxiliar.Substring(18, 3)
                         drNewRow("Segment1") = strAuxiliar.Substring(38, 3)
@@ -624,7 +609,7 @@ Public Class clsFillSabre
                         Dim regis As Integer
                         regis = dsRegistry.Tables("Passenger").Rows.Count() - 1
 
-                        dsRegistry.Tables("Passenger").Rows(regis).Item("CantM3") = _
+                        dsRegistry.Tables("Passenger").Rows(regis).Item("CantM3") =
                             dsRegistry.Tables("Passenger").Rows(regis).Item("CantM3") - 1
 
                         Me.Cant3R = Me.Cant3R - 1
@@ -648,8 +633,6 @@ Public Class clsFillSabre
                     ElseIf strAuxiliar.Substring(7, 1) = "E" Then
                         drNewRow("Revisado") = True
                     End If
-
-                    'Or strAuxiliar.Substring(7, 1) = "A"
 
                     drNewRow("PaxNo") = CType(strAuxiliar.Substring(4, 2), Integer)
                     drNewRow("Aeroline") = strAuxiliar.Substring(8, 2)
@@ -687,22 +670,22 @@ Public Class clsFillSabre
 
                         drNewRow("Fare") = CType(Trim(strAuxiliar.Substring(iniStr, 8)), Decimal)
 
-                        If strAuxiliar.Substring(aSlach.Item(3) + 1, 3) <> "ONE" And _
-                            strAuxiliar.Substring(aSlach.Item(3) + 1, 3) <> "PER" And _
+                        If strAuxiliar.Substring(aSlach.Item(3) + 1, 3) <> "ONE" And
+                            strAuxiliar.Substring(aSlach.Item(3) + 1, 3) <> "PER" And
                             strAuxiliar.Substring(aSlach.Item(3) + 1, 3) <> "ALL" Then
                             'hay impuesto 1
 
 
                             If IsNumeric(Trim(strAuxiliar.Substring(aSlach.Item(3) + 1, 7))) Then
-                                drNewRow("Tax1") = _
+                                drNewRow("Tax1") =
                                     CType(Trim(strAuxiliar.Substring(aSlach.Item(3) + 1, 7)), Decimal)
                             Else
                                 drNewRow("Tax1") = 0
 
                             End If
 
-                            If strAuxiliar.Substring(aSlach.Item(4) + 1, 3) <> "ONE" And _
-                                               strAuxiliar.Substring(aSlach.Item(4) + 1, 3) <> "PER" And _
+                            If strAuxiliar.Substring(aSlach.Item(4) + 1, 3) <> "ONE" And
+                                               strAuxiliar.Substring(aSlach.Item(4) + 1, 3) <> "PER" And
                                                strAuxiliar.Substring(aSlach.Item(4) + 1, 3) <> "ALL" Then
 
                                 ' hay impuesto 2
@@ -721,8 +704,8 @@ Public Class clsFillSabre
                                 End If
 
 
-                                If strAuxiliar.Substring(aSlach.Item(5) + 1, 3) <> "ONE" And _
-                                                                 strAuxiliar.Substring(aSlach.Item(5) + 1, 3) <> "PER" And _
+                                If strAuxiliar.Substring(aSlach.Item(5) + 1, 3) <> "ONE" And
+                                                                 strAuxiliar.Substring(aSlach.Item(5) + 1, 3) <> "PER" And
                                                                  strAuxiliar.Substring(aSlach.Item(5) + 1, 3) <> "ALL" Then
                                     ' hay impuesto 3
 
@@ -744,8 +727,8 @@ Public Class clsFillSabre
                                 Else
                                     drNewRow("ForPag") = strAuxiliar.Substring(aSlach.Item(6) + 1, 2)
 
-                                    If IsNumeric(strAuxiliar.Substring(aSlach.Item(7) + 1, 1)) And _
-                                    strAuxiliar.Substring(aSlach.Item(7) + 1, 1) <> "1" And _
+                                    If IsNumeric(strAuxiliar.Substring(aSlach.Item(7) + 1, 1)) And
+                                    strAuxiliar.Substring(aSlach.Item(7) + 1, 1) <> "1" And
                                      drNewRow("blnRegisForPago") = False And CType(dsRegistry.Tables("Itinerary").Rows(dsRegistry.Tables("Itinerary").Rows.Count - 1).Item("Number"), Integer) / 4 > 1 Then
                                         drNewRow("Conjuncion") = CType(strAuxiliar.Substring(aSlach.Item(7) + 1, 1), Integer)
                                     End If
@@ -793,8 +776,8 @@ Public Class clsFillSabre
                             Else
                                 drNewRow("ForPag") = strAuxiliar.Substring(aSlach.Item(5) + 1, 2)
 
-                                If IsNumeric(strAuxiliar.Substring(aSlach.Item(6) + 1, 1)) And _
-                                strAuxiliar.Substring(aSlach.Item(6) + 1, 1) <> "1" And _
+                                If IsNumeric(strAuxiliar.Substring(aSlach.Item(6) + 1, 1)) And
+                                strAuxiliar.Substring(aSlach.Item(6) + 1, 1) <> "1" And
                                      drNewRow("blnRegisForPago") = False And CType(dsRegistry.Tables("Itinerary").Rows(dsRegistry.Tables("Itinerary").Rows.Count - 1).Item("Number"), Integer) / 4 > 1 Then
                                     drNewRow("Conjuncion") = CType(strAuxiliar.Substring(aSlach.Item(6) + 1, 1), Integer)
                                 End If
@@ -819,16 +802,13 @@ Public Class clsFillSabre
                                     End If
 
                                 End If
-                                ''''''''''''''''''''''''''''
-
                             End If
-
                         Else
 
                             drNewRow("ForPag") = strAuxiliar.Substring(aSlach.Item(4) + 1, 2)
 
-                            If IsNumeric(strAuxiliar.Substring(aSlach.Item(5) + 1, 1)) And _
-                            strAuxiliar.Substring(aSlach.Item(5) + 1, 1) <> "1" And _
+                            If IsNumeric(strAuxiliar.Substring(aSlach.Item(5) + 1, 1)) And
+                            strAuxiliar.Substring(aSlach.Item(5) + 1, 1) <> "1" And
                             drNewRow("blnRegisForPago") = False And dsRegistry.Tables("Itinerary").Rows.Count / 4 > 1 Then
                                 drNewRow("Conjuncion") = CType(strAuxiliar.Substring(aSlach.Item(5) + 1, 1), Integer)
                             End If
@@ -858,7 +838,7 @@ Public Class clsFillSabre
 
                         End If
 
-                    Else    ' es manual *************           *       ********************
+                    Else
                         drNewRow("Tax3") = 0
 
                         Dim iniStr As Integer
@@ -876,17 +856,17 @@ Public Class clsFillSabre
                         iniStr = aSlach.Item(5) - aSlach.Item(4) - 1
 
                         If IsNumeric(Trim(strAuxiliar.Substring(aSlach.Item(4) + 1, iniStr))) Then
-                            drNewRow("Tax1") = _
+                            drNewRow("Tax1") =
                                 CType(Trim(strAuxiliar.Substring(aSlach.Item(4) + 1, iniStr)), Decimal)
                         Else
-                            drNewRow("Tax1") = _
+                            drNewRow("Tax1") =
                                               CType(Trim(strAuxiliar.Substring(aSlach.Item(4) + 2, iniStr - 1)), Decimal)
                         End If
 
                         iniStr = aSlach.Item(6) - aSlach.Item(5) - 2
 
                         If IsNumeric(Trim(strAuxiliar.Substring(aSlach.Item(5) + 2, iniStr))) Then
-                            drNewRow("Tax2") = _
+                            drNewRow("Tax2") =
                                 CType(Trim(strAuxiliar.Substring(aSlach.Item(5) + 2, iniStr)), Decimal)
                         End If
 
@@ -901,7 +881,7 @@ Public Class clsFillSabre
                             drNewRow("Tipo") = strAuxiliar.Substring(aSlach.Item(10) + 1, 1)
                             drNewRow("TktConjuncion") = strAuxiliar.Substring(aSlach.Item(10) + 7, 10)
                         ElseIf Len(strAuxiliar) > aSlach.Item(8) + 5 Then
-                            If drNewRow("Revisado") = False And _
+                            If drNewRow("Revisado") = False And
                                 strAuxiliar.Substring(aSlach.Item(8) + 5, 1) = "Q" Then
 
                                 drNewRow("Tipo") = strAuxiliar.Substring(aSlach.Item(9) + 1, 1)
@@ -937,48 +917,6 @@ Public Class clsFillSabre
                     End If
 
                     dsRegistry.Tables("Tkt").Rows.Add(drNewRow)
-                    '
-                    'ElseIf strAuxiliar.Substring(0, 2) = "M8" And strAuxiliar.Substring(4, 4) = "S*TA" Then
-
-                    '    Dim intIdSprod As Integer
-                    '    Dim intIniValor As Integer
-                    '    Dim intFinValor As Integer
-                    '    Dim dblValor As Integer
-                    '    Dim intInduser As Integer
-                    '    Dim strSerie As String
-                    '    Dim strNro As String
-                    '    Dim strTicket As String
-                    '    Dim strBusca As String
-                    '    Dim objDatabase As New DataBaseCompV2.clsDbOperation
-                    '    objDatabase.UDLFileWE = System.Environment.SystemDirectory & "\DatabasesConnections\" & Me.udlFile
-                    '    objDatabase.SPName = "sp_GetIdsubproduct"
-                    '    objDatabase.ResultType = DB_Component_V2.DataBaseCompV2.clsDbOperation.enResultType.rtNonQuery
-                    '    objParameters = New Collection
-
-                    '    AddParameter("@IdSubproduct", DbType.Int16, 0, ParameterDirection.InputOutput)
-
-                    '    If objDatabase.ExecuteSP(objParameters) Then
-                    '        intIdSprod = objParameters.Item(1).value()
-                    '    End If
-
-                    '    intIniValor = InStr(strAuxiliar, "VEF") + 4
-                    '    intFinValor = InStr(intIniValor, strAuxiliar, "/")
-                    '    dblValor = CDbl(strAuxiliar.Substring(intIniValor, intFinValor))
-
-                    '    intInduser = strAuxiliar.Substring(strAuxiliar.Length - 1)
-                    '    strBusca = "PaxNo = " & intInduser & ""
-
-                    '    Dim foundRow() As DataRow = dsRegistry.Tables("Tkt").Select(strBusca)
-                    '    strSerie = foundRow(0).Item("Serie")
-                    '    strNro = foundRow(0).Item("Numero")
-                    '    strTicket = strSerie & "-" & strNro
-
-                    '    drNewRow = dsReserva.Tables("FileDetails").NewRow
-                    '    drNewRow("SubProductId") = intIdSprod
-                    '    drNewRow("FareWithTaxes") = dblValor
-                    '    drNewRow("Fare") = dblValor
-                    '    drNewRow("AmadeusValidationValue") = strTicket
-                    '    dsReserva.Tables("FileDetails").Rows.Add(drNewRow)
 
                 ElseIf strAuxiliar.Substring(0, 2) = "M6" Then
                     '************************************************************
@@ -1096,10 +1034,6 @@ Public Class clsFillSabre
                     'If CountItem > 0 Then intItemM2 = intItemM2 + CountItem - 1
                     intItemM6 = intItemM6 + 1
 
-
-
-
-
                 ElseIf strAuxiliar.Substring(0, 2) = "M9" Then ' remark de cliente
                     ' 5X/-CL/1
 
@@ -1108,10 +1042,30 @@ Public Class clsFillSabre
 
                     dsRegistry.Tables("PNR").Rows(0).BeginEdit()
 
-                    dsRegistry.Tables("PNR").Rows(0).Item("ThirdID") = _
+                    dsRegistry.Tables("PNR").Rows(0).Item("ThirdID") =
                         CType(strAuxiliar.Substring(7, intLong - 7), Integer)
 
                     dsRegistry.Tables("PNR").Rows(0).EndEdit()
+
+                ElseIf strAuxiliar.Substring(0, 2) = "MG" Then
+                    drNewRow = dsRegistry.Tables("Tkt").NewRow
+                    drNewRow = dsRegistry.Tables("Tkt").NewRow
+                    drNewRow("blnRegisForPago") = False
+                    drNewRow("Revisado") = False
+                    drNewRow("Conjuncion") = 0
+                    drNewRow("Electronico") = False
+                    drNewRow("TktConjuncion") = ""
+
+                    If strAuxiliar.Substring(38, 1) <> "" Then
+                        drNewRow("Revisado") = True
+                    End If
+
+                    drNewRow("PaxNo") = CType(strAuxiliar.Substring(4, 2), Integer)
+                    drNewRow("Aeroline") = strAuxiliar.Substring(8, 2)
+                    drNewRow("Serie") = strAuxiliar.Substring(11, 4)
+                    drNewRow("Numero") = strAuxiliar.Substring(15, 6)
+
+
 
                 End If
 
