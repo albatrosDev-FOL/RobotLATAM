@@ -311,7 +311,6 @@ namespace Robot
 
                             switch (oFile.Extension.ToUpper())
                             {
-
                                 case ".FIL": //Sabre
                                     GDSId = 2;
                                     oRoutesFiles = oUtilities.LoadXML(Application.StartupPath);
@@ -478,7 +477,6 @@ namespace Robot
                                         break;
                                     }
 
-
                                 default: //Amadeus [Lot of Extension Types]
                                     GDSId = 1;
                                     FileProcess = oRoutesFiles.PathOkProcess[0] + "\\" + OriginalFile;
@@ -489,6 +487,7 @@ namespace Robot
                                     ProcessOK = true;
                                     break;
                             }
+
                             oUtilities.GDSId = GDSId;
 
                             if (sXML.Length > 600 || IsPNR)
@@ -504,13 +503,11 @@ namespace Robot
                                     if (ReadUIR.OKProcess)
                                     {
                                         string mensaje = null;
+
                                         if (oUtilities.FileSaveSabre(oSave, out mensaje))
                                         {
-                                            if (!oUtilities.IsIMR)
-                                            {
+                                            if (!oUtilities.IsIMR)                                            
                                                 oUtilities.SaveValidationLog(OriginalFile, oUtilities.PNR, GDSId, sXML, oUtilities.DocState, oUtilities.IsIMR, oUtilities.Obsrv, oUtilities.FileID, oUtilities.GDSSign);
-
-                                            }
                                         }
                                         else
                                         {
@@ -524,8 +521,8 @@ namespace Robot
                                         {
                                             ShowBallon(mensaje);
                                         }
-
                                     }
+
                                     else
                                     {
                                         if (!oUtilities.IsIMR)
@@ -534,9 +531,9 @@ namespace Robot
                                         FileProcess = FileFail;
                                     }
                                 }
+
                                 if (oUtilities.GDSId == 1)
                                 {
-
                                     if (oUtilities.FileSave(sXML))
                                     {
                                         if (!oUtilities.IsIMR)
@@ -548,7 +545,6 @@ namespace Robot
                                             oUtilities.SaveValidationLog(OriginalFile, oUtilities.PNR, GDSId, sXML, oUtilities.DocState, oUtilities.IsIMR, oUtilities.Obsrv, oUtilities.FileID, oUtilities.GDSSign);
                                         FileProcess = FileFail;
                                     }
-                                    //InitializeTimer();
                                 }
 
                                 try

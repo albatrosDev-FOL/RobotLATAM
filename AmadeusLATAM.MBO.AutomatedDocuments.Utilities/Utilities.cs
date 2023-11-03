@@ -551,8 +551,6 @@ namespace AmadeusLATAM.MBO.AutomatedDocuments.Utilities
         public bool FileSaveSabre(FileCheck oSaveFile, out string mensaje)
         {
             bool facturado = false;
-            //bool save = false;
-
             mensaje = null;
 
             if (oSaveFile == null)
@@ -569,7 +567,6 @@ namespace AmadeusLATAM.MBO.AutomatedDocuments.Utilities
 
             #region Descuento y TA
 
-
             //CREAR REGISTRO TA PARA SABRE EN LA FACTURA SE CREA ANTES DE QUE VAYA A CREAR LA FACTURA Y ANTES VALIDE SI NO ESTA FACTURADO
             if (GenerateRef == 0 || GenerateRef == 3)
             {
@@ -583,11 +580,9 @@ namespace AmadeusLATAM.MBO.AutomatedDocuments.Utilities
 
                 if (fee == 0 && ivaFee == 0)
                 {
-
                     foreach (FileDetailsCheck itemFileDetail in oSaveFile.FileDetails)
                     {
-
-                        if (!itemFileDetail.IsAir)// PREGUNTAR QUE SIGNIFICA AIR
+                        if (!itemFileDetail.IsAir)
                         {
                             FileDetailsCheck FD;
                             TAFee.FileDetailID = itemFileDetail.FileDetailId;
@@ -621,8 +616,8 @@ namespace AmadeusLATAM.MBO.AutomatedDocuments.Utilities
                                 FD.FileDetailId = TAFee.IDFee;
                                 FDL.Add(FD);
                             }
-
                         }
+
                         else
                         {
                             int intSubProductType = Convert.ToInt32(RM_DAL.LoadProductType(itemFileDetail.SubProductId));
@@ -666,21 +661,17 @@ namespace AmadeusLATAM.MBO.AutomatedDocuments.Utilities
                     }
                 }
 
-
                 GenerarDescuento(ref oSaveFile, out mensaje);
-
             }
 
             #endregion
-
-            // TIPO FACTURA
+            
             if (GenerateRef == 3)
             {
                 if (documentoTipoFactura(oSaveFile, out mensaje))
                 {
                     facturado = true;
                 }
-
             }
 
             return facturado;
@@ -1461,8 +1452,7 @@ namespace AmadeusLATAM.MBO.AutomatedDocuments.Utilities
                     }
                     #endregion
 
-
-                    TKTVoidTRM = (RM_DAL.GetTRM(oSaveFile, true));//(RM_DAL.GetTRM_VE(oSaveFile, false));
+                    TKTVoidTRM = (RM_DAL.GetTRM(oSaveFile, true));
                     #region FileDetails
 
                     //Retrieve TRM
@@ -1482,8 +1472,8 @@ namespace AmadeusLATAM.MBO.AutomatedDocuments.Utilities
                     else
                         oSaveFile.DocIssuesSpecial.Remove(5);
 
-                    //////////////PRUEBA
                     oSaveFile.FileDetails = new List<FileDetailsCheck>();
+
                     foreach (Passenger itemPassenger in _eRecord.Passengers)
                     {
                         strErrorDescription = "";

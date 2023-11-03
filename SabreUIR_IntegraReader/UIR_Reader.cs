@@ -265,7 +265,6 @@ namespace SabreUIR_IntegraReader
             try
             {
                 objSab.LoadFill();
-
                 oSaveFile = InsertFIle();
             }
             catch (Exception ex)
@@ -291,25 +290,19 @@ namespace SabreUIR_IntegraReader
 
                 if (!_oUtilities.IsIMR)
                 {
-
                     RM_DAL.BeginTrans();
 
                     #region File
-
 
                     oSaveFile.TMR = objSab.TRM;
                     oSaveFile.CustomerId = objSab.ThirID;
                     oSaveFile.PNR = objSab.Locator;
                     oSaveFile.AgencyBranchId = objSab.TravelAgencyBranchID;
                     oSaveFile.UserCode = objSab.User;
-                    //oSaveFile.FileStateId = FROM XML VALIDATIONS
                     oSaveFile.CoinIATACode = objSab.CoinIataCode;
                     oSaveFile.DestinationId = objSab.DestinationID;
-                    //oSaveFile.EmpAgentId = objSab.AgentID;
-                    //oSaveFile.EmpSalesmanId = FROM XML VALIDATIONS
                     oSaveFile.Observation = objSab.Observations;
                     oSaveFile.SalesTypeId = objSab.SalesTypeId;
-                    //oSaveFile.DocStatus = FROM XML VALIDATIONS
                     oSaveFile.ServiceOrder = oUtilities.IsSOAct ? objSab.ServiceOrder : string.Empty;
 
                     if (oSaveFile.DocIssues.Count == 0)
@@ -341,7 +334,6 @@ namespace SabreUIR_IntegraReader
                         EmployeeID = 0;
                     }
 
-
                     if (CCostCenterId == -1)
                     {
                         oSaveFile.DocIssuesSpecial.Add(8, "");
@@ -354,12 +346,8 @@ namespace SabreUIR_IntegraReader
                         CReasoncodeId = 0;
                     }
 
-
-
                     foreach (DataRow itemFileDetail in objSab.dsReserva.Tables["FileDetails"].Rows)
                     {
-                        //File Details
-
                         FileDetailsData = new FileDetailsCheck();
 
                         int FDId = Convert.ToInt32(itemFileDetail["ID"]);
@@ -383,14 +371,8 @@ namespace SabreUIR_IntegraReader
 
                         FileDetailsData.FileDetailId = System.Convert.ToInt32(RM_DAL.InsertFileDetailData(FileDetailsData, oSaveFile));
 
-                        //TODO: Exchenges TKT
-
-
                         // Ticket Data
-
                         DataRow[] TktXFileDetail = objSab.dsReserva.Tables["Ticket"].Select(string.Format("FileDetailId = {0}", FDId));
-
-
 
                         bool IsChecked = false;
                         bool IsConjucted = false;
@@ -401,12 +383,8 @@ namespace SabreUIR_IntegraReader
 
                         foreach (DataRow itemRIssue in TktXReIssue)
                         {
-                            //IsChecked = System.Convert.ToBoolean(itemRIssue["IsChecked"]);
-                            //IsConjucted = System.Convert.ToBoolean(itemRIssue["IsConjucted"]);
                             ExchTKT.Add(itemRIssue["TicketNumber"].ToString());
                         }
-
-
 
                         foreach (DataRow itemTkt in TktXFileDetail)
                         {
@@ -420,7 +398,6 @@ namespace SabreUIR_IntegraReader
                             RM_DAL.InsertTicketData(itemTicket, FileDetailsData, IsChecked, ExchTKT, f);
                             TicketCount += 1;
                         }
-
 
                         //File Taxes Data
 
@@ -436,7 +413,6 @@ namespace SabreUIR_IntegraReader
 
                             RM_DAL.InsertFileTaxesData(FTaxes);
                         }
-
 
                         //Payments Data
 
@@ -781,7 +757,6 @@ namespace SabreUIR_IntegraReader
 
             return oSaveFile;
         }
-
 
         private void ReadRemarksFromFile(string Path)
         {

@@ -5,6 +5,7 @@ Imports System.Text.RegularExpressions
 Imports Suppliers
 Imports ThirdParties
 Imports AmadeusLATAM.MBO.AutomatedDocuments.DAL
+Imports System.Linq
 
 
 'Autor:             Manuel Borroto
@@ -356,13 +357,6 @@ Public Class clsFillSabre
 
             dir = dirs(dirs.Length - 1)
 
-            'Dim Destination As String = Me.mstrDirCopyFill & _
-            'dir.Substring(Len(Me.mstrDirFill), Len(dir) - Len(Me.mstrDirFill))
-
-            'System.IO.File.Copy(Source, Destination, True)
-            'System.IO.File.Delete(Source)
-
-
         Else
             ' AQUI COPIAMOS EL FILL Y LO BORRAMOS
             ' SON LOS QUE NO EMITEN FACTURA
@@ -373,22 +367,9 @@ Public Class clsFillSabre
 
             dir = dirs(dirs.Length - 1)
 
-            'Dim Destination As String = Me.mstrDirCopyFill & _
-            '     dir.Substring(Len(Me.mstrDirFill), Len(dir) - Len(Me.mstrDirFill))
-
-            'System.IO.File.Copy(Source, Destination, True)
-            'System.IO.File.Delete(Source)
-
             Throw New System.Exception("Problemas con el archivo FIL, bájelo nuevamente")
 
         End If
-
-        ' Next
-
-
-        'Loop
-
-
     End Function
 
     Private Function CreateDSRegistry()
@@ -524,14 +505,6 @@ Public Class clsFillSabre
                         End If
 
                         drNewRow("ThirdID") = Me.ThirID
-
-                        'If Me.mblnClient7 Then
-                        '    ' esta es la que debemos siempre leer
-                        '    drNewRow("ThirdID") = CType(strAuxiliar.Substring(19, 7), Integer)
-                        'Else
-                        '    drNewRow("ThirdID") = CType(Trim(strAuxiliar.Substring(16, 3) & _
-                        '         strAuxiliar.Substring(19, 7)), Integer)
-                        'End If
                         drNewRow("CRS") = strAuxiliar.Substring(88, 5)
                         drNewRow("Operator") = strAuxiliar.Substring(133, 3)
                         dsRegistry.Tables("PNR").Rows.Add(drNewRow)
@@ -560,7 +533,6 @@ Public Class clsFillSabre
                     'M2_ForeignFare 
                     drNewRow("M2_ForeignFare") = CType(strAuxiliar.Substring(37, 8), Decimal)
                     drNewRow("M2_ForeignFare_Currency") = strAuxiliar.Substring(34, 3)
-
 
                     If Trim(strAuxiliar.Substring(46, 7)) <> "" And
                     IsNumeric(Trim(strAuxiliar.Substring(46, 7))) Then
@@ -655,7 +627,6 @@ Public Class clsFillSabre
                         End If
                     Next
 
-                    ' adicionada condicion para los manuales
                     If dsRegistry.Tables("PNR").Rows(0).Item("Manual") = "N" Then
 
                         Dim iniStr As Integer
@@ -932,14 +903,11 @@ Public Class clsFillSabre
                     Dim Patron As Regex
                     Dim iMatch As Match
                     Dim CountItem As Integer
-                    'Dim strGenericTax As String = dsRegistry.Tables("Tax").Rows(intItemM6)("TaxCode3")
                     Dim strGenericTax As String = "XT" ' = dsRegistry.Tables("Tax").Rows(intItemM2)("TaxCode3")
                     Dim intCountM6 As Integer
                     Dim mintItem As Integer
                     Dim dtrRow As DataRow
                     Dim intItemTaxeGeneric As Integer
-                    'Dim dtrM6() As DataRow = dsRegistry.Tables("Readed").Select("Content.Substring(0,2)= 'M6'")
-                    'intCountM6 = dtrM6.GetLength(1)
 
                     If dsRegistry.Tables("Tax").Rows(intItemM2)("TaxCode1") = strGenericTax Then
                         intItemTaxeGeneric = 1
@@ -958,9 +926,7 @@ Public Class clsFillSabre
                         End If
                     Next
 
-
                     ds = LoadTaxes()
-
 
                     strTaxCode = String.Empty
                     For Each dr In ds.Tables(0).Rows
@@ -1060,13 +1026,29 @@ Public Class clsFillSabre
                         drNewRow("Revisado") = True
                     End If
 
-                    drNewRow("PaxNo") = CType(strAuxiliar.Substring(4, 2), Integer)
-                    drNewRow("Aeroline") = strAuxiliar.Substring(8, 2)
-                    drNewRow("Serie") = strAuxiliar.Substring(11, 4)
-                    drNewRow("Numero") = strAuxiliar.Substring(15, 6)
+                    Dim numberAssociatedTicket As String
+                    numberAssociatedTicket = strAuxiliar.Substring(47, 6)
+                    drNewRow("PaxNo") = dsRegistry.Tables("Tkt").AsEnumerable().FirstOrDefault(Function(f) f.Field(Of String)("Numero") = numberAssociatedTicket).Field(Of Integer)("PaxNo")
+                    drNewRow("Aeroline") = strAuxiliar.Substring(25, 3)
+                    drNewRow("Serie") = strAuxiliar.Substring(28, 4)
+                    drNewRow("Numero") = strAuxiliar.Substring(32, 6)
+                    drNewRow("Fare") = strAuxiliar.Substring(91, 21)
+                    drNewRow("ForPag") = strAuxiliar.Substring(166, 2)
 
+                    dsRegistry.Tables("Tkt").Rows.Add(drNewRow)
 
-
+                    '    drNewRow = dsRegistry.Tables("Tax").NewRow
+                    '    drNewRow("Mon") = dsRegistry.Tables("Tax").Rows(mintItem)("Mon")
+                    '    drNewRow("PaxNo") = dsRegistry.Tables("Tax").Rows(mintItem)("PaxNo")
+                    '    drNewRow("PaxType") = dsRegistry.Tables("Tax").Rows(mintItem)("PaxType")
+                    '    drNewRow("TaxCode1") = ""
+                    '    drNewRow("TaxValue1") = 0
+                    '    drNewRow("TaxCode2") = ""
+                    '    drNewRow("TaxValue2") = 0
+                    '    drNewRow("TaxCode3") = iMatch.Value()
+                    '    drNewRow("TaxValue3") = arrTaxDetail(CountItem)
+                    '    drNewRow("Boleto") = dsRegistry.Tables("Tax").Rows(mintItem)("Boleto")
+                    '    dsRegistry.Tables("Tax").Rows.Add(drNewRow)
                 End If
 
             Next
@@ -1122,11 +1104,13 @@ Public Class clsFillSabre
                             intNum = intNum + u
                             strNum = Trim(CType(intNum, String))
                             intNum1 = 6 - strNum.Length
+
                             If intNum1 > 0 Then
                                 For nn1 = 1 To intNum1
                                     strNum = "0" + strNum
                                 Next
                             End If
+
                             drNewRow1("Numero") = strNum
                             drNewRow1("Fare") = 0
                             drNewRow1("Tax1") = 0
@@ -1217,7 +1201,7 @@ Public Class clsFillSabre
                 'Detalle del Expediente
                 For intIndex = 0 To dsRegistry.Tables("Tkt").Rows.Count - 1
                     strPax = dsRegistry.Tables("Tkt").Rows(intIndex).Item("Aeroline") + dsRegistry.Tables("Tkt").Rows(intIndex).Item("Serie") + dsRegistry.Tables("Tkt").Rows(intIndex).Item("Numero")
-                    blnEsta = False
+
 
                     For intIndex1 = 0 To dsRegistry.Tables("Tax").Rows.Count - 1
                         If dsRegistry.Tables("Tax").Rows(intIndex1).Item("Boleto") = strPax Or dsRegistry.Tables("Tkt").Rows(intIndex).Item("Conjuncion") = 1 Then
@@ -1278,7 +1262,6 @@ Public Class clsFillSabre
                             drRow(5) = 1
                             drRow(6) = Me.TRM
 
-
                             strPax = dsRegistry.Tables("Tkt").Rows(intIndex).Item("PaxNo")
                             drRow1 = dsRegistry.Tables("Passenger").Select("PaxNo=" & strPax)
 
@@ -1320,9 +1303,6 @@ Public Class clsFillSabre
                             drRow(14) = Me.DestinationID
                             drRow(15) = intIndex + 1
 
-
-
-
                             'SupplierId
                             Dim SupplierAcronym As Integer = System.Convert.ToInt32(RM_DAL.LoadSupplierAcronym(dsRegistry.Tables("Tkt").Rows(intIndex).Item("Aeroline")))
                             If SupplierAcronym = 0 Then
@@ -1353,12 +1333,7 @@ Public Class clsFillSabre
                             drRow(22) = Now
                             drRow(23) = 0
                             drRow(24) = 1
-                            'drRow(25) = 0
                             drRow(26) = ""
-                            'drRow(27) = CDec(mstrTarifaMaxima)
-                            'drRow(28) = CDec(mstrTarifaMinima)
-                            'drRow(29) = 0
-                            'drRow(30) = "-"
 
                             Me.dsReserva.Tables("FileDetails").Rows.Add(drRow)
 
@@ -1495,13 +1470,7 @@ Public Class clsFillSabre
 
                             If dsRegistry.Tables("Tkt").Rows(intIndex).Item("ForPag") = "CC" Then
                                 drRow2(2) = 1
-
-
-
                                 drRow2(4) = RM_DAL.LoadPaymentMethod(Me.ThirID, dsRegistry.Tables("Tkt").Rows(intIndex).Item("CodTar"), dsRegistry.Tables("Tkt").Rows(intIndex).Item("NumTar"), dsRegistry.Tables("Passenger").Rows(dsRegistry.Tables("Tkt").Rows(intIndex).Item("PaxNo") - 1).Item("Pax"))
-
-
-
                                 drRow2(7) = "Tarjeta de Credito"
                             Else
                                 drRow2(2) = 2
@@ -1620,8 +1589,8 @@ Public Class clsFillSabre
 
         For intIndex = 0 To dvView.Table.Rows.Count - 1
             If intIndex < dvView.Table.Rows.Count - 1 Then
-                If CType(dvView.Table.Rows(intIndex).Item("Number"), Integer) + 1 < CType(dvView.Table.Rows(intIndex + 1).Item("Number"), Integer) Or _
-                   (UCase(dvView.Table.Rows(intIndex).Item("Segment1")) <> UCase(dvView.Table.Rows(intIndex + 1).Item("Segment")) And _
+                If CType(dvView.Table.Rows(intIndex).Item("Number"), Integer) + 1 < CType(dvView.Table.Rows(intIndex + 1).Item("Number"), Integer) Or
+                   (UCase(dvView.Table.Rows(intIndex).Item("Segment1")) <> UCase(dvView.Table.Rows(intIndex + 1).Item("Segment")) And
                     UCase(dvView.Table.Rows(intIndex + 1).Item("Segment")) <> "000" And UCase(dvView.Table.Rows(intIndex).Item("Segment")) <> "000") Then
                     drRow = dsRegistry.Tables("Itinerary").NewRow
                     drRow(0) = dvView.Table.Rows(intIndex).Item("FlyDate")
@@ -1839,9 +1808,9 @@ Public Class clsFillSabre
 
         End Try
     End Function
-    Private Sub Itinerario(ByVal intFileDetailsID As Integer, _
-                           ByVal strAerolinea As String, _
-                           ByVal intConjuntion As Integer, _
+    Private Sub Itinerario(ByVal intFileDetailsID As Integer,
+                           ByVal strAerolinea As String,
+                           ByVal intConjuntion As Integer,
                            ByVal bConjuntedSegments As Integer)
         Dim drRow As DataRow
         Dim intIndex As Integer
@@ -2050,7 +2019,7 @@ Public Class clsFillSabre
 
             Else
 
-                Throw New System.Exception(objDatabase.ErrorNumber.ToString + _
+                Throw New System.Exception(objDatabase.ErrorNumber.ToString +
                     " " + objDatabase.ErrorDescription)
 
             End If
@@ -2085,7 +2054,7 @@ Public Class clsFillSabre
 
         Else
 
-            Throw New System.Exception(objDatabase.ErrorNumber.ToString + _
+            Throw New System.Exception(objDatabase.ErrorNumber.ToString +
                 " " + objDatabase.ErrorDescription)
 
         End If
@@ -2144,12 +2113,12 @@ Public Class clsFillSabre
 
 
                 'Payment
-                dsFile.FileDetails.Rows(dsFile.FileDetails.Rows.Count - 1).Item("FareWithTaxes") = _
-                    dsFile.FileDetails.Rows(dsFile.FileDetails.Rows.Count - 1).Item("FareWithTaxes") + _
+                dsFile.FileDetails.Rows(dsFile.FileDetails.Rows.Count - 1).Item("FareWithTaxes") =
+                    dsFile.FileDetails.Rows(dsFile.FileDetails.Rows.Count - 1).Item("FareWithTaxes") +
                     row.Item("Fare") + decTax1 + decTax2 + decTax3
 
-                dsFile.FileDetails.Rows(dsFile.FileDetails.Rows.Count - 1).Item("Fare") = _
-                    dsFile.FileDetails.Rows(dsFile.FileDetails.Rows.Count - 1).Item("Fare") + _
+                dsFile.FileDetails.Rows(dsFile.FileDetails.Rows.Count - 1).Item("Fare") =
+                    dsFile.FileDetails.Rows(dsFile.FileDetails.Rows.Count - 1).Item("Fare") +
                     row.Item("Fare")
 
 
@@ -2179,10 +2148,10 @@ Public Class clsFillSabre
 
                 ' estos tax vienen del m5, los que se guardan en tax son de m2
 
-                drNewRow("FareWithTaxes") = row.Item("Fare") + decTax1 + _
+                drNewRow("FareWithTaxes") = row.Item("Fare") + decTax1 +
                     decTax2 + decTax3
                 drNewRow("Fare") = row.Item("Fare")
-                drNewRow("AmadeusValidationValue") = row.Item("Serie") & "-" & _
+                drNewRow("AmadeusValidationValue") = row.Item("Serie") & "-" &
                     row.Item("Numero")
 
                 ''''''''''''''''''   tasa de cambio  '''''''''''''''''''''''''''''''''
@@ -2214,7 +2183,7 @@ Public Class clsFillSabre
                 ''''''''''''''''''''''''''''''''''''''''''''''''''''
 
                 Dim workRow() As DataRow
-                workRow = dsRegistry.Tables("Passenger").Select("PaxNo=" & _
+                workRow = dsRegistry.Tables("Passenger").Select("PaxNo=" &
                     row.Item("PaxNo"))
 
                 Dim intCantM3 As Integer
@@ -2296,7 +2265,7 @@ Public Class clsFillSabre
 
                 Else
 
-                    Throw New System.Exception(objDatabase.ErrorNumber.ToString + _
+                    Throw New System.Exception(objDatabase.ErrorNumber.ToString +
                         " " + objDatabase.ErrorDescription)
 
                 End If
@@ -2337,7 +2306,7 @@ Public Class clsFillSabre
         Next
     End Function
 
-    Private Function SaveTaxesOn(ByVal intElement As Integer, _
+    Private Function SaveTaxesOn(ByVal intElement As Integer,
             ByVal row As DataRow, ByVal intulconse As Integer)
 
 
@@ -2361,7 +2330,7 @@ Public Class clsFillSabre
 
                 Else
 
-                    Throw New System.Exception(objDatabase.ErrorNumber.ToString + _
+                    Throw New System.Exception(objDatabase.ErrorNumber.ToString +
                         " " + objDatabase.ErrorDescription)
 
                 End If
@@ -2397,7 +2366,7 @@ Public Class clsFillSabre
 
                 Else
 
-                    Throw New System.Exception(objDatabase.ErrorNumber.ToString + _
+                    Throw New System.Exception(objDatabase.ErrorNumber.ToString +
                         " " + objDatabase.ErrorDescription)
 
                 End If
@@ -2433,7 +2402,7 @@ Public Class clsFillSabre
 
                 Else
 
-                    Throw New System.Exception(objDatabase.ErrorNumber.ToString + _
+                    Throw New System.Exception(objDatabase.ErrorNumber.ToString +
                         " " + objDatabase.ErrorDescription)
 
                 End If
@@ -2452,7 +2421,7 @@ Public Class clsFillSabre
 
     End Function
 
-    Private Function SaveRevi(ByVal intElement As Integer, _
+    Private Function SaveRevi(ByVal intElement As Integer,
            ByVal row As DataRow, ByVal intulconse As Integer)
 
         Dim drNewRow8 As DataRow
@@ -2466,7 +2435,7 @@ Public Class clsFillSabre
 
     End Function
 
-    Private Function SaveTicket(ByVal intElement As Integer, _
+    Private Function SaveTicket(ByVal intElement As Integer,
        ByVal row As DataRow, ByVal intSupplier As Integer, ByVal intulconse As Integer)
 
         drNewRow = dsFile.Ticket.NewRow
@@ -2513,13 +2482,13 @@ Public Class clsFillSabre
             drNewRow = dsFile.Itinerary.NewRow
 
             drNewRow("Element") = intElement
-            drNewRow("DepartureDate") = _
+            drNewRow("DepartureDate") =
                 dsRegistry.Tables("Itinerary").Rows(n - 1).Item("FlyDate")
-            drNewRow("ArrivalDate") = _
+            drNewRow("ArrivalDate") =
                                 dsRegistry.Tables("Itinerary").Rows(n - 1).Item("FlyDate")
-            drNewRow("DepartureAirportIATACode") = _
+            drNewRow("DepartureAirportIATACode") =
               dsRegistry.Tables("Itinerary").Rows(n - 1).Item("Segment")
-            drNewRow("ArrivalAirportIATACode") = _
+            drNewRow("ArrivalAirportIATACode") =
                               dsRegistry.Tables("Itinerary").Rows(n - 1).Item("Segment1")
 
             '  class
@@ -2529,8 +2498,8 @@ Public Class clsFillSabre
 
             objParameters = New Collection
             objDatabase.ResultType = DB_Component_V2.DataBaseCompV2.clsDbOperation.enResultType.rtNonQuery
-            AddParameter("@strName", DbType.String, _
-                dsRegistry.Tables("Itinerary").Rows(n - 1).Item("fClass"), _
+            AddParameter("@strName", DbType.String,
+                dsRegistry.Tables("Itinerary").Rows(n - 1).Item("fClass"),
                 ParameterDirection.Input)
             AddParameter("@intClassID", DbType.Int32, 0, ParameterDirection.InputOutput)
 
@@ -2540,14 +2509,14 @@ Public Class clsFillSabre
 
             Else
 
-                Throw New System.Exception(objDatabase.ErrorNumber.ToString + _
+                Throw New System.Exception(objDatabase.ErrorNumber.ToString +
                     " " + objDatabase.ErrorDescription)
 
             End If
             objDatabase = Nothing
 
 
-            drNewRow("FlightNumber") = _
+            drNewRow("FlightNumber") =
                 dsRegistry.Tables("Itinerary").Rows(n - 1).Item("FlyNumber")
             drNewRow("Id") = Me.intTempoI
             Me.intTempoI = Me.intTempoI + 1
@@ -2560,7 +2529,7 @@ Public Class clsFillSabre
 
     End Function
 
-    Private Function SaveTaxes(ByVal intElement As Integer, _
+    Private Function SaveTaxes(ByVal intElement As Integer,
             ByVal row As DataRow, ByVal intulconse As Integer, ByVal workuu() As DataRow)
 
         ' If dsRegistry.Tables("Tax").Rows.Count >= row.Item("PaxNo") - 1 Then
@@ -2580,7 +2549,7 @@ Public Class clsFillSabre
         '    ParameterDirection.Input)
 
         '''
-        AddParameter("@strTaxCode", DbType.String, _
+        AddParameter("@strTaxCode", DbType.String,
             workuu(0).Item("TaxCode1"), ParameterDirection.Input)
         '''
         AddParameter("@intTaxID", DbType.Int32, 0, ParameterDirection.InputOutput)
@@ -2591,7 +2560,7 @@ Public Class clsFillSabre
 
         Else
 
-            Throw New System.Exception(objDatabase.ErrorNumber.ToString + _
+            Throw New System.Exception(objDatabase.ErrorNumber.ToString +
                 " " + objDatabase.ErrorDescription)
 
         End If
@@ -2626,7 +2595,7 @@ Public Class clsFillSabre
             'AddParameter("@strTaxCode", DbType.String, _
             '    dsRegistry.Tables("Tax").Rows(row.Item("PaxNo") - 1).Item("TaxCode2"), _
             '    ParameterDirection.Input)
-            AddParameter("@strTaxCode", DbType.String, _
+            AddParameter("@strTaxCode", DbType.String,
                  workuu(0).Item("TaxCode2"), ParameterDirection.Input)
 
             AddParameter("@intTaxID", DbType.Int32, 0, ParameterDirection.InputOutput)
@@ -2637,7 +2606,7 @@ Public Class clsFillSabre
 
             Else
 
-                Throw New System.Exception(objDatabase.ErrorNumber.ToString + _
+                Throw New System.Exception(objDatabase.ErrorNumber.ToString +
                     " " + objDatabase.ErrorDescription)
 
             End If
@@ -2669,7 +2638,7 @@ Public Class clsFillSabre
             'AddParameter("@strTaxCode", DbType.String, _
             '    dsRegistry.Tables("Tax").Rows(row.Item("PaxNo") - 1).Item("TaxCode3"), _
             '    ParameterDirection.Input)
-            AddParameter("@strTaxCode", DbType.String, _
+            AddParameter("@strTaxCode", DbType.String,
                  workuu(0).Item("TaxCode3"), ParameterDirection.Input)
 
             AddParameter("@intTaxID", DbType.Int32, 0, ParameterDirection.InputOutput)
@@ -2680,7 +2649,7 @@ Public Class clsFillSabre
 
             Else
 
-                Throw New System.Exception(objDatabase.ErrorNumber.ToString + _
+                Throw New System.Exception(objDatabase.ErrorNumber.ToString +
                     " " + objDatabase.ErrorDescription)
 
             End If
@@ -2703,7 +2672,7 @@ Public Class clsFillSabre
 
     End Function
 
-    Private Function SavePayment(ByVal intElement As Integer, _
+    Private Function SavePayment(ByVal intElement As Integer,
         ByVal row As DataRow, ByVal intulconse As Integer, ByVal decTaxes As Decimal)
 
 
@@ -2727,14 +2696,14 @@ Public Class clsFillSabre
             objParameters = New Collection
             objDatabase.ResultType = DB_Component_V2.DataBaseCompV2.clsDbOperation.enResultType.rtNonQuery
 
-            AddParameter("@intCustomerID", DbType.Int32, _
+            AddParameter("@intCustomerID", DbType.Int32,
                 dsFile.File.Rows(0).Item("CustomerId"), ParameterDirection.Input)
-            AddParameter("@strCodTar", DbType.String, _
+            AddParameter("@strCodTar", DbType.String,
                 row.Item("CodTar"), ParameterDirection.Input)
-            AddParameter("@strNumTar", DbType.String, _
+            AddParameter("@strNumTar", DbType.String,
                             row.Item("NumTar"), ParameterDirection.Input)
-            AddParameter("@strPax", DbType.String, _
-                dsRegistry.Tables("Passenger").Rows(row.Item("PaxNo") - 1).Item("Pax"), _
+            AddParameter("@strPax", DbType.String,
+                dsRegistry.Tables("Passenger").Rows(row.Item("PaxNo") - 1).Item("Pax"),
                 ParameterDirection.Input)
             AddParameter("@intPaymentID", DbType.Int32, 0, ParameterDirection.InputOutput)
 
@@ -2744,7 +2713,7 @@ Public Class clsFillSabre
 
             Else
 
-                Throw New System.Exception(objDatabase.ErrorNumber.ToString + _
+                Throw New System.Exception(objDatabase.ErrorNumber.ToString +
                     " " + objDatabase.ErrorDescription)
 
             End If
@@ -2773,7 +2742,7 @@ Public Class clsFillSabre
 
         ' esto es solo para obtener el string de con
         objDatabase = New DataBaseCompV2.clsDbOperation
-        objDatabase.UDLFileWE = _
+        objDatabase.UDLFileWE =
                 System.Environment.SystemDirectory & "\DatabasesConnections\" & mudlFile
         conString = objDatabase.ConnectionString()
         con = New SqlConnection(conString)
@@ -3030,7 +2999,7 @@ Public Class clsFillSabre
 
             For Each row In dsFile.Ticket.Rows
 
-                workRow = dsFile.FileDetails.Select("Element=" & _
+                workRow = dsFile.FileDetails.Select("Element=" &
                                 row.Item("Element"))
 
                 If workRow.GetLength(0) > 0 Then
@@ -3047,7 +3016,7 @@ Public Class clsFillSabre
 
             For Each row In dsFile.Revi.Rows
 
-                workRow = dsFile.FileDetails.Select("Element=" & _
+                workRow = dsFile.FileDetails.Select("Element=" &
                                 row.Item("Element"))
 
                 If workRow.GetLength(0) > 0 Then
@@ -3064,7 +3033,7 @@ Public Class clsFillSabre
 
             For Each row In dsFile.FileTaxes.Rows
 
-                workRow = dsFile.FileDetails.Select("Element=" & _
+                workRow = dsFile.FileDetails.Select("Element=" &
                                 row.Item("Element"))
 
                 If workRow.GetLength(0) > 0 Then
@@ -3081,7 +3050,7 @@ Public Class clsFillSabre
 
             For Each row In dsFile.Itinerary.Rows
 
-                workRow = dsFile.FileDetails.Select("Element=" & _
+                workRow = dsFile.FileDetails.Select("Element=" &
                                 row.Item("Element"))
 
                 If workRow.GetLength(0) > 0 Then
@@ -3098,7 +3067,7 @@ Public Class clsFillSabre
 
             For Each row In dsFile.Payments.Rows
 
-                workRow = dsFile.FileDetails.Select("Element=" & _
+                workRow = dsFile.FileDetails.Select("Element=" &
                                 row.Item("Element"))
 
                 If workRow.GetLength(0) > 0 Then
