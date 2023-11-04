@@ -718,12 +718,6 @@ Public Class clsFillSabre
                                         For Each match As Match In Regex.Matches(strAuxiliar, pattern, RegexOptions.IgnoreCase)
                                             drNewRow("TktConjuncion") = match.Groups("EXChaTKT").Value
                                         Next
-
-
-
-                                        'If Len(strAuxiliar.Substring(aSlach.Item(8) + 1, aSlach.Item(9) - aSlach.Item(8) + 1)) > 13 Then
-                                        '    drNewRow("TktConjuncion") = strAuxiliar.Substring(aSlach.Item(9) - 13, 13)
-                                        'End If
                                     End If
 
 
@@ -740,8 +734,6 @@ Public Class clsFillSabre
 
                                     End If
                                     ''''''''''''''''''''''''''''
-
-
                                 End If
 
                             Else
@@ -1026,29 +1018,33 @@ Public Class clsFillSabre
                         drNewRow("Revisado") = True
                     End If
 
-                    Dim numberAssociatedTicket As String
-                    numberAssociatedTicket = strAuxiliar.Substring(47, 6)
-                    drNewRow("PaxNo") = dsRegistry.Tables("Tkt").AsEnumerable().FirstOrDefault(Function(f) f.Field(Of String)("Numero") = numberAssociatedTicket).Field(Of Integer)("PaxNo")
-                    drNewRow("Aeroline") = strAuxiliar.Substring(25, 3)
-                    drNewRow("Serie") = strAuxiliar.Substring(28, 4)
-                    drNewRow("Numero") = strAuxiliar.Substring(32, 6)
+                    Dim numberAssociatedTicket As String = strAuxiliar.Substring(47, 6)
+                    Dim currency As String = strAuxiliar.Substring(88, 4)
+                    Dim emdTicket As DataRow = dsRegistry.Tables("Tkt").AsEnumerable().FirstOrDefault(Function(f) f.Field(Of String)("Numero") = numberAssociatedTicket)
+                    Dim passengerNumber As String = emdTicket.Field(Of Integer)("PaxNo")
+                    Dim airlineCode As String = strAuxiliar.Substring(22, 3)
+                    Dim ticketSerie As String = strAuxiliar.Substring(28, 4)
+                    Dim ticketNumber As String = strAuxiliar.Substring(32, 6)
+
+                    drNewRow("Mon") = currency
+                    drNewRow("PaxNo") = passengerNumber
+                    drNewRow("Aeroline") = airlineCode
+                    drNewRow("Serie") = ticketSerie
+                    drNewRow("Numero") = ticketNumber
                     drNewRow("Fare") = strAuxiliar.Substring(91, 21)
                     drNewRow("ForPag") = strAuxiliar.Substring(166, 2)
+                    drNewRow("Tipo") = emdTicket.Field(Of String)("Tipo")
 
                     dsRegistry.Tables("Tkt").Rows.Add(drNewRow)
 
-                    '    drNewRow = dsRegistry.Tables("Tax").NewRow
-                    '    drNewRow("Mon") = dsRegistry.Tables("Tax").Rows(mintItem)("Mon")
-                    '    drNewRow("PaxNo") = dsRegistry.Tables("Tax").Rows(mintItem)("PaxNo")
-                    '    drNewRow("PaxType") = dsRegistry.Tables("Tax").Rows(mintItem)("PaxType")
-                    '    drNewRow("TaxCode1") = ""
-                    '    drNewRow("TaxValue1") = 0
-                    '    drNewRow("TaxCode2") = ""
-                    '    drNewRow("TaxValue2") = 0
-                    '    drNewRow("TaxCode3") = iMatch.Value()
-                    '    drNewRow("TaxValue3") = arrTaxDetail(CountItem)
-                    '    drNewRow("Boleto") = dsRegistry.Tables("Tax").Rows(mintItem)("Boleto")
-                    '    dsRegistry.Tables("Tax").Rows.Add(drNewRow)
+                    drNewRow = dsRegistry.Tables("Tax").NewRow
+                    drNewRow("Mon") = currency
+                    drNewRow("PaxNo") = passengerNumber
+                    drNewRow("TaxCode1") = "YS"
+                    drNewRow("TaxValue1") = strAuxiliar.Substring(109, 18)
+
+                    drNewRow("Boleto") = $"{airlineCode}{ticketSerie}{ticketNumber}"
+                    dsRegistry.Tables("Tax").Rows.Add(drNewRow)
                 End If
 
             Next
