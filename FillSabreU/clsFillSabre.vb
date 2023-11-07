@@ -455,6 +455,7 @@ Public Class clsFillSabre
         tbltKT.Columns.Add("Electronico", System.Type.GetType("System.Boolean"))
         tbltKT.Columns.Add("Conjuncion", System.Type.GetType("System.Int32"))
         tbltKT.Columns.Add("TktConjuncion", System.Type.GetType("System.String"))
+        tbltKT.Columns.Add("EsEmd", System.Type.GetType("System.Boolean"))
 
         dsRegistry.Tables.Add(tbltKT)
     End Function
@@ -1022,6 +1023,7 @@ Public Class clsFillSabre
                     Dim currency As String = strAuxiliar.Substring(88, 4)
                     Dim emdTicket As DataRow = dsRegistry.Tables("Tkt").AsEnumerable().FirstOrDefault(Function(f) f.Field(Of String)("Numero") = numberAssociatedTicket)
                     Dim passengerNumber As String = emdTicket.Field(Of Integer)("PaxNo")
+                    Dim ticketType As String = emdTicket.Field(Of String)("Tipo")
                     Dim airlineCode As String = strAuxiliar.Substring(22, 3)
                     Dim ticketSerie As String = strAuxiliar.Substring(28, 4)
                     Dim ticketNumber As String = strAuxiliar.Substring(32, 6)
@@ -1033,7 +1035,8 @@ Public Class clsFillSabre
                     drNewRow("Numero") = ticketNumber
                     drNewRow("Fare") = strAuxiliar.Substring(91, 21)
                     drNewRow("ForPag") = strAuxiliar.Substring(166, 2)
-                    drNewRow("Tipo") = emdTicket.Field(Of String)("Tipo")
+                    drNewRow("Tipo") = ticketType
+                    drNewRow("EsEmd") = True
 
                     dsRegistry.Tables("Tkt").Rows.Add(drNewRow)
 
@@ -1042,6 +1045,10 @@ Public Class clsFillSabre
                     drNewRow("PaxNo") = passengerNumber
                     drNewRow("TaxCode1") = "YS"
                     drNewRow("TaxValue1") = strAuxiliar.Substring(109, 18)
+
+                    If ticketType = "D" Then
+                        drNewRow("M2_ForeignFare") = 0
+                    End If
 
                     drNewRow("Boleto") = $"{airlineCode}{ticketSerie}{ticketNumber}"
                     dsRegistry.Tables("Tax").Rows.Add(drNewRow)
@@ -1330,6 +1337,16 @@ Public Class clsFillSabre
                             drRow(23) = 0
                             drRow(24) = 1
                             drRow(26) = ""
+
+                            If dsRegistry.Tables("Tkt").Rows(intIndex).Item("EsEmd") = True Then
+                                If dsRegistry.Tables("Tkt").Rows(intIndex).Item("Tipo") = "D" Then
+                                    drRow("SubProductId") = 20
+                                    drRow("ProductId") = 9991
+                                Else
+                                    drRow("SubProductId") = 21
+                                    drRow("ProductId") = 9990
+                                End If
+                            End If
 
                             Me.dsReserva.Tables("FileDetails").Rows.Add(drRow)
 

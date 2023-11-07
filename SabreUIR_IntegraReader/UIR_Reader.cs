@@ -368,6 +368,8 @@ namespace SabreUIR_IntegraReader
                         FileDetailsData.ForeignFare = Convert.ToDecimal(itemFileDetail["ForeignFare"]);
                         FileDetailsData.TourCode = itemFileDetail["TourCode"].ToString();
                         FileDetailsData.ReferenceValue = oSaveFile.RM_ReferenceValue;
+                        FileDetailsData.SubProductId = Convert.ToInt32(itemFileDetail["SubProductId"]);
+
 
                         FileDetailsData.FileDetailId = System.Convert.ToInt32(RM_DAL.InsertFileDetailData(FileDetailsData, oSaveFile));
 
