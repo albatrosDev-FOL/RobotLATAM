@@ -1027,6 +1027,7 @@ Public Class clsFillSabre
                     Dim airlineCode As String = strAuxiliar.Substring(22, 3)
                     Dim ticketSerie As String = strAuxiliar.Substring(28, 4)
                     Dim ticketNumber As String = strAuxiliar.Substring(32, 6)
+                    Dim tax As Decimal = strAuxiliar.Substring(109, 18)
 
                     drNewRow("Mon") = currency
                     drNewRow("PaxNo") = passengerNumber
@@ -1037,6 +1038,7 @@ Public Class clsFillSabre
                     drNewRow("ForPag") = strAuxiliar.Substring(166, 2)
                     drNewRow("Tipo") = ticketType
                     drNewRow("EsEmd") = True
+                    drNewRow("Tax1") = tax
 
                     dsRegistry.Tables("Tkt").Rows.Add(drNewRow)
 
@@ -1044,7 +1046,7 @@ Public Class clsFillSabre
                     drNewRow("Mon") = currency
                     drNewRow("PaxNo") = passengerNumber
                     drNewRow("TaxCode1") = "YS"
-                    drNewRow("TaxValue1") = strAuxiliar.Substring(109, 18)
+                    drNewRow("TaxValue1") = tax
 
                     If ticketType = "D" Then
                         drNewRow("M2_ForeignFare") = 0
