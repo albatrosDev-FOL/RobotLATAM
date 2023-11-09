@@ -309,7 +309,8 @@ Public Class clsFillSabre
                 strFill.Substring(11, 2) = "M0" And
                 (strFill.Substring(13, 1) = "1" Or
                  strFill.Substring(13, 1) = "2" Or
-                 strFill.Substring(13, 1) = "A") Then
+                 strFill.Substring(13, 1) = "A" Or
+                 strFill.Substring(13, 1) = "B") Then
 
             drNewRow = dsRegistry.Tables("Readed").NewRow
             drNewRow("FileName") = dir
@@ -600,6 +601,7 @@ Public Class clsFillSabre
                     drNewRow("Electronico") = False
                     drNewRow("Conjuncion") = 0
                     drNewRow("TktConjuncion") = ""
+                    drNewRow("EsEmd") = False
 
                     If strAuxiliar.Substring(7, 1) = "M" Then
                         drNewRow("blnRegisForPago") = True
@@ -1008,7 +1010,6 @@ Public Class clsFillSabre
 
                 ElseIf strAuxiliar.Substring(0, 2) = "MG" Then
                     drNewRow = dsRegistry.Tables("Tkt").NewRow
-                    drNewRow = dsRegistry.Tables("Tkt").NewRow
                     drNewRow("blnRegisForPago") = False
                     drNewRow("Revisado") = False
                     drNewRow("Conjuncion") = 0
@@ -1049,6 +1050,8 @@ Public Class clsFillSabre
                     drNewRow("TaxValue1") = tax
 
                     If ticketType = "D" Then
+                        drNewRow("M2_ForeignFare") = 0
+                    Else
                         drNewRow("M2_ForeignFare") = 0
                     End If
 
@@ -1206,7 +1209,7 @@ Public Class clsFillSabre
                 'Detalle del Expediente
                 For intIndex = 0 To dsRegistry.Tables("Tkt").Rows.Count - 1
                     strPax = dsRegistry.Tables("Tkt").Rows(intIndex).Item("Aeroline") + dsRegistry.Tables("Tkt").Rows(intIndex).Item("Serie") + dsRegistry.Tables("Tkt").Rows(intIndex).Item("Numero")
-
+                    blnEsta = False
 
                     For intIndex1 = 0 To dsRegistry.Tables("Tax").Rows.Count - 1
                         If dsRegistry.Tables("Tax").Rows(intIndex1).Item("Boleto") = strPax Or dsRegistry.Tables("Tkt").Rows(intIndex).Item("Conjuncion") = 1 Then
