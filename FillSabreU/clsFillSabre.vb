@@ -487,6 +487,7 @@ Public Class clsFillSabre
 
         If mblnLineaM2 = True Then
             For Each row In dsRegistry.Tables("Readed").Rows
+                Dim foreignFareCurrency As String
 
                 strAuxiliar = row.Item("Content")
 
@@ -534,7 +535,8 @@ Public Class clsFillSabre
 
                     'M2_ForeignFare 
                     drNewRow("M2_ForeignFare") = CType(strAuxiliar.Substring(37, 8), Decimal)
-                    drNewRow("M2_ForeignFare_Currency") = strAuxiliar.Substring(34, 3)
+                    foreignFareCurrency = strAuxiliar.Substring(34, 3)
+                    drNewRow("M2_ForeignFare_Currency") = foreignFareCurrency
 
                     If Trim(strAuxiliar.Substring(46, 7)) <> "" And
                     IsNumeric(Trim(strAuxiliar.Substring(46, 7))) Then
@@ -1029,13 +1031,14 @@ Public Class clsFillSabre
                     Dim ticketSerie As String = strAuxiliar.Substring(28, 4)
                     Dim ticketNumber As String = strAuxiliar.Substring(32, 6)
                     Dim tax As Decimal = strAuxiliar.Substring(109, 18)
+                    Dim fare As Decimal = strAuxiliar.Substring(91, 21)
 
                     drNewRow("Mon") = currency
                     drNewRow("PaxNo") = passengerNumber
                     drNewRow("Aeroline") = airlineCode
                     drNewRow("Serie") = ticketSerie
                     drNewRow("Numero") = ticketNumber
-                    drNewRow("Fare") = strAuxiliar.Substring(91, 21)
+                    drNewRow("Fare") = fare
                     drNewRow("ForPag") = strAuxiliar.Substring(166, 2)
                     drNewRow("Tipo") = ticketType
                     drNewRow("EsEmd") = True
@@ -1049,14 +1052,16 @@ Public Class clsFillSabre
                     drNewRow("TaxCode1") = "YS"
                     drNewRow("TaxValue1") = tax
 
-                    If ticketType = "D" Then
+                    If ticketType = "D" And foreignFareCurrency IsNot Nothing Then
                         drNewRow("M2_ForeignFare") = 0
                     Else
-                        drNewRow("M2_ForeignFare") = 0
+                        drNewRow("M2_ForeignFare") = fare / TRM
+                        drNewRow("M2_ForeignFare_Currency") = foreignFareCurrency
                     End If
 
                     drNewRow("Boleto") = $"{airlineCode}{ticketSerie}{ticketNumber}"
                     dsRegistry.Tables("Tax").Rows.Add(drNewRow)
+
                 End If
 
             Next
