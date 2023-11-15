@@ -1018,10 +1018,6 @@ Public Class clsFillSabre
                     drNewRow("Electronico") = False
                     drNewRow("TktConjuncion") = ""
 
-                    If strAuxiliar.Substring(38, 1) <> "" Then
-                        drNewRow("Revisado") = True
-                    End If
-
                     Dim numberAssociatedTicket As String = strAuxiliar.Substring(47, 6)
                     Dim currency As String = strAuxiliar.Substring(88, 4)
                     Dim emdTicket As DataRow = dsRegistry.Tables("Tkt").AsEnumerable().FirstOrDefault(Function(f) f.Field(Of String)("Numero") = numberAssociatedTicket)
@@ -1032,6 +1028,7 @@ Public Class clsFillSabre
                     Dim ticketNumber As String = strAuxiliar.Substring(32, 6)
                     Dim tax As Decimal = strAuxiliar.Substring(109, 18)
                     Dim fare As Decimal = strAuxiliar.Substring(91, 21)
+                    Dim formOfPayment As String = strAuxiliar.Substring(166, 2)
 
                     drNewRow("Mon") = currency
                     drNewRow("PaxNo") = passengerNumber
@@ -1039,7 +1036,13 @@ Public Class clsFillSabre
                     drNewRow("Serie") = ticketSerie
                     drNewRow("Numero") = ticketNumber
                     drNewRow("Fare") = fare
-                    drNewRow("ForPag") = strAuxiliar.Substring(166, 2)
+                    drNewRow("ForPag") = formOfPayment
+
+                    If formOfPayment = "CC" Then
+                        drNewRow("CodTar") = strAuxiliar.Substring(168, 2)
+                        drNewRow("NumTar") = strAuxiliar.Substring(171, 18)
+                    End If
+
                     drNewRow("Tipo") = ticketType
                     drNewRow("EsEmd") = True
                     drNewRow("Tax1") = tax
