@@ -1320,7 +1320,14 @@ Public Class clsFillSabre
                             If drRow1.GetLength(0) > 0 Then
                                 drRow(9) = drRow1(0).Item("PaxType")
                                 sitax = True
-                                drRow("ForeignFare") = drRow1(0).Item("M2_ForeignFare")
+                                Dim isEmd As Boolean = dsRegistry.Tables("Tkt").Rows(intIndex).Item("EsEmd")
+
+                                If isEmd Then
+                                    drRow("ForeignFare") = drRow1(drRow1.Length - 1).Item("M2_ForeignFare")
+                                Else
+                                    drRow("ForeignFare") = drRow1(0).Item("M2_ForeignFare")
+                                End If
+
                             Else
                                 drRow(9) = ""
                                 sitax = False
