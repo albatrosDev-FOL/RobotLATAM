@@ -1019,16 +1019,26 @@ Public Class clsFillSabre
                     drNewRow("TktConjuncion") = ""
 
                     Dim numberAssociatedTicket As String = strAuxiliar.Substring(47, 6)
-                    Dim currency As String = strAuxiliar.Substring(88, 4)
-                    Dim emdTicket As DataRow = dsRegistry.Tables("Tkt").AsEnumerable().FirstOrDefault(Function(f) f.Field(Of String)("Numero") = numberAssociatedTicket)
-                    Dim passengerNumber As String = emdTicket.Field(Of Integer)("PaxNo")
-                    Dim ticketType As String = emdTicket.Field(Of String)("Tipo")
+                    Dim associatedTicket As DataRow = dsRegistry.Tables("Tkt").AsEnumerable().FirstOrDefault(Function(f) f.Field(Of String)("Numero") = numberAssociatedTicket)
+                    Dim passengerNumber As String = associatedTicket.Field(Of Integer)("PaxNo")
                     Dim airlineCode As String = strAuxiliar.Substring(22, 3)
                     Dim ticketSerie As String = strAuxiliar.Substring(28, 4)
                     Dim ticketNumber As String = strAuxiliar.Substring(32, 6)
+                    Dim ticketData As DataRow = dsRegistry.Tables("Tkt").AsEnumerable().FirstOrDefault(Function(f) f.Field(Of String)("Numero") = ticketNumber)
+                    Dim ticketType As String = ticketData.Field(Of String)("Tipo")
                     Dim tax As Decimal = strAuxiliar.Substring(109, 18)
                     Dim fare As Decimal = strAuxiliar.Substring(91, 21)
+                    Dim currency As String = strAuxiliar.Substring(88, 3)
                     Dim formOfPayment As String = strAuxiliar.Substring(166, 2)
+                    Dim equivalentFare As String = strAuxiliar.Substring(148, 18)
+                    Dim equivalentCurrency As String = strAuxiliar.Substring(145, 3)
+
+                    If ticketType <> "D" Then
+                        If Not String.IsNullOrWhiteSpace(equivalentFare) And Not String.IsNullOrWhiteSpace(equivalentCurrency) Then
+                            fare = equivalentFare
+                            currency = equivalentCurrency
+                        End If
+                    End If
 
                     drNewRow("Mon") = currency
                     drNewRow("PaxNo") = passengerNumber
@@ -1054,17 +1064,21 @@ Public Class clsFillSabre
                     drNewRow("PaxNo") = passengerNumber
                     drNewRow("TaxCode1") = "YS"
                     drNewRow("TaxValue1") = tax
+                    drNewRow("M2_ForeignFare") = 0
 
-                    If ticketType = "D" And foreignFareCurrency IsNot Nothing Then
-                        drNewRow("M2_ForeignFare") = 0
-                    Else
-                        drNewRow("M2_ForeignFare") = fare / TRM
-                        drNewRow("M2_ForeignFare_Currency") = foreignFareCurrency
+                    If ticketType <> "D" Then
+                        If Not String.IsNullOrWhiteSpace(equivalentFare) And Not String.IsNullOrWhiteSpace(equivalentCurrency) Then
+                            drNewRow("M2_ForeignFare") = strAuxiliar.Substring(91, 21)
+                            drNewRow("M2_ForeignFare_Currency") = strAuxiliar.Substring(88, 3)
+                        Else
+                            If TRM <> 0 Then
+                                drNewRow("M2_ForeignFare") = fare / TRM
+                            End If
+                        End If
                     End If
 
                     drNewRow("Boleto") = $"{airlineCode}{ticketSerie}{ticketNumber}"
                     dsRegistry.Tables("Tax").Rows.Add(drNewRow)
-
                 End If
 
             Next
