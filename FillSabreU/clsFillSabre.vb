@@ -564,8 +564,7 @@ Public Class clsFillSabre
                     dsRegistry.Tables("Tax").Rows.Add(drNewRow)
 
                 ElseIf strAuxiliar.Substring(0, 2) = "M3" Then ' registro M3 itinerario
-                    ' eliminamos los registros raros en m3
-                    'If strAuxiliar.Length > 65 Then
+
                     If strAuxiliar.Substring(4, 1) = "1" Then
                         drNewRow = dsRegistry.Tables("Itinerary").NewRow
                         drNewRow("FlyDate") = New Date(Year(Today()),
@@ -1349,14 +1348,6 @@ Public Class clsFillSabre
                                 intSupplier = SupplierAcronym
                             End If
 
-
-                            ' Adiciona Nombre del proveedor
-                            ' DUQUER, 15/04/2009
-                            'Dim lSupplier As New clsSuppliers
-                            'lSupplier.UdlFileName = mudlFile
-                            'lSupplier.ID = intSupplier
-                            'lSupplier.Load()
-
                             Dim lSupplier As DataTable = RM_DAL.LoadSupplier(intSupplier)
 
                             drRow("SupplierName") = String.Format("{0} {1}", lSupplier.Rows(0)("FirstName"), lSupplier.Rows(0)("LastName"))
@@ -1416,10 +1407,6 @@ Public Class clsFillSabre
                             drRow2(10) = 0
                             drRow2(11) = -1
 
-
-
-
-
                             'IATA code
                             dsAgyBranch = RM_DAL.LoadAgencyBranch(Me.TravelAgencyBranchID)
                             If Not IsNothing(dsAgyBranch) Then
@@ -1427,8 +1414,6 @@ Public Class clsFillSabre
                                     drRow2(12) = dsAgyBranch.Tables(0).Rows(0).Item("IataCode")
                                 End If
                             End If
-
-
 
                             dsAgyBranch = Nothing
 
@@ -1482,14 +1467,7 @@ Public Class clsFillSabre
 
                             If dsRegistry.Tables("Tkt").Rows(intIndex).Item("ForPag") = "CC" Then
                                 drRow2(2) = 1
-
-
-
                                 drRow2(4) = RM_DAL.LoadPaymentMethod(Me.ThirID, dsRegistry.Tables("Tkt").Rows(intIndex).Item("CodTar"), dsRegistry.Tables("Tkt").Rows(intIndex).Item("NumTar"), dsRegistry.Tables("Passenger").Rows(dsRegistry.Tables("Tkt").Rows(intIndex).Item("PaxNo") - 1).Item("Pax"))
-
-
-
-
                                 drRow2(7) = "Tarjeta de Credito"
                             Else
                                 drRow2(2) = 2
@@ -1894,7 +1872,6 @@ Public Class clsFillSabre
                         drRow = Me.dsReserva.Tables("Itinerary").NewRow
                         drRow(0) = intCount + 1
 
-
                         Dim ClassID As Object = RM_DAL.LoadAirClass(dsRegistry.Tables("Itinerary").Rows(intIndex).Item("fClass"))
 
                         intClassID = 0
@@ -1902,8 +1879,6 @@ Public Class clsFillSabre
                         If Not IsDBNull(ClassID) Then
                             intClassID = System.Convert.ToInt32(RM_DAL.LoadAirClass(dsRegistry.Tables("Itinerary").Rows(intIndex).Item("fClass")))
                         End If
-
-
 
                         drRow(1) = intClassID
                         drRow(2) = dsRegistry.Tables("Itinerary").Rows(intIndex).Item("FlyDate")
@@ -1924,7 +1899,9 @@ Public Class clsFillSabre
                     drRow = Me.dsReserva.Tables("Itinerary").NewRow
                     drRow(0) = intCount + 1
 
-                    intClassID = System.Convert.ToInt32(RM_DAL.LoadAirClass(dsRegistry.Tables("Itinerary").Rows(intIndex).Item("fClass")))
+                    If Not String.IsNullOrWhiteSpace(dsRegistry.Tables("Itinerary").Rows(intIndex).Item("fClass")) Then
+                        intClassID = System.Convert.ToInt32(RM_DAL.LoadAirClass(dsRegistry.Tables("Itinerary").Rows(intIndex).Item("fClass")))
+                    End If
 
                     drRow(1) = intClassID
                     drRow(2) = dsRegistry.Tables("Itinerary").Rows(intIndex).Item("FlyDate")
