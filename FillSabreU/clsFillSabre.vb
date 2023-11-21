@@ -331,7 +331,8 @@ Public Class clsFillSabre
                        strFill.Substring(0, 2) = "M5" Or
                        strFill.Substring(0, 2) = "M6" Or
                        strFill.Substring(0, 2) = "M8" Or
-                       strFill.Substring(0, 2) = "MG" Then
+                       strFill.Substring(0, 2) = "MG" Or
+                       strFill.Substring(0, 2) = "01" Then
 
                         drNewRow = dsRegistry.Tables("Readed").NewRow
                         drNewRow("FileName") = dir
@@ -492,6 +493,13 @@ Public Class clsFillSabre
                 Dim foreignFareCurrency As String
 
                 strAuxiliar = row.Item("Content")
+
+                If strAuxiliar.Substring(0, 2) = "MG" Then
+                    Dim indice As Integer = dsRegistry.Tables("Readed").Rows.IndexOf(row)
+                    If dsRegistry.Tables("Readed").Rows(indice + 1).Item("Content") IsNot Nothing Then
+                        strAuxiliar += dsRegistry.Tables("Readed").Rows(indice + 1).Item("Content")
+                    End If
+                End If
 
                 'Registro M0 general
                 If strAuxiliar.Substring(0, 2) = "AA" Then
@@ -1073,9 +1081,20 @@ Public Class clsFillSabre
                     dsRegistry.Tables("Tkt").Rows.Add(drNewRow)
 
                     drNewRow = dsRegistry.Tables("Tax").NewRow
+                    Dim taxCode As String = strAuxiliar.Substring(258, 2)
+
+                    If taxCode <> "YS" Then
+                        If ticketType = "D" Then
+                            drNewRow("TaxCode1") = "ZZ"
+                        Else
+                            drNewRow("TaxCode1") = "ZZI"
+                        End If
+                    Else
+                        drNewRow("TaxCode1") = "YS"
+                    End If
+
                     drNewRow("Mon") = currency
                     drNewRow("PaxNo") = passengerNumber
-                    drNewRow("TaxCode1") = "YS"
                     drNewRow("TaxValue1") = tax
                     drNewRow("M2_ForeignFare") = 0
 
