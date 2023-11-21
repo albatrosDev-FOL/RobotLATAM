@@ -457,6 +457,8 @@ Public Class clsFillSabre
         tbltKT.Columns.Add("Conjuncion", System.Type.GetType("System.Int32"))
         tbltKT.Columns.Add("TktConjuncion", System.Type.GetType("System.String"))
         tbltKT.Columns.Add("EsEmd", System.Type.GetType("System.Boolean"))
+        tbltKT.Columns.Add("departureCity", System.Type.GetType("System.String"))
+        tbltKT.Columns.Add("arrivalCity", System.Type.GetType("System.String"))
 
         dsRegistry.Tables.Add(tbltKT)
     End Function
@@ -1012,7 +1014,8 @@ Public Class clsFillSabre
                 ElseIf strAuxiliar.Substring(0, 2) = "MG" Then
                     drNewRow = dsRegistry.Tables("Tkt").NewRow
                     drNewRow("blnRegisForPago") = False
-                    drNewRow("Revisado") = False
+                    Dim isChecked As Boolean = String.Equals(strAuxiliar.Substring(54, 1), "R")
+                    drNewRow("Revisado") = isChecked
                     drNewRow("Conjuncion") = 0
                     drNewRow("Electronico") = False
                     drNewRow("TktConjuncion") = ""
@@ -1025,14 +1028,23 @@ Public Class clsFillSabre
                     Dim ticketNumber As String = strAuxiliar.Substring(32, 6)
                     Dim ticketData As DataRow = dsRegistry.Tables("Tkt").AsEnumerable().FirstOrDefault(Function(f) f.Field(Of String)("Numero") = ticketNumber)
                     Dim ticketType As String = ticketData.Field(Of String)("Tipo")
-                    Dim tax As Decimal = strAuxiliar.Substring(109, 18)
-                    Dim fare As Decimal = strAuxiliar.Substring(91, 21)
+                    Dim tax As Decimal
+                    Dim fare As Decimal
+
+                    If isChecked Then
+                        tax = associatedTicket.Field(Of Decimal)("Tax1")
+                        fare = associatedTicket.Field(Of Decimal)("Fare")
+                    Else
+                        tax = strAuxiliar.Substring(109, 18)
+                        fare = strAuxiliar.Substring(91, 21)
+                    End If
+
                     Dim currency As String = strAuxiliar.Substring(88, 3)
                     Dim formOfPayment As String = strAuxiliar.Substring(166, 2)
                     Dim equivalentFare As String = strAuxiliar.Substring(148, 18)
                     Dim equivalentCurrency As String = strAuxiliar.Substring(145, 3)
 
-                    If ticketType <> "D" Then
+                    If ticketType <> "D" And Not isChecked Then
                         If Not String.IsNullOrWhiteSpace(equivalentFare) And Not String.IsNullOrWhiteSpace(equivalentCurrency) Then
                             fare = equivalentFare
                             currency = equivalentCurrency
@@ -1055,6 +1067,8 @@ Public Class clsFillSabre
                     drNewRow("Tipo") = ticketType
                     drNewRow("EsEmd") = True
                     drNewRow("Tax1") = tax
+                    drNewRow("departureCity") = strAuxiliar.Substring(61, 3)
+                    drNewRow("arrivalCity") = strAuxiliar.Substring(66, 3)
 
                     dsRegistry.Tables("Tkt").Rows.Add(drNewRow)
 
@@ -1450,11 +1464,15 @@ Public Class clsFillSabre
                                 intConjuntion = intConjuntion + 1
                             End If
 
-                            If dsRegistry.Tables("Tkt").Rows(intIndex).Item("Conjuncion") = 1 And dsRegistry.Tables("Tkt").Rows(intIndex).Item("Fare") + decTax1 + decTax2 + decTax3 = 0 Then
-                                Call Itinerario(intIndex + 1, dsRegistry.Tables("Tkt").Rows(intIndex).Item("Aeroline"), intConjuntion, dsRegistry.Tables("Tkt").Rows(intIndex).Item("Conjuncion"))
+                            If dsRegistry.Tables("Tkt").Rows(intIndex).Item("EsEmd") = False Then
+                                If dsRegistry.Tables("Tkt").Rows(intIndex).Item("Conjuncion") = 1 And dsRegistry.Tables("Tkt").Rows(intIndex).Item("Fare") + decTax1 + decTax2 + decTax3 = 0 Then
+                                    Call Itinerario(intIndex + 1, dsRegistry.Tables("Tkt").Rows(intIndex).Item("Aeroline"), intConjuntion, dsRegistry.Tables("Tkt").Rows(intIndex).Item("Conjuncion"))
+                                Else
+                                    Call Itinerario(intIndex + 1, dsRegistry.Tables("Tkt").Rows(intIndex).Item("Aeroline"), intConjuntion, 0)
+                                    intConjuntion = 1
+                                End If
                             Else
-                                Call Itinerario(intIndex + 1, dsRegistry.Tables("Tkt").Rows(intIndex).Item("Aeroline"), intConjuntion, 0)
-                                intConjuntion = 1
+                                Call AddItineraryToEmd(intIndex)
                             End If
 
                             'Pagos
@@ -1522,6 +1540,41 @@ Public Class clsFillSabre
 
         End Try
     End Function
+
+    Private Sub AddItineraryToEmd(index As Integer)
+        Dim drRow As DataRow
+        Dim departureCity = dsRegistry.Tables("Tkt").Rows(index).Item("departureCity")
+        Dim arrivalCity = dsRegistry.Tables("Tkt").Rows(index).Item("arrivalCity")
+
+        Dim itinerary = dsRegistry.Tables("Itinerary").AsEnumerable().FirstOrDefault(Function(f) f.Field(Of String)("Segment") = departureCity And f.Field(Of String)("Segment1") = arrivalCity)
+
+        If itinerary IsNot Nothing Then
+
+            drRow = Me.dsReserva.Tables("Itinerary").NewRow
+            Dim intClassID As Integer = 0
+
+            Dim ClassID As Object = RM_DAL.LoadAirClass(itinerary.Item("fClass"))
+
+            If Not IsDBNull(ClassID) Then
+                intClassID = System.Convert.ToInt32(RM_DAL.LoadAirClass(itinerary.Item("fClass")))
+            End If
+
+            drRow(0) = index + 1
+            drRow(1) = intClassID
+            drRow(2) = itinerary.Item("FlyDate")
+            drRow(3) = itinerary.Item("FlyDate")
+            drRow(4) = itinerary.Item("FlyNumber")
+            drRow(5) = index + 1
+            drRow(6) = itinerary.Item("Segment")
+            drRow(7) = itinerary.Item("Segment1")
+            drRow(8) = 0
+            drRow(9) = index + 1
+            drRow(10) = itinerary.Item("fClass")
+
+            Me.dsReserva.Tables("Itinerary").Rows.Add(drRow)
+
+        End If
+    End Sub
 
     Private Sub RevisarBoleto()
         Dim intIndex As Integer
