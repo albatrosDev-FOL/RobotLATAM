@@ -856,7 +856,11 @@ Public Class clsFillSabre
 
                         If drNewRow("Revisado") = True Then
                             drNewRow("Tipo") = strAuxiliar.Substring(aSlach.Item(10) + 1, 1)
-                            drNewRow("TktConjuncion") = strAuxiliar.Substring(aSlach.Item(10) + 7, 10)
+
+                            If aSlach.Item(10) + 7 <= strAuxiliar.Length Then
+                                drNewRow("TktConjuncion") = strAuxiliar.Substring(aSlach.Item(10) + 7, 10)
+                            End If
+
                         ElseIf Len(strAuxiliar) > aSlach.Item(8) + 5 Then
                             If drNewRow("Revisado") = False And
                                 strAuxiliar.Substring(aSlach.Item(8) + 5, 1) = "Q" Then
@@ -1360,6 +1364,9 @@ Public Class clsFillSabre
                                     drRow("ForeignFare") = drRow1(0).Item("M2_ForeignFare")
                                 End If
 
+                                If String.IsNullOrEmpty(drRow("ForeignFare").ToString) Then
+                                    drRow1(0).Item("M2_ForeignFare") = 0
+                                End If
                             Else
                                 drRow(9) = ""
                                 sitax = False
