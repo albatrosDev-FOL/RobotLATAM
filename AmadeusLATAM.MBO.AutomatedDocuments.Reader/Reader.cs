@@ -1539,7 +1539,7 @@ namespace AmadeusLATAM.MBO.AutomatedDocuments.Reader
 
         private List<Ticket> GetAncillaries(string input)
         {
-            string pattern = @"^EMD(?:[^;]+;){5}[A-Za-z](?<id>[^;]+);(?:[^;]*;){4}(?<departureCity>[^;]*);(?<arrivalCity>[^;]*);(?:[^;]*;){16}(?<baseFareCurrency>[A-Za-z]+)\s+(?<baseFare>[0-9]+);(?:[^;]*;){4}(?<data>[^;]*;){99}(?<totalFareCurrency>[A-Za-z]+)\s*(?<totalFare>[0-9]+);(?:[^;]*;){3}[A-Za-z](?<passengerId>[0-9])";
+            string pattern = @"^EMD(?:[^;]+;){5}[A-Za-z](?<id>[^;]+);(?:[^;]*;){4}(?<departureCity>[^;]*);(?<arrivalCity>[^;]*);(?:[^;]*;){16}(?<baseFareCurrency>[A-Za-z]+)\s+(?<baseFare>[0-9]+);(?:[^;]*;){4}(?<data>[^;]*;){99}(?<totalFareCurrency>[A-Za-z]+)\s*(?<totalFare>[0-9]+);(?:[^;]*;){3,4}P(?<passengerId>[0-9])";
             Regex regex = new Regex(pattern, RegexOptions.Multiline);
             MatchCollection matches = regex.Matches(input);
             var ancillaries = new List<Ticket>();

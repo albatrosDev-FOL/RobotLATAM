@@ -365,7 +365,11 @@ namespace SabreUIR_IntegraReader
                         FileDetailsData.ProductStateId = 2;
                         FileDetailsData.SupplierId = Convert.ToInt32(itemFileDetail["SupplierId"]);
 
-                        FileDetailsData.ForeignFare = Convert.ToDecimal(itemFileDetail["ForeignFare"]);
+                        if (!itemFileDetail.IsNull("ForeignFare"))
+                        {
+                            FileDetailsData.ForeignFare = Convert.ToDecimal(itemFileDetail["ForeignFare"]);
+                        }
+                        
                         FileDetailsData.TourCode = itemFileDetail["TourCode"].ToString();
                         FileDetailsData.ReferenceValue = oSaveFile.RM_ReferenceValue;
 
@@ -730,18 +734,6 @@ namespace SabreUIR_IntegraReader
                     _oUtilities.PNR = oSaveFile.PNR;
                     _oUtilities.Obsrv = Obsrv;
 
-                    //if (Remarks.Count > 0)
-                    //{
-                    //    foreach (var raw in Remarks)
-                    //    {
-                    //                  RM_DAL.InsertLogRemarksDocumentador(raw.Key +":"+ raw.Value, null,oSaveFile.FileId);
-                    //    }
-                    //}
-                    //else
-                    //  RM_DAL.InsertLogRemarksDocumentador("SIN REMARKS", null,oSaveFile.FileId);
-                    //    RM_DAL.CommitTrans();
-                    //    _OKProcess = true;
-
                     #endregion
                     RM_DAL.CommitTrans();
                 }
@@ -847,14 +839,25 @@ namespace SabreUIR_IntegraReader
             }
             else
             {
-                AgencyData = RM_DAL.ValidateAgencyData(oSaveFile.OID, System.Convert.ToInt32(oSaveFile.RM_Branch));
+                int branchCode;
+
+                try
+                {
+                    branchCode = System.Convert.ToInt32(oSaveFile.RM_Branch);
+                }
+                catch (Exception)
+                {
+                    branchCode = 0;
+                }
+
+                AgencyData = RM_DAL.ValidateAgencyData(oSaveFile.OID, branchCode);
                 if (AgencyData.Tables[0].Rows.Count > 0)
                 {
                     bool ABID = System.Convert.ToBoolean(AgencyData.Tables[0].Rows[0]["AgencyExist"]);
                     if (ABID)
                     {
-                        oSaveFile.AgencyBranchId = System.Convert.ToInt32(oSaveFile.RM_Branch);
-                        oSaveFile.BranchId = System.Convert.ToInt32(oSaveFile.RM_Branch);
+                        oSaveFile.AgencyBranchId = branchCode;
+                        oSaveFile.BranchId = branchCode;
                     }
                     else
                     {
