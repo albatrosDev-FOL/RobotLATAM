@@ -1073,7 +1073,8 @@ Public Class clsFillSabre
 
                     If formOfPayment = "CC" Then
                         drNewRow("CodTar") = strAuxiliar.Substring(168, 2)
-                        drNewRow("NumTar") = strAuxiliar.Substring(171, 18)
+                        Dim creditCardNumber As String = strAuxiliar.Substring(171, 18).Trim()
+                        drNewRow("NumTar") = creditCardNumber.Substring(creditCardNumber.Length - 4)
                     End If
 
                     drNewRow("Tipo") = ticketType

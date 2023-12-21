@@ -1674,12 +1674,12 @@ namespace AmadeusLATAM.MBO.AutomatedDocuments.Reader
             return taxes;
         }
 
-        private Ancillary GetEmdTicketNumber(string input, string emdId)
+        private Ticket GetEmdTicketNumber(string input, string emdId)
         {
             string pattern = @"^TMCD(?<iataCode>[0-9]+)-(?<ticketNumber>[0-9]+);;[A-Za-z](?<id>[0-9]+)";
             Regex regex = new Regex(pattern, RegexOptions.Multiline);
             MatchCollection matches = regex.Matches(input);
-            Ancillary ancillary = new Ancillary();
+            Ticket ancillary = new Ticket();
 
             foreach (Match match in matches)
             {

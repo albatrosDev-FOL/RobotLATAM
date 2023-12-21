@@ -92,5 +92,13 @@ namespace AmadeusLATAM.MBO.AutomatedDocuments.Entities
             get { return _payment; }
             set { _payment = value; }
         }
+
+        private string _iataCode;
+
+        public string IataCode
+        {
+            get { return _iataCode; }
+            set { _iataCode = value; }
+        }
     }
 }
