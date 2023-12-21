@@ -1642,7 +1642,7 @@ namespace AmadeusLATAM.MBO.AutomatedDocuments.Reader
 
             if (match.Success)
             {
-                payment.CardNumber = match.Groups["number"].Value;
+                payment.CardNumber = match.Groups["number"].Value.Substring(match.Groups["approvalCode"].Value.Length - 4);
                 payment.ExpirationDate = $"01/{match.Groups["expirationDate"].Value.Substring(0,2)}/{match.Groups["expirationDate"].Value.Substring(2)}";
                 payment.ApprovalNumber = match.Groups["approvalCode"].Value;
             }

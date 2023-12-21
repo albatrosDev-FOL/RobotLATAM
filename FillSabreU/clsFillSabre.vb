@@ -721,7 +721,7 @@ Public Class clsFillSabre
                                     If strAuxiliar.Substring(aSlach.Item(6) + 1, 2) = "CC" Then
 
                                         drNewRow("CodTar") = strAuxiliar.Substring(aSlach.Item(6) + 3, 2)
-                                        drNewRow("NumTar") = strAuxiliar.Substring(aSlach.Item(6) + 5, 16)
+                                        drNewRow("NumTar") = strAuxiliar.Substring(aSlach.Item(6) + 17, 4)
 
                                     End If
                                     drNewRow("Tipo") = strAuxiliar.Substring(aSlach.Item(8) + 1, 1)
