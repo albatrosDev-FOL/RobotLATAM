@@ -1,0 +1,118 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ClassDiagram MajorVersion="1" MinorVersion="1">
+  <Class Name="AmadeusLATAM.MBO.AutomatedDocuments.Utilities.dsTravelFile">
+    <Position X="1.5" Y="0.5" Width="2.75" />
+    <Compartments>
+      <Compartment Name="Nested Types" Collapsed="false" />
+    </Compartments>
+    <NestedTypes>
+      <Class Name="AmadeusLATAM.MBO.AutomatedDocuments.Utilities.dsTravelFile.thirdPartyPlansDataTable" Collapsed="true">
+        <TypeIdentifier />
+      </Class>
+      <Class Name="AmadeusLATAM.MBO.AutomatedDocuments.Utilities.dsTravelFile.FileDetailsDataTable" Collapsed="true">
+        <TypeIdentifier />
+      </Class>
+      <Delegate Name="AmadeusLATAM.MBO.AutomatedDocuments.Utilities.dsTravelFile.SecondTicketRowChangeEventHandler" Collapsed="true">
+        <TypeIdentifier />
+      </Delegate>
+      <Class Name="AmadeusLATAM.MBO.AutomatedDocuments.Utilities.dsTravelFile.TicketDataTable" Collapsed="true">
+        <TypeIdentifier />
+      </Class>
+      <Class Name="AmadeusLATAM.MBO.AutomatedDocuments.Utilities.dsTravelFile.PaymentsRow" Collapsed="true">
+        <TypeIdentifier />
+      </Class>
+      <Class Name="AmadeusLATAM.MBO.AutomatedDocuments.Utilities.dsTravelFile.thirdPartyPlansRowChangeEvent" Collapsed="true">
+        <TypeIdentifier />
+      </Class>
+      <Class Name="AmadeusLATAM.MBO.AutomatedDocuments.Utilities.dsTravelFile.FileRowChangeEvent" Collapsed="true">
+        <TypeIdentifier />
+      </Class>
+      <Delegate Name="AmadeusLATAM.MBO.AutomatedDocuments.Utilities.dsTravelFile.TicketRowChangeEventHandler" Collapsed="true">
+        <TypeIdentifier />
+      </Delegate>
+      <Class Name="AmadeusLATAM.MBO.AutomatedDocuments.Utilities.dsTravelFile.FileTaxesRowChangeEvent" Collapsed="true">
+        <TypeIdentifier />
+      </Class>
+      <Class Name="AmadeusLATAM.MBO.AutomatedDocuments.Utilities.dsTravelFile.FileDataTable" Collapsed="true">
+        <TypeIdentifier />
+      </Class>
+      <Delegate Name="AmadeusLATAM.MBO.AutomatedDocuments.Utilities.dsTravelFile.PaymentsRowChangeEventHandler" Collapsed="true">
+        <TypeIdentifier />
+      </Delegate>
+      <Class Name="AmadeusLATAM.MBO.AutomatedDocuments.Utilities.dsTravelFile.FileTaxesRow" Collapsed="true">
+        <TypeIdentifier />
+      </Class>
+      <Class Name="AmadeusLATAM.MBO.AutomatedDocuments.Utilities.dsTravelFile.TicketRowChangeEvent" Collapsed="true">
+        <TypeIdentifier />
+      </Class>
+      <Class Name="AmadeusLATAM.MBO.AutomatedDocuments.Utilities.dsTravelFile.ItineraryRow" Collapsed="true">
+        <TypeIdentifier />
+      </Class>
+      <Class Name="AmadeusLATAM.MBO.AutomatedDocuments.Utilities.dsTravelFile.FileTaxesDataTable" Collapsed="true">
+        <TypeIdentifier />
+      </Class>
+      <Class Name="AmadeusLATAM.MBO.AutomatedDocuments.Utilities.dsTravelFile.PaymentsDataTable" Collapsed="true">
+        <TypeIdentifier />
+      </Class>
+      <Class Name="AmadeusLATAM.MBO.AutomatedDocuments.Utilities.dsTravelFile.SecondTicketRow" Collapsed="true">
+        <TypeIdentifier />
+      </Class>
+      <Class Name="AmadeusLATAM.MBO.AutomatedDocuments.Utilities.dsTravelFile.ItineraryDataTable" Collapsed="true">
+        <TypeIdentifier />
+      </Class>
+      <Class Name="AmadeusLATAM.MBO.AutomatedDocuments.Utilities.dsTravelFile.TicketRow" Collapsed="true">
+        <TypeIdentifier />
+      </Class>
+      <Delegate Name="AmadeusLATAM.MBO.AutomatedDocuments.Utilities.dsTravelFile.ItineraryRowChangeEventHandler" Collapsed="true">
+        <TypeIdentifier />
+      </Delegate>
+      <Delegate Name="AmadeusLATAM.MBO.AutomatedDocuments.Utilities.dsTravelFile.FileRowChangeEventHandler" Collapsed="true">
+        <TypeIdentifier />
+      </Delegate>
+      <Delegate Name="AmadeusLATAM.MBO.AutomatedDocuments.Utilities.dsTravelFile.thirdPartyPlansRowChangeEventHandler" Collapsed="true">
+        <TypeIdentifier />
+      </Delegate>
+      <Class Name="AmadeusLATAM.MBO.AutomatedDocuments.Utilities.dsTravelFile.FileDetailsRowChangeEvent" Collapsed="true">
+        <TypeIdentifier />
+      </Class>
+      <Class Name="AmadeusLATAM.MBO.AutomatedDocuments.Utilities.dsTravelFile.FileDetailsRow" Collapsed="true">
+        <TypeIdentifier />
+      </Class>
+      <Delegate Name="AmadeusLATAM.MBO.AutomatedDocuments.Utilities.dsTravelFile.FileDetailsRowChangeEventHandler" Collapsed="true">
+        <TypeIdentifier />
+      </Delegate>
+      <Class Name="AmadeusLATAM.MBO.AutomatedDocuments.Utilities.dsTravelFile.ItineraryRowChangeEvent" Collapsed="true">
+        <TypeIdentifier />
+      </Class>
+      <Class Name="AmadeusLATAM.MBO.AutomatedDocuments.Utilities.dsTravelFile.SecondTicketRowChangeEvent" Collapsed="true">
+        <TypeIdentifier />
+      </Class>
+      <Delegate Name="AmadeusLATAM.MBO.AutomatedDocuments.Utilities.dsTravelFile.FileTaxesRowChangeEventHandler" Collapsed="true">
+        <TypeIdentifier />
+      </Delegate>
+      <Class Name="AmadeusLATAM.MBO.AutomatedDocuments.Utilities.dsTravelFile.FileRow" Collapsed="true">
+        <TypeIdentifier />
+      </Class>
+      <Class Name="AmadeusLATAM.MBO.AutomatedDocuments.Utilities.dsTravelFile.SecondTicketDataTable" Collapsed="true">
+        <TypeIdentifier />
+      </Class>
+      <Class Name="AmadeusLATAM.MBO.AutomatedDocuments.Utilities.dsTravelFile.thirdPartyPlansRow" Collapsed="true">
+        <TypeIdentifier />
+      </Class>
+      <Class Name="AmadeusLATAM.MBO.AutomatedDocuments.Utilities.dsTravelFile.PaymentsRowChangeEvent" Collapsed="true">
+        <TypeIdentifier />
+      </Class>
+    </NestedTypes>
+    <TypeIdentifier>
+      <HashCode>AAAOAAAAAwBAAAJCB4kJQIAAAIgHQHiQAAAAAAEIBBA=</HashCode>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="AmadeusLATAM.MBO.AutomatedDocuments.Utilities.Utilities">
+    <Position X="4.75" Y="0.5" Width="2.5" />
+    <TypeIdentifier>
+      <HashCode>AgAChKAEyAIAAASiIQAggRALFABIEkUQBQAAAAJAAUY=</HashCode>
+      <FileName>Utilities.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Font Name="Segoe UI" Size="9" />
+</ClassDiagram>

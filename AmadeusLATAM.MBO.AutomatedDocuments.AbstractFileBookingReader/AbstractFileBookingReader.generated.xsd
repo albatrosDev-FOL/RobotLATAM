@@ -1,0 +1,410 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!--Created with Liquid XML Studio - FREE Community Edition 7.0.0.604 (http://www.liquid-technologies.com)-->
+<xs:schema blockDefault="" finalDefault="" elementFormDefault="qualified" id="Booking" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:element final="" name="Booking" type="AbstractBooking" />
+  <xs:complexType name="AbstractBooking">
+    <xs:sequence>
+      <xs:element name="PNR" type="xs:string" />
+      <xs:element name="Signin" type="xs:string" />
+      <xs:element name="Officeid" type="xs:string" />
+      <xs:element name="OfficeIATAI" type="xs:string" />
+      <xs:element name="NPax" type="xs:int" />
+      <xs:element name="DatePNR" nillable="true" type="xs:dateTime" />
+      <xs:element name="DateChg" nillable="true" type="xs:dateTime" />
+      <xs:element minOccurs="1" maxOccurs="1" name="File" type="clsFile" />
+      <xs:element maxOccurs="unbounded" name="SegmentList" type="clsSegment" />
+      <xs:element minOccurs="1" maxOccurs="unbounded" name="PaxList" type="clsPax" />
+      <xs:element minOccurs="1" maxOccurs="unbounded" name="TicketList" type="clsTicket" />
+      <xs:element minOccurs="1" maxOccurs="unbounded" name="PaymentFormList" type="clsPaymentForm" />
+      <xs:element name="Voided" type="xs:boolean" />
+      <xs:element name="Raw" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="clsFile">
+    <xs:sequence>
+      <xs:element name="Input" type="xs:string" />
+      <xs:element name="Version" type="xs:int" />
+      <xs:element name="Delimiter">
+        <xs:simpleType>
+          <xs:restriction base="xs:string">
+            <xs:minLength value="0" />
+            <xs:maxLength value="1" />
+          </xs:restriction>
+        </xs:simpleType>
+      </xs:element>
+      <xs:element name="Type" type="xs:string" />
+      <xs:element name="Date" nillable="true" type="xs:dateTime" />
+      <xs:element name="Raw" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="clsSegment">
+    <xs:sequence>
+      <xs:element name="Number" type="xs:int" />
+      <xs:element minOccurs="1" maxOccurs="1" name="TattooNumber" type="xs:int" />
+      <xs:element name="Type" type="enuSegmentType" />
+      <xs:element name="Surface" type="xs:boolean" />
+      <xs:element name="Open" type="xs:boolean" />
+      <xs:element name="Modification" nillable="true" type="enuSegmentModificationIndicator" />
+      <xs:element name="StepOver" nillable="true" type="enuSegmentStepOver" />
+      <xs:element name="Origin">
+        <xs:simpleType>
+          <xs:restriction base="xs:string">
+            <xs:minLength value="3" />
+            <xs:maxLength value="3" />
+          </xs:restriction>
+        </xs:simpleType>
+      </xs:element>
+      <xs:element name="OriginName" type="xs:string" />
+      <xs:element name="Destination">
+        <xs:simpleType>
+          <xs:restriction base="xs:string">
+            <xs:minLength value="3" />
+            <xs:maxLength value="3" />
+          </xs:restriction>
+        </xs:simpleType>
+      </xs:element>
+      <xs:element name="DestinationName" type="xs:string" />
+      <xs:element name="Airline">
+        <xs:simpleType>
+          <xs:restriction base="xs:string">
+            <xs:minLength value="6" />
+            <xs:maxLength value="6" />
+          </xs:restriction>
+        </xs:simpleType>
+      </xs:element>
+      <xs:element name="Flight" nillable="true">
+        <xs:simpleType>
+          <xs:restriction base="xs:string">
+            <xs:minLength value="5" />
+            <xs:maxLength value="5" />
+          </xs:restriction>
+        </xs:simpleType>
+      </xs:element>
+      <xs:element name="ClassService" nillable="true">
+        <xs:simpleType>
+          <xs:restriction base="xs:string">
+            <xs:minLength value="0" />
+            <xs:maxLength value="1" />
+          </xs:restriction>
+        </xs:simpleType>
+      </xs:element>
+      <xs:element name="ClassBooking" nillable="true">
+        <xs:simpleType>
+          <xs:restriction base="xs:string">
+            <xs:minLength value="0" />
+            <xs:maxLength value="1" />
+          </xs:restriction>
+        </xs:simpleType>
+      </xs:element>
+      <xs:element name="DepartureDateTime" nillable="true" type="xs:dateTime" />
+      <xs:element name="ArrivalDateTime" nillable="true" type="xs:dateTime" />
+      <xs:element name="Status" nillable="true" type="xs:string" />
+      <xs:element name="StatusPNR" nillable="true" type="xs:string" />
+      <xs:element name="MealCode" nillable="true" type="xs:string" />
+      <xs:element name="Stops" nillable="true" type="xs:int" />
+      <xs:element name="Equiment" nillable="true" type="xs:string" />
+      <xs:element name="Entertainment" nillable="true" type="xs:string" />
+      <xs:element name="CommuterAirline" nillable="true" type="xs:string" />
+      <xs:element name="Baggage" nillable="true" type="xs:string" />
+      <xs:element name="CheckinTerminal" nillable="true" type="xs:string" />
+      <xs:element name="CheckinTime" nillable="true" type="xs:string" />
+      <xs:element name="ElectronicTicket" type="xs:string" />
+      <xs:element name="FlightDuration" type="xs:string" />
+      <xs:element name="NoSmoking" type="xs:string" />
+      <xs:element name="TourSegment" type="xs:string" />
+      <xs:element name="Mileage" type="xs:int" />
+      <xs:element name="Flown" type="xs:boolean" />
+      <xs:element name="Raw" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="clsPax">
+    <xs:sequence>
+      <xs:element minOccurs="1" maxOccurs="1" name="GCNumber" type="xs:int" />
+      <xs:element name="Number" type="xs:int" />
+      <xs:element name="Infant" type="xs:boolean" />
+      <xs:element name="Type">
+        <xs:simpleType>
+          <xs:restriction base="xs:string">
+            <xs:maxLength value="3" />
+            <xs:minLength value="3" />
+          </xs:restriction>
+        </xs:simpleType>
+      </xs:element>
+      <xs:element name="LastName" type="xs:string" />
+      <xs:element name="FirstName" type="xs:string" />
+      <xs:element name="ContactInfo" type="xs:string" />
+      <xs:element minOccurs="1" maxOccurs="unbounded" name="SpecialServiceRequestList" type="clsSpecialServiceRequest" />
+      <xs:element name="BillingAddress" type="clsBillingAddress" />
+      <xs:element name="MailAddress" type="clsMailAddress" />
+      <xs:element minOccurs="1" maxOccurs="unbounded" name="MiscellaneousInfoList" type="clsMiscellaneousInfo" />
+      <xs:element name="Raw" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="clsTicket">
+    <xs:sequence>
+      <xs:element name="Airline" type="xs:string" />
+      <xs:element name="AirlineCode" type="xs:string" />
+      <xs:element name="Officeid" type="xs:string" />
+      <xs:element name="OfficeIATAI" type="xs:string" />
+      <xs:element name="Emmited" type="xs:boolean" />
+      <xs:element name="ReIssued" type="xs:boolean" />
+      <xs:element name="Serial" type="xs:int" />
+      <xs:element name="Number" type="xs:int" />
+      <xs:element name="Conjuntion" type="xs:string" />
+      <xs:element name="Signin">
+        <xs:simpleType>
+          <xs:restriction base="xs:string">
+            <xs:minLength value="8" />
+            <xs:maxLength value="8" />
+          </xs:restriction>
+        </xs:simpleType>
+      </xs:element>
+      <xs:element minOccurs="1" maxOccurs="unbounded" name="SegmentList" type="clsSegment" />
+      <xs:element minOccurs="1" maxOccurs="unbounded" name="PaxList" type="clsPax" />
+      <xs:element name="Fare" type="clsFare" />
+      <xs:element minOccurs="1" maxOccurs="unbounded" name="TaxList" type="clsTax" />
+      <xs:element name="FareToPay" type="clsAmount" />
+      <xs:element name="TotalTax" type="clsAmount" />
+      <xs:element name="TotalLocalTax" type="clsAmount" />
+      <xs:element name="TotalForeignTax" type="clsAmount" />
+      <xs:element name="Total" type="clsAmount" />
+      <xs:element minOccurs="1" maxOccurs="unbounded" name="RemarksList" type="clsRemark" />
+      <xs:element minOccurs="1" maxOccurs="unbounded" name="OriginalIssueList" type="clsOriginalIssue" />
+      <xs:element minOccurs="1" maxOccurs="unbounded" name="FareCommissionList" type="clsFareCommission" />
+      <xs:element minOccurs="1" maxOccurs="unbounded" name="TicketingCarrierList" type="clsTicketingCarrier" />
+      <xs:element minOccurs="1" maxOccurs="unbounded" name="TourCodeList" type="clsTourCode" />
+      <xs:element name="TicketingArrangement" type="clsTicketingArrangement" />
+      <xs:element name="Voided" type="xs:boolean" />
+      <xs:element name="VoidDate" nillable="true" type="xs:dateTime" />
+      <xs:element name="VoidSignIn" type="xs:string" />
+      <xs:element name="Raw" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="clsFare">
+    <xs:sequence>
+      <xs:element name="IssueIdentifier" nillable="true">
+        <xs:simpleType>
+          <xs:restriction base="xs:string">
+            <xs:minLength value="1" />
+            <xs:maxLength value="1" />
+          </xs:restriction>
+        </xs:simpleType>
+      </xs:element>
+      <xs:element name="IsLocal" type="xs:boolean" />
+      <xs:element name="FareAmount" type="clsAmount" />
+      <xs:element name="EquFareAmount" type="clsAmount" />
+      <xs:element name="Rate1" type="xs:decimal" />
+      <xs:element name="Rate2" type="xs:decimal" />
+      <xs:element name="Raw" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="clsTax">
+    <xs:sequence>
+      <xs:element name="IssueIdentifier">
+        <xs:simpleType>
+          <xs:restriction base="xs:string">
+            <xs:minLength value="1" />
+            <xs:maxLength value="1" />
+          </xs:restriction>
+        </xs:simpleType>
+      </xs:element>
+      <xs:element name="Indicator" type="xs:string" />
+      <xs:element name="Airport">
+        <xs:simpleType>
+          <xs:restriction base="xs:string">
+            <xs:minLength value="3" />
+            <xs:maxLength value="3" />
+          </xs:restriction>
+        </xs:simpleType>
+      </xs:element>
+      <xs:element name="Amount" type="clsAmount" />
+      <xs:element name="Code">
+        <xs:simpleType>
+          <xs:restriction base="xs:string">
+            <xs:minLength value="3" />
+            <xs:maxLength value="3" />
+          </xs:restriction>
+        </xs:simpleType>
+      </xs:element>
+      <xs:element name="Nature">
+        <xs:simpleType>
+          <xs:restriction base="xs:string">
+            <xs:minLength value="2" />
+            <xs:maxLength value="2" />
+          </xs:restriction>
+        </xs:simpleType>
+      </xs:element>
+      <xs:element name="IsLocal" type="xs:boolean" />
+      <xs:element name="Raw" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="clsRemark">
+    <xs:sequence>
+      <xs:element name="Type">
+        <xs:simpleType>
+          <xs:restriction base="xs:string">
+            <xs:minLength value="3" />
+            <xs:maxLength value="3" />
+          </xs:restriction>
+        </xs:simpleType>
+      </xs:element>
+      <xs:element name="Text" type="xs:string" />
+      <xs:element minOccurs="1" maxOccurs="unbounded" name="SegmentList" type="clsSegment" />
+      <xs:element name="Raw" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="clsSpecialServiceRequest">
+    <xs:sequence>
+      <xs:element name="Code">
+        <xs:simpleType>
+          <xs:restriction base="xs:string">
+            <xs:minLength value="4" />
+            <xs:maxLength value="4" />
+          </xs:restriction>
+        </xs:simpleType>
+      </xs:element>
+      <xs:element name="Airline">
+        <xs:simpleType>
+          <xs:restriction base="xs:string">
+            <xs:minLength value="2" />
+            <xs:maxLength value="3" />
+          </xs:restriction>
+        </xs:simpleType>
+      </xs:element>
+      <xs:element name="StatusCode">
+        <xs:simpleType>
+          <xs:restriction base="xs:string">
+            <xs:minLength value="2" />
+            <xs:maxLength value="2" />
+          </xs:restriction>
+        </xs:simpleType>
+      </xs:element>
+      <xs:element name="Number" type="xs:int" />
+      <xs:element name="Text" type="xs:string" />
+      <xs:element minOccurs="1" maxOccurs="unbounded" name="SegmentList" type="clsSegment" />
+      <xs:element name="Raw" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="clsBillingAddress">
+    <xs:sequence>
+      <xs:element name="Address" type="xs:string" />
+      <xs:element name="Raw" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="clsMailAddress">
+    <xs:sequence>
+      <xs:element name="Address" type="xs:string" />
+      <xs:element name="Raw" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="clsOriginalIssue">
+    <xs:sequence>
+      <xs:element name="Text" type="xs:string" />
+      <xs:element minOccurs="1" maxOccurs="unbounded" name="SegmentList" type="clsSegment" />
+      <xs:element name="Raw" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="clsFareCommission">
+    <xs:sequence>
+      <xs:element name="Text" type="xs:string" />
+      <xs:element minOccurs="1" maxOccurs="unbounded" name="SegmentList" type="clsSegment" />
+      <xs:element name="Raw" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="clsTicketingCarrier">
+    <xs:sequence>
+      <xs:element name="Text" type="xs:string" />
+      <xs:element minOccurs="1" maxOccurs="unbounded" name="SegmentList" type="clsSegment" />
+      <xs:element name="Raw" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="clsTourCode">
+    <xs:sequence>
+      <xs:element name="Text" type="xs:string" />
+      <xs:element minOccurs="1" maxOccurs="unbounded" name="SegmentList" type="clsSegment" />
+      <xs:element name="Raw" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="clsMiscellaneousInfo">
+    <xs:sequence>
+      <xs:element name="Type" type="xs:string" />
+      <xs:element name="Text" type="xs:string" />
+      <xs:element minOccurs="1" maxOccurs="unbounded" name="SegmentList" type="clsSegment" />
+      <xs:element name="Raw" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="clsPaymentForm">
+    <xs:sequence>
+      <xs:element name="Reissue" type="xs:boolean" />
+      <xs:element name="PaymentForm" type="enuPaymentForm" />
+      <xs:element name="Amount" type="clsAmount" />
+      <xs:element name="CreditCard" type="clsCreditCard" />
+      <xs:element minOccurs="1" maxOccurs="unbounded" name="SegmentList" type="clsSegment" />
+      <xs:element minOccurs="1" maxOccurs="unbounded" name="PaxList" type="clsPax" />
+      <xs:element name="Raw" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="clsTicketingArrangement">
+    <xs:sequence>
+      <xs:element name="Command" type="xs:string" />
+      <xs:element name="DateTime" type="xs:dateTime" />
+      <xs:element minOccurs="1" maxOccurs="unbounded" name="SegmentList" type="clsSegment" />
+      <xs:element name="Raw" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:simpleType name="enuSegmentType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Ticketed" />
+      <xs:enumeration value="Unticketed" />
+      <xs:enumeration value="Other" />
+      <xs:enumeration value="NoApply" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="enuSegmentModificationIndicator">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="New" />
+      <xs:enumeration value="Modified" />
+      <xs:enumeration value="Unchanged" />
+      <xs:enumeration value="NoAvailable" />
+      <xs:enumeration value="Other" />
+      <xs:enumeration value="NoApply" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="enuSegmentStepOver">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Permitted" />
+      <xs:enumeration value="NoPermitted" />
+      <xs:enumeration value="Other" />
+      <xs:enumeration value="NoApply" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="enuPaymentForm">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Cash" />
+      <xs:enumeration value="Credit Card" />
+      <xs:enumeration value="Check" />
+      <xs:enumeration value="Other" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:complexType name="clsAmount">
+    <xs:sequence>
+      <xs:element name="Currency">
+        <xs:simpleType>
+          <xs:restriction base="xs:string">
+            <xs:minLength value="3" />
+            <xs:maxLength value="3" />
+          </xs:restriction>
+        </xs:simpleType>
+      </xs:element>
+      <xs:element name="Amount" type="xs:decimal" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="clsCreditCard">
+    <xs:sequence>
+      <xs:element name="Issuer" type="xs:string" />
+      <xs:element name="Number" type="xs:string" />
+      <xs:element name="Expiration" type="xs:date" />
+      <xs:element name="Authorization" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+</xs:schema>

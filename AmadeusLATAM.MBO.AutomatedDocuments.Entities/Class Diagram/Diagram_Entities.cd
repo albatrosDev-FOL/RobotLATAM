@@ -1,0 +1,123 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ClassDiagram MajorVersion="1" MinorVersion="1">
+  <Class Name="AmadeusLATAM.MBO.AutomatedDocuments.Entities.AirSegment">
+    <Position X="0.5" Y="0.5" Width="2.5" />
+    <TypeIdentifier>
+      <HashCode>QEZSAABGQQMRAAOAS4RJWAxCUCEBQAhABCkIAIQAABA=</HashCode>
+      <FileName>AirSegment.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="AmadeusLATAM.MBO.AutomatedDocuments.Entities.Fare">
+    <Position X="5.75" Y="3.5" Width="2.75" />
+    <TypeIdentifier>
+      <HashCode>IAACwAAAEGtDAAgEAADQEgAggAAAQAAAAIAgAgAICkA=</HashCode>
+      <FileName>Fare.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="AmadeusLATAM.MBO.AutomatedDocuments.Entities.FileCheck">
+    <Position X="11.5" Y="0.5" Width="2.75" />
+    <TypeIdentifier>
+      <HashCode>SD4nODImBGgABwwDJUAbIgkACRIQMhVgCAABACLwF4w=</HashCode>
+      <FileName>FileCheck.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="AmadeusLATAM.MBO.AutomatedDocuments.Entities.FileDetailsCheck">
+    <Position X="0.5" Y="12.75" Width="2.5" />
+    <TypeIdentifier>
+      <HashCode>VCgYACkIIAUIQUEAAzgATACSACEEIAEEAAAECAQqAQQ=</HashCode>
+      <FileName>FileDetailsCheck.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="AmadeusLATAM.MBO.AutomatedDocuments.Entities.FileTaxes">
+    <Position X="5.75" Y="18.5" Width="2.75" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAABAAABAAQAAAAACAAAAAACAgAABAQAA=</HashCode>
+      <FileName>FileTaxes.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="AmadeusLATAM.MBO.AutomatedDocuments.Entities.Itinerario">
+    <Position X="3.25" Y="0.5" Width="2.25" />
+    <TypeIdentifier>
+      <HashCode>AAACEAAAAAAAIAAAAABMAACAAIAAACAAgAAAgAKAAAA=</HashCode>
+      <FileName>Itinerario.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="AmadeusLATAM.MBO.AutomatedDocuments.Entities.Log">
+    <Position X="8.75" Y="0.5" Width="2.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Log.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="AmadeusLATAM.MBO.AutomatedDocuments.Entities.Passenger">
+    <Position X="3.25" Y="16.75" Width="2.25" />
+    <TypeIdentifier>
+      <HashCode>IAQCAAQAAIBgDIogAQJAMAAAAKQAgCAGBAAwAAAAAAA=</HashCode>
+      <FileName>Passenger.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="AmadeusLATAM.MBO.AutomatedDocuments.Entities.Payment">
+    <Position X="8.75" Y="17.5" Width="2.5" />
+    <TypeIdentifier>
+      <HashCode>oAACAQAAIABAABAAAAZAAAAgwAAAAQAAAAAAAAAAAAA=</HashCode>
+      <FileName>Payment.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="AmadeusLATAM.MBO.AutomatedDocuments.Entities.Payments">
+    <Position X="14.5" Y="0.5" Width="2.75" />
+    <TypeIdentifier>
+      <HashCode>IAAAAQAAIAAAAJAAABICQBAgwAAABQAAAAAgAAgAAAA=</HashCode>
+      <FileName>Payments.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="AmadeusLATAM.MBO.AutomatedDocuments.Entities.Record">
+    <Position X="3.25" Y="4.5" Width="2.25" />
+    <TypeIdentifier>
+      <HashCode>iACKAAyCMoZAAo4DAlBACAAAGCACUCQFLAIASSBQIBA=</HashCode>
+      <FileName>Record.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="AmadeusLATAM.MBO.AutomatedDocuments.Entities.RegExpressions">
+    <Position X="8.75" Y="1.5" Width="2.5" />
+    <TypeIdentifier>
+      <HashCode>ASmAyA4RoBAEgDIegk0UAgKQEMBJiApBA0AoUJ2QAFA=</HashCode>
+      <FileName>RegExpressions.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="AmadeusLATAM.MBO.AutomatedDocuments.Entities.Remark">
+    <Position X="5.75" Y="16.25" Width="2.75" />
+    <TypeIdentifier>
+      <HashCode>AAACAAAAAAAAAIAAAABAAAAAAAAAAAAAAEAAAAAAAAA=</HashCode>
+      <FileName>Remark.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="AmadeusLATAM.MBO.AutomatedDocuments.Entities.RoutesFiles">
+    <Position X="11.5" Y="19" Width="2.75" />
+    <TypeIdentifier>
+      <HashCode>ACIQACAAIAAgYQmAAAQBAAgAAAIAAABAAEJAAAABEAA=</HashCode>
+      <FileName>RoutesFiles.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="AmadeusLATAM.MBO.AutomatedDocuments.Entities.Seat">
+    <Position X="14.5" Y="5.5" Width="2.75" />
+    <TypeIdentifier>
+      <HashCode>AAACAIAAACAAAAAAAABgAAAAAAEAAAAICAAAAAAAAAA=</HashCode>
+      <FileName>Seat.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="AmadeusLATAM.MBO.AutomatedDocuments.Entities.Tax">
+    <Position X="5.75" Y="0.5" Width="2.75" />
+    <TypeIdentifier>
+      <HashCode>AAACAAAAAAAAAAAAAQBAAYEAAAAAAAQAAAAAAABAAAA=</HashCode>
+      <FileName>Tax.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="AmadeusLATAM.MBO.AutomatedDocuments.Entities.Ticket">
+    <Position X="5.75" Y="11.75" Width="2.75" />
+    <TypeIdentifier>
+      <HashCode>ACACQIAAAAARIAAAAABAAAAICAACAAAIAAAAEEgAAAA=</HashCode>
+      <FileName>Ticket.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Font Name="Segoe UI" Size="9" />
+</ClassDiagram>

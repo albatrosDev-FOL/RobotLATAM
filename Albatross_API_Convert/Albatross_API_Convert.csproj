@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{B9BF74DB-5FE6-496B-95A1-495FE665B488}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>Albatross_API_Convert</RootNamespace>
+    <AssemblyName>Albatross_API_Convert</AssemblyName>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <Deterministic>true</Deterministic>
+    <TargetFrameworkProfile />
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Newtonsoft.Json, Version=13.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <HintPath>..\packages\Newtonsoft.Json.13.0.3\lib\net45\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Convert\Address.cs" />
+    <Compile Include="Convert\AgencyInformation.cs" />
+    <Compile Include="Convert\AgencyOperator.cs" />
+    <Compile Include="Convert\Agent.cs" />
+    <Compile Include="Convert\AirFareCondition.cs" />
+    <Compile Include="Convert\Airline.cs" />
+    <Compile Include="Convert\Airport.cs" />
+    <Compile Include="Convert\Amount.cs" />
+    <Compile Include="Convert\BranchCode.cs" />
+    <Compile Include="Convert\CancellationPolicyHotel.cs" />
+    <Compile Include="Convert\CenterCost.cs" />
+    <Compile Include="Convert\CheckoutFee.cs" />
+    <Compile Include="Convert\Company.cs" />
+    <Compile Include="Convert\Cost.cs" />
+    <Compile Include="Convert\CreatedBy.cs" />
+    <Compile Include="Convert\Customer.cs" />
+    <Compile Include="Convert\Descriptions.cs" />
+    <Compile Include="Convert\DropOffLocation.cs" />
+    <Compile Include="Convert\Emision.cs" />
+    <Compile Include="Convert\emisionRequest.cs" />
+    <Compile Include="Convert\FacturaE.cs" />
+    <Compile Include="Convert\Flight.cs" />
+    <Compile Include="Convert\Hotel.cs" />
+    <Compile Include="Convert\Itinerario.cs" />
+    <Compile Include="Convert\Itinerarios.cs" />
+    <Compile Include="Convert\Itinerary.cs" />
+    <Compile Include="Convert\Netactica.cs" />
+    <Compile Include="Convert\Passenger.cs" />
+    <Compile Include="Convert\PassengerPrice.cs" />
+    <Compile Include="Convert\Payment.cs" />
+    <Compile Include="Convert\PickupLocation.cs" />
+    <Compile Include="Convert\Price.cs" />
+    <Compile Include="Convert\RateInclusion.cs" />
+    <Compile Include="Convert\Registro.cs" />
+    <Compile Include="Convert\ReservationInfo.cs" />
+    <Compile Include="Convert\Reservations.cs" />
+    <Compile Include="Convert\ReservationsA.cs" />
+    <Compile Include="Convert\Roe.cs" />
+    <Compile Include="Convert\Room.cs" />
+    <Compile Include="Convert\Sector.cs" />
+    <Compile Include="Convert\Sectors.cs" />
+    <Compile Include="Convert\Supplier.cs" />
+    <Compile Include="Convert\Tax.cs" />
+    <Compile Include="Convert\TaxesA.cs" />
+    <Compile Include="Convert\ThirdPartySupplier.cs" />
+    <Compile Include="Convert\Ticket.cs" />
+    <Compile Include="Convert\Token.cs" />
+    <Compile Include="Convert\TokenRequest.cs" />
+    <Compile Include="Convert\TokenResponse.cs" />
+    <Compile Include="Convert\TotalApprovedPayments.cs" />
+    <Compile Include="Convert\TotalCost.cs" />
+    <Compile Include="Convert\TotalPrice.cs" />
+    <Compile Include="Convert\TravelExtra.cs" />
+    <Compile Include="Convert\Vehicle.cs" />
+    <Compile Include="Convert\Version.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Utilitarios\Utilitarios.csproj">
+      <Project>{9094db99-4055-4777-8d61-ee766370a8c1}</Project>
+      <Name>Utilitarios</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="packages.config" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>

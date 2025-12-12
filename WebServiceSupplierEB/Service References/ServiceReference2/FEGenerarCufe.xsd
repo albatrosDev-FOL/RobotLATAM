@@ -1,0 +1,286 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xsd:schema xmlns:ibmSchExtn="http://www.ibm.com/schema/extensions" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:tns="http://colcomercio.com.co/services/accounting/generarcufe" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" targetNamespace="http://colcomercio.com.co/services/accounting/generarcufe" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <xsd:element ibmSchExtn:docRoot="true" name="WS_FEGENERAR">
+    <xsd:complexType>
+      <xsd:sequence>
+        <xsd:element minOccurs="1" maxOccurs="1" ref="tns:Aplication" />
+        <xsd:element ref="tns:msgData" />
+        <xsd:element ref="tns:msgFirma" />
+      </xsd:sequence>
+    </xsd:complexType>
+  </xsd:element>
+  <xsd:element ibmSchExtn:docRoot="true" name="WS_FEGENERARResponse">
+    <xsd:complexType>
+      <xsd:sequence>
+        <xsd:element ref="tns:msgDataRs" />
+      </xsd:sequence>
+    </xsd:complexType>
+  </xsd:element>
+  <xsd:element name="msgData" type="tns:msgDataType" />
+  <xsd:complexType name="msgDataType">
+    <xsd:sequence>
+      <xsd:element minOccurs="1" maxOccurs="1" ref="tns:numFactura" />
+      <xsd:element minOccurs="1" maxOccurs="1" ref="tns:fechFactura" />
+      <xsd:element minOccurs="1" maxOccurs="1" ref="tns:valFactura" />
+      <xsd:element minOccurs="1" maxOccurs="1" ref="tns:codImpuesto1" />
+      <xsd:element minOccurs="1" maxOccurs="1" ref="tns:valImpuesto1" />
+      <xsd:element minOccurs="1" maxOccurs="1" ref="tns:codImpuesto2" />
+      <xsd:element minOccurs="1" maxOccurs="1" ref="tns:valImpuesto2" />
+      <xsd:element minOccurs="1" maxOccurs="1" ref="tns:codImpuesto3" />
+      <xsd:element minOccurs="1" maxOccurs="1" ref="tns:valImpuesto3" />
+      <xsd:element minOccurs="1" maxOccurs="1" ref="tns:valImpuesto" />
+      <xsd:element minOccurs="0" maxOccurs="1" ref="tns:tipAquiriente" />
+      <xsd:element minOccurs="0" maxOccurs="1" ref="tns:numAdquiriente" />
+      <xsd:element minOccurs="1" maxOccurs="1" ref="tns:claTecnica" />
+      <xsd:element minOccurs="0" maxOccurs="1" ref="tns:tipFactura" />
+    </xsd:sequence>
+  </xsd:complexType>
+  <xsd:element name="numFactura" type="xsd:string" />
+  <xsd:element name="fechFactura" type="xsd:string" />
+  <xsd:element name="valFactura" type="xsd:string" />
+  <xsd:element name="codImpuesto1" type="xsd:string" />
+  <xsd:element name="valImpuesto1" type="xsd:string" />
+  <xsd:element name="codImpuesto2" type="xsd:string" />
+  <xsd:element name="valImpuesto2" type="xsd:string" />
+  <xsd:element name="codImpuesto3" type="xsd:string" />
+  <xsd:element name="valImpuesto3" type="xsd:string" />
+  <xsd:element name="valImpuesto" type="xsd:string" />
+  <xsd:element name="tipAquiriente" type="xsd:string" />
+  <xsd:attribute name="NewAttribute" type="xsd:string" />
+  <xsd:element name="numAdquiriente" type="xsd:string" />
+  <xsd:element name="claTecnica" type="xsd:string" />
+  <xsd:element name="tipFactura" type="xsd:string" />
+  <xsd:element name="msgDataRs" type="tns:msgDataRsType" />
+  <xsd:complexType name="msgDataRsType">
+    <xsd:sequence>
+      <xsd:element minOccurs="0" maxOccurs="1" ref="tns:retornoCUFE" />
+      <xsd:element minOccurs="0" maxOccurs="1" ref="tns:retornoXML" />
+      <xsd:element minOccurs="0" maxOccurs="1" ref="tns:respuesta" />
+    </xsd:sequence>
+  </xsd:complexType>
+  <xsd:element name="retornoCUFE" type="tns:retornoCUFEType" />
+  <xsd:complexType name="retornoCUFEType">
+    <xsd:sequence>
+      <xsd:element minOccurs="0" maxOccurs="1" ref="tns:valorCUFE" />
+    </xsd:sequence>
+  </xsd:complexType>
+  <xsd:element name="valorCUFE" type="xsd:string" />
+  <xsd:element name="respuesta" type="tns:respuestaType" />
+  <xsd:complexType name="respuestaType">
+    <xsd:sequence>
+      <xsd:element minOccurs="0" maxOccurs="1" ref="tns:mensaje" />
+      <xsd:element minOccurs="0" maxOccurs="1" ref="tns:error" />
+      <xsd:element minOccurs="0" maxOccurs="1" ref="tns:stack" />
+    </xsd:sequence>
+  </xsd:complexType>
+  <xsd:element name="mensaje" type="xsd:string" />
+  <xsd:element name="error" type="xsd:string" />
+  <xsd:element name="stack" type="xsd:string" />
+  <xsd:element name="msgFirma" type="tns:msgFirmaType" />
+  <xsd:complexType name="msgFirmaType">
+    <xsd:sequence>
+      <xsd:element minOccurs="1" maxOccurs="1" ref="tns:DocumentType" />
+      <xsd:element minOccurs="0" maxOccurs="1" ref="tns:InvoiceAuthorization" />
+      <xsd:element minOccurs="0" maxOccurs="1" ref="tns:StartDate" />
+      <xsd:element minOccurs="0" maxOccurs="1" ref="tns:EndDate" />
+      <xsd:element minOccurs="0" maxOccurs="1" ref="tns:Prefix" />
+      <xsd:element minOccurs="0" maxOccurs="1" ref="tns:From" />
+      <xsd:element minOccurs="0" maxOccurs="1" ref="tns:To" />
+      <xsd:element minOccurs="0" maxOccurs="1" ref="tns:ProviderID" />
+      <xsd:element minOccurs="0" maxOccurs="1" ref="tns:ID" />
+      <xsd:element minOccurs="0" maxOccurs="1" ref="tns:UUID" />
+      <xsd:element minOccurs="0" maxOccurs="1" ref="tns:IssueDate" />
+      <xsd:element minOccurs="0" maxOccurs="1" ref="tns:IssueTime" />
+      <xsd:element minOccurs="0" maxOccurs="1" ref="tns:InvoiceTypeCode" />
+      <xsd:element minOccurs="0" maxOccurs="1" ref="tns:Note" />
+      <xsd:element minOccurs="0" maxOccurs="1" ref="tns:DocumentCurrencyCode" />
+      <xsd:element minOccurs="0" maxOccurs="1" ref="tns:CustomerAssignedAccountID" />
+      <xsd:element minOccurs="0" maxOccurs="1" ref="tns:DiscrepancyResponse" />
+      <xsd:element minOccurs="0" maxOccurs="1" ref="tns:BillingReference" />
+      <xsd:element minOccurs="0" maxOccurs="1" ref="tns:msgEmpresa" />
+      <xsd:element minOccurs="0" maxOccurs="1" ref="tns:msgCliente" />
+      <xsd:element minOccurs="0" maxOccurs="unbounded" ref="tns:TaxTotal" />
+      <xsd:element minOccurs="0" maxOccurs="1" ref="tns:LineExtensionAmount" />
+      <xsd:element minOccurs="0" maxOccurs="1" ref="tns:TaxExclusiveAmount" />
+      <xsd:element minOccurs="0" maxOccurs="1" ref="tns:AllowanceTotalAmount" />
+      <xsd:element minOccurs="0" maxOccurs="1" ref="tns:ChargeTotalAmount" />
+      <xsd:element minOccurs="0" maxOccurs="1" ref="tns:PayableAmount" />
+      <xsd:element minOccurs="0" maxOccurs="unbounded" ref="tns:InvoiceLine" />
+    </xsd:sequence>
+  </xsd:complexType>
+  <xsd:element name="InvoiceAuthorization" type="xsd:string" />
+  <xsd:element name="StartDate" type="xsd:string" />
+  <xsd:element name="EndDate" type="xsd:string" />
+  <xsd:element name="Prefix" type="xsd:string" />
+  <xsd:element name="From" type="xsd:string" />
+  <xsd:element name="To" type="xsd:string" />
+  <xsd:element name="ProviderID" type="xsd:string" />
+  <xsd:element name="SoftwareID" type="xsd:string" />
+  <xsd:element name="SoftwareSecurityCode" type="xsd:string" />
+  <xsd:element name="UBLVersionID" type="xsd:string" />
+  <xsd:element name="ProfileID" type="xsd:string" />
+  <xsd:element name="ID" type="xsd:string" />
+  <xsd:element name="UUID" type="xsd:string" />
+  <xsd:element name="IssueDate" type="xsd:string" />
+  <xsd:element name="IssueTime" type="xsd:string" />
+  <xsd:element name="InvoiceTypeCode" type="xsd:string" />
+  <xsd:element name="Note" type="xsd:string" />
+  <xsd:element name="DocumentCurrencyCode" type="xsd:string" />
+  <xsd:element name="CustomerAssignedAccountID" type="xsd:string" />
+  <xsd:element name="msgEmpresa" type="tns:msgEmpresaType" />
+  <xsd:complexType name="msgEmpresaType">
+    <xsd:sequence>
+      <xsd:element minOccurs="0" maxOccurs="1" ref="tns:IdEmpresa" />
+      <xsd:element minOccurs="0" maxOccurs="1" ref="tns:TaxLevelCodeEmpresa" />
+      <xsd:element minOccurs="0" maxOccurs="1" ref="tns:RegistrationNameEmpresa" />
+    </xsd:sequence>
+  </xsd:complexType>
+  <xsd:element name="AdditionalAccountID" type="xsd:string" />
+  <xsd:element name="schemeID" type="xsd:string" />
+  <xsd:element name="IdEmpresa" type="xsd:string" />
+  <xsd:element name="schemeIdEmpresa" type="xsd:string" />
+  <xsd:element name="AccountIdEmpresa" type="xsd:string" />
+  <xsd:element name="NameEmpresa" type="xsd:string" />
+  <xsd:element name="DepartmentEmpresa" type="xsd:string" />
+  <xsd:element name="CitySubdivisionNameEmp" type="xsd:string" />
+  <xsd:element name="CityNameEmpresa" type="xsd:string" />
+  <xsd:element name="LineEmpresa" type="xsd:string" />
+  <xsd:element name="IdentificationCodeEmpresa" type="xsd:string" />
+  <xsd:element name="TaxLevelCodeEmpresa" type="xsd:string" />
+  <xsd:element name="RegistrationNameEmpresa" type="xsd:string" />
+  <xsd:element name="msgMandato" type="tns:msgMandatoType" />
+  <xsd:complexType name="msgMandatoType">
+    <xsd:sequence>
+      <xsd:element minOccurs="0" maxOccurs="1" ref="tns:CitySubdivisionName" />
+      <xsd:element minOccurs="0" maxOccurs="1" ref="tns:CityName" />
+      <xsd:element minOccurs="0" maxOccurs="1" ref="tns:PostalZone" />
+      <xsd:element minOccurs="0" maxOccurs="1" ref="tns:CountrySubentity" />
+      <xsd:element minOccurs="0" maxOccurs="1" ref="tns:Line" />
+      <xsd:element minOccurs="0" maxOccurs="1" ref="tns:Description" />
+    </xsd:sequence>
+  </xsd:complexType>
+  <xsd:element name="CompanyID" type="xsd:string" />
+  <xsd:element name="CitySubdivisionName" type="xsd:string" />
+  <xsd:element name="CityName" type="xsd:string" />
+  <xsd:element name="PostalZone" type="xsd:string" />
+  <xsd:element name="CountrySubentity" type="xsd:string" />
+  <xsd:element name="Line" type="xsd:string" />
+  <xsd:element name="Description" type="xsd:string" />
+  <xsd:element name="IdMandato" type="xsd:string" />
+  <xsd:element name="ExtendedID" type="xsd:string" />
+  <xsd:element name="IdMandatoAdi" type="xsd:string" />
+  <xsd:element name="msgCliente" type="tns:msgClienteType" />
+  <xsd:complexType name="msgClienteType">
+    <xsd:sequence>
+      <xsd:element minOccurs="0" maxOccurs="1" ref="tns:AccountIdCliente" />
+      <xsd:element minOccurs="0" maxOccurs="1" ref="tns:schemeIdCliente" />
+      <xsd:element minOccurs="0" maxOccurs="1" ref="tns:IdCliente" />
+      <xsd:element minOccurs="0" maxOccurs="1" ref="tns:NameCliente" />
+      <xsd:element minOccurs="0" maxOccurs="1" ref="tns:DepartmentCliente" />
+      <xsd:element minOccurs="0" maxOccurs="1" ref="tns:CitySubdivisionNameCli" />
+      <xsd:element minOccurs="0" maxOccurs="1" ref="tns:CityNameCliente" />
+      <xsd:element minOccurs="0" maxOccurs="1" ref="tns:LineCliente" />
+      <xsd:element minOccurs="0" maxOccurs="1" ref="tns:IdentificationCodeCliente" />
+      <xsd:element minOccurs="0" maxOccurs="1" ref="tns:TaxLevelCodeCliente" />
+      <xsd:element minOccurs="0" maxOccurs="1" ref="tns:RegistrationNameCliente" />
+    </xsd:sequence>
+  </xsd:complexType>
+  <xsd:element name="AccountIdCliente" type="xsd:string" />
+  <xsd:element name="schemeIdCliente" type="xsd:string" />
+  <xsd:element name="IdCliente" type="xsd:string" />
+  <xsd:element name="NameCliente" type="xsd:string" />
+  <xsd:element name="DepartmentCliente" type="xsd:string" />
+  <xsd:element name="CitySubdivisionNameCli" type="xsd:string" />
+  <xsd:element name="CityNameCliente" type="xsd:string" />
+  <xsd:element name="LineCliente" type="xsd:string" />
+  <xsd:element name="IdentificationCodeCliente" type="xsd:string" />
+  <xsd:element name="TaxLevelCodeCliente" type="xsd:string" />
+  <xsd:element name="RegistrationNameCliente" type="xsd:string" />
+  <xsd:element name="PartyTaxScheme" type="tns:PartyTaxSchemeType" />
+  <xsd:complexType name="PartyTaxSchemeType">
+    <xsd:sequence>
+      <xsd:element minOccurs="0" maxOccurs="1" ref="tns:RegistrationName" />
+      <xsd:element minOccurs="0" maxOccurs="1" ref="tns:CompanyID" />
+    </xsd:sequence>
+  </xsd:complexType>
+  <xsd:element name="TaxLevelCode" type="xsd:string" />
+  <xsd:element name="TaxTotal" type="tns:TaxTotalType" />
+  <xsd:complexType name="TaxTotalType">
+    <xsd:sequence>
+      <xsd:element minOccurs="0" maxOccurs="1" ref="tns:TaxAmount" />
+      <xsd:element minOccurs="0" maxOccurs="1" ref="tns:TaxEvidenceIndicator" />
+      <xsd:element minOccurs="0" maxOccurs="1" ref="tns:TaxableAmount" />
+      <xsd:element minOccurs="0" maxOccurs="1" ref="tns:Percent" />
+      <xsd:element minOccurs="0" maxOccurs="1" ref="tns:IdTax" />
+    </xsd:sequence>
+  </xsd:complexType>
+  <xsd:element name="TaxAmount" type="xsd:string" />
+  <xsd:element name="TaxEvidenceIndicator" type="xsd:string" />
+  <xsd:element name="TaxableAmount" type="xsd:string" />
+  <xsd:element name="Percent" type="xsd:string" />
+  <xsd:element name="IdTax" type="xsd:string" />
+  <xsd:element name="LineExtensionAmount" type="xsd:string" />
+  <xsd:element name="TaxExclusiveAmount" type="xsd:string" />
+  <xsd:element name="AllowanceTotalAmount" type="xsd:string" />
+  <xsd:element name="ChargeTotalAmount" type="xsd:string" />
+  <xsd:element name="PayableAmount" type="xsd:string" />
+  <xsd:element name="InvoiceLine" type="tns:InvoiceLineType" />
+  <xsd:complexType name="InvoiceLineType">
+    <xsd:sequence>
+      <xsd:element minOccurs="0" maxOccurs="1" ref="tns:IDInvoiceLine" />
+      <xsd:element minOccurs="0" maxOccurs="1" ref="tns:UUIDInvoiceLine" />
+      <xsd:element minOccurs="0" maxOccurs="1" ref="tns:NoteInvoiceLine" />
+      <xsd:element minOccurs="0" maxOccurs="1" ref="tns:InvoicedQuantity" />
+      <xsd:element minOccurs="0" maxOccurs="1" ref="tns:ExtensionAmountLine" />
+      <xsd:element minOccurs="0" maxOccurs="1" ref="tns:DescriptionLine" />
+      <xsd:element minOccurs="0" maxOccurs="1" ref="tns:PriceAmount" />
+      <xsd:element minOccurs="0" maxOccurs="1" ref="tns:AccountingCostCode" />
+      <xsd:element minOccurs="0" maxOccurs="1" ref="tns:IdMandato" />
+      <xsd:element minOccurs="0" maxOccurs="1" ref="tns:ExtendedID" />
+      <xsd:element minOccurs="0" maxOccurs="1" ref="tns:IdMandatoAdi" />
+    </xsd:sequence>
+  </xsd:complexType>
+  <xsd:element name="InvoicedQuantity" type="xsd:string" />
+  <xsd:element name="ExtensionAmountLine" type="xsd:string" />
+  <xsd:element name="DescriptionLine" type="xsd:string" />
+  <xsd:element name="PriceAmount" type="xsd:string" />
+  <xsd:element name="TipoDocumento" type="xsd:string" />
+  <xsd:element name="DocumentType" type="xsd:string" />
+  <xsd:element name="Aplication" type="xsd:string" />
+  <xsd:element name="retornoXML" type="tns:retornoXMLType" />
+  <xsd:complexType name="retornoXMLType">
+    <xsd:sequence>
+      <xsd:element minOccurs="0" maxOccurs="1" ref="tns:valorXML" />
+      <xsd:element minOccurs="0" maxOccurs="1" ref="tns:valorFirmaXML" />
+    </xsd:sequence>
+  </xsd:complexType>
+  <xsd:element name="valorXML" type="xsd:string" />
+  <xsd:element name="RegistrationName" type="xsd:string" />
+  <xsd:element name="listName" type="xsd:string" />
+  <xsd:element name="Name" type="xsd:string" />
+  <xsd:element name="ListNameTaxScheme" type="xsd:string" />
+  <xsd:element name="TaxScheme" type="xsd:string" />
+  <xsd:element name="DiscrepancyResponse" type="tns:DiscrepancyResponseType" />
+  <xsd:complexType name="DiscrepancyResponseType">
+    <xsd:sequence>
+      <xsd:element ref="tns:ReferenceID" />
+      <xsd:element ref="tns:ResponseCode" />
+    </xsd:sequence>
+  </xsd:complexType>
+  <xsd:element name="ReferenceID" type="xsd:string" />
+  <xsd:element name="ResponseCode" type="xsd:string" />
+  <xsd:element name="BillingReference" type="tns:BillingReferenceType" />
+  <xsd:complexType name="BillingReferenceType">
+    <xsd:sequence>
+      <xsd:element ref="tns:IDBillingRef" />
+      <xsd:element ref="tns:UUIDBillingRef" />
+    </xsd:sequence>
+  </xsd:complexType>
+  <xsd:element name="IDBillingRef" type="xsd:string" />
+  <xsd:element name="UUIDBillingRef" type="xsd:string" />
+  <xsd:element name="AccountingCostCode" type="xsd:string" />
+  <xsd:element name="IDInvoiceLine" type="xsd:string" />
+  <xsd:element name="UUIDInvoiceLine" type="xsd:string" />
+  <xsd:element name="NoteInvoiceLine" type="xsd:string" />
+  <xsd:element name="valorFirmaXML" type="xsd:string" />
+</xsd:schema>

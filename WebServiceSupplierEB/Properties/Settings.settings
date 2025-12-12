@@ -1,0 +1,12 @@
+﻿<?xml version='1.0' encoding='utf-8'?>
+<SettingsFile xmlns="http://schemas.microsoft.com/VisualStudio/2004/01/settings" CurrentProfile="(Default)" GeneratedClassNamespace="WebServiceSupplierEB.Properties" GeneratedClassName="Settings">
+  <Profiles />
+  <Settings>
+    <Setting Name="WebServiceSupplierEB_FEGenerarCufe_WS_FEGENERARService" Type="(Web Service URL)" Scope="Application">
+      <Value Profile="(Default)">http://10.181.0.10:7800/Accounting/Services/FEGenerarCufe</Value>
+    </Setting>
+    <Setting Name="WebServiceSupplierEB_Resolution2_WS_FECARGARService" Type="(Web Service URL)" Scope="Application">
+      <Value Profile="(Default)">http://10.181.0.10:7800/Accounting/Services/FECrearResoluciones</Value>
+    </Setting>
+  </Settings>
+</SettingsFile>

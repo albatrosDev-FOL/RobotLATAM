@@ -1,0 +1,378 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="12.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">x86</Platform>
+    <ProductVersion>8.0.30703</ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{6CAFDFB0-58C6-4C58-906C-D812181DA9A8}</ProjectGuid>
+    <OutputType>WinExe</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>Robot</RootNamespace>
+    <AssemblyName>Robot</AssemblyName>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <TargetFrameworkProfile>
+    </TargetFrameworkProfile>
+    <FileAlignment>512</FileAlignment>
+    <SccProjectName>SAK</SccProjectName>
+    <SccLocalPath>SAK</SccLocalPath>
+    <SccAuxPath>SAK</SccAuxPath>
+    <SccProvider>SAK</SccProvider>
+    <IsWebBootstrapper>false</IsWebBootstrapper>
+    <PublishUrl>\\bogdorojas\BASES\ClickOnce\</PublishUrl>
+    <Install>true</Install>
+    <InstallFrom>Unc</InstallFrom>
+    <UpdateEnabled>true</UpdateEnabled>
+    <UpdateMode>Foreground</UpdateMode>
+    <UpdateInterval>7</UpdateInterval>
+    <UpdateIntervalUnits>Days</UpdateIntervalUnits>
+    <UpdatePeriodically>false</UpdatePeriodically>
+    <UpdateRequired>false</UpdateRequired>
+    <MapFileExtensions>true</MapFileExtensions>
+    <UpdateUrl>\\bogdorojas\BASES\ClickOnce\</UpdateUrl>
+    <SupportUrl>http://http://www.amadeus.com/</SupportUrl>
+    <ErrorReportUrl>http://http://www.amadeus.com/</ErrorReportUrl>
+    <ProductName>Lector AIR - UIR</ProductName>
+    <PublisherName>Amadeus IT Group</PublisherName>
+    <SuiteName>Documentador_Automatico</SuiteName>
+    <CreateWebPageOnPublish>true</CreateWebPageOnPublish>
+    <WebPage>publish.htm</WebPage>
+    <ApplicationRevision>9</ApplicationRevision>
+    <ApplicationVersion>1.0.0.%2a</ApplicationVersion>
+    <UseApplicationTrust>false</UseApplicationTrust>
+    <CreateDesktopShortcut>true</CreateDesktopShortcut>
+    <PublishWizardCompleted>true</PublishWizardCompleted>
+    <BootstrapperEnabled>true</BootstrapperEnabled>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|x86' ">
+    <PlatformTarget>x86</PlatformTarget>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <UseVSHostingProcess>false</UseVSHostingProcess>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|x86' ">
+    <PlatformTarget>x86</PlatformTarget>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <PropertyGroup>
+    <StartupObject>Robot.Program</StartupObject>
+  </PropertyGroup>
+  <PropertyGroup>
+    <ManifestCertificateThumbprint>7912453D813C374461E974B073CDFD9D46C19F50</ManifestCertificateThumbprint>
+  </PropertyGroup>
+  <PropertyGroup>
+    <ManifestKeyFile>Robot_TemporaryKey.pfx</ManifestKeyFile>
+  </PropertyGroup>
+  <PropertyGroup>
+    <GenerateManifests>false</GenerateManifests>
+  </PropertyGroup>
+  <PropertyGroup>
+    <SignManifests>false</SignManifests>
+  </PropertyGroup>
+  <PropertyGroup>
+    <ApplicationIcon>iconAD.ico</ApplicationIcon>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|AnyCPU'">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <OutputPath>bin\Debug\</OutputPath>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Release|AnyCPU'">
+    <PlatformTarget>x86</PlatformTarget>
+    <OutputPath>bin\Release\</OutputPath>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <PropertyGroup>
+    <TargetZone>LocalIntranet</TargetZone>
+  </PropertyGroup>
+  <PropertyGroup />
+  <PropertyGroup />
+  <PropertyGroup />
+  <PropertyGroup>
+    <SignAssembly>false</SignAssembly>
+  </PropertyGroup>
+  <PropertyGroup />
+  <PropertyGroup />
+  <PropertyGroup />
+  <PropertyGroup>
+    <ApplicationManifest>Properties\app.manifest</ApplicationManifest>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="BasicTables">
+      <HintPath>..\AmadeusLATAM.MBO.AutomatedDocuments.Utilities\Dll_EB\BasicTables.dll</HintPath>
+    </Reference>
+    <Reference Include="Coins">
+      <HintPath>..\DLLReferences\Integra\Coins.dll</HintPath>
+    </Reference>
+    <Reference Include="fontbox-1.8.9">
+      <HintPath>..\..\mediosmagneticos\MediosMagneticos\BLL_Magneticos\bin\Debug\fontbox-1.8.9.dll</HintPath>
+    </Reference>
+    <Reference Include="IKVM.OpenJDK.Core">
+      <HintPath>..\..\mediosmagneticos\MediosMagneticos\BLL_Magneticos\bin\Debug\IKVM.OpenJDK.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="IKVM.OpenJDK.SwingAWT">
+      <HintPath>..\..\mediosmagneticos\MediosMagneticos\BLL_Magneticos\bin\Debug\IKVM.OpenJDK.SwingAWT.dll</HintPath>
+    </Reference>
+    <Reference Include="IKVM.OpenJDK.Util">
+      <HintPath>..\..\mediosmagneticos\MediosMagneticos\BLL_Magneticos\bin\Debug\IKVM.OpenJDK.Util.dll</HintPath>
+    </Reference>
+    <Reference Include="IKVM.Runtime">
+      <HintPath>..\..\mediosmagneticos\MediosMagneticos\BLL_Magneticos\bin\Debug\IKVM.Runtime.dll</HintPath>
+    </Reference>
+    <Reference Include="Integra_Base">
+      <HintPath>..\DLLReferences\Integra\Integra_Base.dll</HintPath>
+    </Reference>
+    <Reference Include="itextsharp">
+      <HintPath>..\..\mediosmagneticos\MediosMagneticos\BLL_Magneticos\bin\Debug\itextsharp.dll</HintPath>
+    </Reference>
+    <Reference Include="LogAuditoria">
+      <HintPath>..\DLLReferences\Integra\LogAuditoria.dll</HintPath>
+    </Reference>
+    <Reference Include="Newtonsoft.Json, Version=13.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <HintPath>..\AmadeusLATAM.MBO.AutomatedDocuments.Utilities\Dll_EB\Newtonsoft.Json.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="pdfbox-1.8.9">
+      <HintPath>..\..\mediosmagneticos\MediosMagneticos\BLL_Magneticos\bin\Debug\pdfbox-1.8.9.dll</HintPath>
+    </Reference>
+    <Reference Include="QRCoder">
+      <HintPath>..\DLLReferences\Integra\QRCoder.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.configuration" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.EnterpriseServices" />
+    <Reference Include="System.IO.Compression.FileSystem" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.ServiceModel" />
+    <Reference Include="System.Web.Extensions" />
+    <Reference Include="System.Web.Services" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Deployment" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="frmConfig.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmConfig.Designer.cs">
+      <DependentUpon>frmConfig.cs</DependentUpon>
+    </Compile>
+    <Compile Include="frmMain.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmMain.Designer.cs">
+      <DependentUpon>frmMain.cs</DependentUpon>
+    </Compile>
+    <Compile Include="LATAM\conect.cs" />
+    <Compile Include="LATAM\Config.cs" />
+    <Compile Include="LATAM\FAIssues.cs" />
+    <Compile Include="LATAM\File.cs" />
+    <Compile Include="LATAM\FileDetail.cs" />
+    <Compile Include="LATAM\Itinerary.cs" />
+    <Compile Include="LATAM\Log.cs" />
+    <Compile Include="LATAM\Payment.cs" />
+    <Compile Include="LATAM\Taxes.cs" />
+    <Compile Include="LATAM\Ticket.cs" />
+    <Compile Include="Program.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Service References\ServiceSaveAIRS\Reference.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Compile>
+    <Compile Include="Settings.cs" />
+    <EmbeddedResource Include="frmConfig.resx">
+      <DependentUpon>frmConfig.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmMain.resx">
+      <DependentUpon>frmMain.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Resources.resx</DependentUpon>
+      <DesignTime>True</DesignTime>
+    </Compile>
+    <None Include="app.config">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Class Diagram\Diagram_Robot.cd" />
+    <None Include="packages.config" />
+    <None Include="Properties\app.manifest" />
+    <None Include="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+    <Compile Include="Properties\Settings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+    </Compile>
+    <None Include="Service References\ServiceSaveAIRS\Robot.ServiceSaveAIRS.SaveAllBookingResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ServiceSaveAIRS\TurismoMasoService.wsdl" />
+    <None Include="Service References\ServiceSaveAIRS\TurismoMasoService.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\ServiceSaveAIRS\TurismoMasoService1.xsd">
+      <SubType>Designer</SubType>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <BootstrapperPackage Include=".NETFramework,Version=v4.0,Profile=Client">
+      <Visible>False</Visible>
+      <ProductName>Microsoft .NET Framework 4 Client Profile %28x86 and x64%29</ProductName>
+      <Install>true</Install>
+    </BootstrapperPackage>
+    <BootstrapperPackage Include="Microsoft.Net.Client.3.5">
+      <Visible>False</Visible>
+      <ProductName>.NET Framework 3.5 SP1 Client Profile</ProductName>
+      <Install>false</Install>
+    </BootstrapperPackage>
+    <BootstrapperPackage Include="Microsoft.Net.Framework.3.5.SP1">
+      <Visible>False</Visible>
+      <ProductName>.NET Framework 3.5 SP1</ProductName>
+      <Install>false</Install>
+    </BootstrapperPackage>
+    <BootstrapperPackage Include="Microsoft.Windows.Installer.3.1">
+      <Visible>False</Visible>
+      <ProductName>Windows Installer 3.1</ProductName>
+      <Install>true</Install>
+    </BootstrapperPackage>
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Albatross.BD\Albatross.BD.csproj">
+      <Project>{39b29069-1302-4622-9e70-2c69e6184c07}</Project>
+      <Name>Albatross.BD</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Albatross_API_Convert\Albatross_API_Convert.csproj">
+      <Project>{b9bf74db-5fe6-496b-95a1-495fe665b488}</Project>
+      <Name>Albatross_API_Convert</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Albatross_Finance_API\Albatross_Finance_API.csproj">
+      <Project>{f164a6d9-2ac9-49f7-8e56-a30cc3d06b60}</Project>
+      <Name>Albatross_Finance_API</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\AmadeusLATAM.MBO.AutomatedDocuments.AbstractFileBookingReader\AmadeusLATAM.MBO.AutomatedDocuments.Sabre.AbstractFileBookingReader.csproj">
+      <Project>{DD4F61E0-B8FE-44CC-89EB-59EB078297D3}</Project>
+      <Name>AmadeusLATAM.MBO.AutomatedDocuments.Sabre.AbstractFileBookingReader</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\AmadeusLATAM.MBO.AutomatedDocuments.AuditLog\AmadeusLATAM.MBO.AutomatedDocuments.AuditLog.csproj">
+      <Project>{DAE53972-9738-429D-8618-8D1A9381084E}</Project>
+      <Name>AmadeusLATAM.MBO.AutomatedDocuments.AuditLog</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\AmadeusLATAM.MBO.AutomatedDocuments.Common\AmadeusLATAM.MBO.AutomatedDocuments.Common.csproj">
+      <Project>{4DC32D37-543F-46CA-AB93-0C48E986981A}</Project>
+      <Name>AmadeusLATAM.MBO.AutomatedDocuments.Common</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\AmadeusLATAM.MBO.AutomatedDocuments.DAL\AmadeusLATAM.MBO.AutomatedDocuments.DAL.csproj">
+      <Project>{4E7E20C1-42B2-4D67-AF31-0300860EF40A}</Project>
+      <Name>AmadeusLATAM.MBO.AutomatedDocuments.DAL</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\AmadeusLATAM.MBO.AutomatedDocuments.Entities\AmadeusLATAM.MBO.AutomatedDocuments.Entities.csproj">
+      <Project>{30225E5B-C700-4BE1-BB8F-39218C757D72}</Project>
+      <Name>AmadeusLATAM.MBO.AutomatedDocuments.Entities</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\AmadeusLATAM.MBO.AutomatedDocuments.FileBookingReader\AmadeusLATAM.MBO.AutomatedDocuments.Sabre.FileBookingReader.csproj">
+      <Project>{4F5BC36F-E381-4A15-817B-520D3E3A52D2}</Project>
+      <Name>AmadeusLATAM.MBO.AutomatedDocuments.Sabre.FileBookingReader</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\AmadeusLATAM.MBO.AutomatedDocuments.InternalSourc\AmadeusLATAM.MBO.AutomatedDocuments.InternalSource.InternalSourceReader.csproj">
+      <Project>{18614060-47ff-48d4-90b7-3a00e1e18879}</Project>
+      <Name>AmadeusLATAM.MBO.AutomatedDocuments.InternalSource.InternalSourceReader</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\AmadeusLATAM.MBO.AutomatedDocuments.KIU.KIUReader\AmadeusLATAM.MBO.AutomatedDocuments.KIU.KIUReader.csproj">
+      <Project>{9F4C3762-A8AD-4180-A576-B586D699F677}</Project>
+      <Name>AmadeusLATAM.MBO.AutomatedDocuments.KIU.KIUReader</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\AmadeusLATAM.MBO.AutomatedDocuments.PDF\AmadeusLATAM.MBO.AutomatedDocuments.PDF.csproj">
+      <Project>{61486024-705a-4e27-8628-bb39aea28d4a}</Project>
+      <Name>AmadeusLATAM.MBO.AutomatedDocuments.PDF</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\AmadeusLATAM.MBO.AutomatedDocuments.Reader\AmadeusLATAM.MBO.AutomatedDocuments.Reader.csproj">
+      <Project>{326C2D4A-3174-4384-800B-EABDCC307928}</Project>
+      <Name>AmadeusLATAM.MBO.AutomatedDocuments.Reader</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\AmadeusLATAM.MBO.AutomatedDocuments.Utilities\AmadeusLATAM.MBO.AutomatedDocuments.Utilities.csproj">
+      <Project>{77A9A630-F8DE-486E-AF9E-7074FE2BBC20}</Project>
+      <Name>AmadeusLATAM.MBO.AutomatedDocuments.Utilities</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\SabreUIR_IntegraReader\SabreUIR_IntegraReader.csproj">
+      <Project>{44B0F288-21E5-4AAB-94EA-BA09B4E606A7}</Project>
+      <Name>SabreUIR_IntegraReader</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Utilitarios\Utilitarios.csproj">
+      <Project>{9094db99-4055-4777-8d61-ee766370a8c1}</Project>
+      <Name>Utilitarios</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <WCFMetadata Include="Service References\" />
+  </ItemGroup>
+  <ItemGroup>
+    <WebReferences Include="Web References\" />
+  </ItemGroup>
+  <ItemGroup>
+    <WCFMetadataStorage Include="Service References\ServiceSaveAIRS\" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\ServiceSaveAIRS\configuration91.svcinfo" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\ServiceSaveAIRS\configuration.svcinfo" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\ServiceSaveAIRS\Reference.svcmap">
+      <Generator>WCF Proxy Generator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\ServiceSaveAIRS\TurismoMasoService.disco" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="Resouces\" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="ConfXmlFile.xml">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+      <SubType>Designer</SubType>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="iconAD.ico" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

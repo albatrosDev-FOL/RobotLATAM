@@ -1,0 +1,25 @@
+<?xml version="1.0"?>
+<!--This is a configuration file for read AIR & IMR Application, please don't remove or add any items-->
+<!--ConfXmlFile.xml in root dir-->
+<ReadAIR>
+	<ConnStringInfo connString="Data Source=;Initial Catalog=BackOffice;User ID=;PWD=;" />
+	<PathAIRInfo PathAIRFile="C:\AIR" />
+	<PathAIROkInfo PathAIROkFile="C:\AIR\ok" />
+	<PathAIRNoInfo PathAIRNoFile="C:\AIR\ok" />
+	<PathUIRInfo PathUIRFile="C:\SPL" />
+	<PathUIROkInfo PathUIROkFile="C:\SPL\LEIDOS" />
+	<PathUIRNoInfo PathUIRNoFile="C:\SPL\LEIDOS" />
+	<PathKIUInfo PathKIUFile="C:\AIR" />
+	<PathKIUOkInfo PathKIUOkFile="C:\AIR\ok" />
+	<PathKIUNoInfo PathKIUNoFile="C:\AIR\ok" />
+	<PathXMLInfo PathXMLFile="C:\AIR" />
+	<PathXMLOkInfo PathXMLOkFile="C:\AIR\ok" />
+	<PathXMLNoInfo PathXMLNoFile="C:\AIR\ok" />
+	<PathLATAMInfo PathLATAMFile="C:\LATAM" />
+	<PathLATAMOkInfo PathLATAMOkFile="C:\LATAM\ok" />	
+	<IsSabreProcess value="true" />
+	<BranchInfo BranchId="901" />
+	<ShowNotifications value="true" />
+	<Country Country="Colombia [CO]" />
+	<VrsAlk VrsAlk="1" />
+</ReadAIR>
